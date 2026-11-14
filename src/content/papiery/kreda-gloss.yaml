@@ -1,0 +1,21 @@
+nazwa: Kreda gloss
+nazwaL10n:
+  pl: Kreda gloss
+  en: Gloss coated paper
+  de: Bilderdruckpapier glänzend
+rodzaj: kreda-blysk
+gramatury: []
+gramaturyOpis:
+  pl: w zakresie 50–450 g/m²
+  en: within the 50–450 g/m² range
+  de: im Bereich 50–450 g/m²
+chlonnosc: niska
+opis:
+  pl: Najmniejsze rozlewanie punktu i najwyższe nasycenie barw CMYK, kosztem odblasków przy ostrym świetle.
+  en: The least dot gain and the highest CMYK saturation, at the cost of glare under bright light.
+  de: Geringster Punktzuwachs und höchste CMYK-Sättigung, dafür Spiegelungen bei hellem Licht.
+zastosowania:
+  pl: materiały z dużą ilością zdjęć, okładki
+  en: photo-heavy materials, covers
+  de: bildlastige Drucksachen, Umschläge
+kolejnosc: 40

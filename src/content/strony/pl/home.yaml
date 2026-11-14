@@ -1,0 +1,40 @@
+hero:
+  naglowek: Drukujemy każdy kolor. Najchętniej czarny.
+  podtytul: Instrukcje obsługi, druki CMR i opakowania. Offset i druk cyfrowy, papiery od 50 do 450 g/m², własna introligatornia i studio DTP. Od projektu po gotowy nakład.
+  ctaTekst: Zapytaj o wycenę
+  ctaLink: /kontakt/
+  zdjecie: ../../../assets/images/home/hero.png
+liczby:
+  - wartosc: '1902'
+    opis: tradycja drukarska rodziny Czechak
+  - wartosc: '4'
+    opis: pokolenia drukarzy
+  - wartosc: ISO 9001:2015
+    opis: certyfikowany system zarządzania jakością
+  - wartosc: Heidelberg · Horizon
+    opis: oprawa zeszytowa i klejona na miejscu
+papieryNaglowek: Dotknij papieru
+papieryLead: Każde podłoże inaczej przyjmuje farbę. Wybierz próbnik i zobacz pod lupą, jak zachowuje się punkt rastra, a na osi poniżej, gdzie leży jego gramatura.
+proces:
+  naglowek: Od pliku do paczki, pod jednym dachem
+  lead: Każde zlecenie przechodzi przez pięć stanowisk w naszej hali w Jarocinie. Na każdym wiesz, co się dzieje i na jakiej maszynie.
+  etapy:
+    - nazwa: Plik i projekt
+      opis: Studio DTP. Skład, kontrola pliku, przygotowanie do druku. Jeśli trzeba, projektujemy od zera.
+    - nazwa: Druk
+      opis: Maszyny offsetowe i cyfrowe. Offset w czerni i CMYK, Pantone i kolory metalizowane. Niskie nakłady drukujemy cyfrowo.
+    - nazwa: Cięcie i falcowanie
+      opis: Introligatornia. Krajarka tnie arkusze do formatu, falcerka łamie instrukcje do wymaganego wymiaru.
+    - nazwa: Oprawa
+      opis: Szycie drutem na Heidelbergu, oprawa klejona na linii Horizon, a także oprawa spiralna.
+    - nazwa: Kontrola i wysyłka
+      opis: Kontrola jakości według procedur ISO 9001:2015, pakowanie i wysyłka albo odbiór osobisty.
+      zdjecie: ../../../assets/images/home/proces/kontrola-koloru.png
+film:
+  naglowek: Drukujemy od pokoleń
+  tytul: ManualPrint.pl – drukujemy od pokoleń
+  youtubeId: RZDFp_R8w24
+seo:
+  title: Manual Print, drukarnia w Jarocinie | instrukcje, CMR, opakowania
+  description: Rodzinna drukarnia z tradycją od 1902 roku. Drukujemy instrukcje obsługi, druki CMR i opakowania. Offset i druk cyfrowy, ISO 9001:2015.
+  noindex: false

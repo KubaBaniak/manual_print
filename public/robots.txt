@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /keystatic/
+
+Sitemap: https://www.manualprint.pl/sitemap-index.xml

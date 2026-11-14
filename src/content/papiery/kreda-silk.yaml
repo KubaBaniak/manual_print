@@ -1,0 +1,21 @@
+nazwa: Kreda silk
+nazwaL10n:
+  pl: Kreda silk
+  en: Silk coated paper
+  de: Bilderdruckpapier seidenmatt
+rodzaj: kreda-mat
+gramatury: []
+gramaturyOpis:
+  pl: w zakresie 50–450 g/m²
+  en: within the 50–450 g/m² range
+  de: im Bereich 50–450 g/m²
+chlonnosc: srednia
+opis:
+  pl: Powłoka zatrzymuje farbę na powierzchni, więc punkt rastra jest ostry, a zdjęcia mają głębię bez połysku.
+  en: The coating holds the ink on the surface, so the halftone dot stays sharp and photos have depth without gloss.
+  de: Der Strich hält die Farbe an der Oberfläche. Der Rasterpunkt bleibt scharf, Fotos wirken tief, aber ohne Glanz.
+zastosowania:
+  pl: instrukcje w pełnym kolorze, broszury
+  en: full-colour manuals, brochures
+  de: vollfarbige Anleitungen, Broschüren
+kolejnosc: 30

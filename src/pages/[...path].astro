@@ -1,0 +1,44 @@
+---
+// One route for every page in every language. URLs come from src/i18n/routes.ts and content file names.
+import { buildPages, type PageDef } from '@/lib/routing/pages';
+import About from '@/views/About.astro';
+import Article from '@/views/Article.astro';
+import Careers from '@/views/Careers.astro';
+import Contact from '@/views/Contact.astro';
+import FilePrep from '@/views/FilePrep.astro';
+import Guide from '@/views/Guide.astro';
+import Home from '@/views/Home.astro';
+import JobOffer from '@/views/JobOffer.astro';
+import Offer from '@/views/Offer.astro';
+import Portfolio from '@/views/Portfolio.astro';
+import Privacy from '@/views/Privacy.astro';
+import Service from '@/views/Service.astro';
+
+export const prerender = true;
+
+export async function getStaticPaths() {
+  const pages = await buildPages();
+  return pages.map((page) => ({ params: { path: page.path || undefined }, props: { page } }));
+}
+
+const FIXED_VIEWS = {
+  home: Home,
+  offer: Offer,
+  filePrep: FilePrep,
+  portfolio: Portfolio,
+  about: About,
+  careers: Careers,
+  guide: Guide,
+  contact: Contact,
+  privacy: Privacy,
+} as const;
+
+const { page } = Astro.props as { page: PageDef };
+const { lang, alternates } = page;
+const FixedView = page.view === 'fixed' ? FIXED_VIEWS[page.key] : undefined;
+---
+
+{FixedView && <FixedView lang={lang} alternates={alternates} />}
+{page.view === 'service' && <Service lang={lang} alternates={alternates} entry={page.entry} />}
+{page.view === 'article' && <Article lang={lang} alternates={alternates} entry={page.entry} />}
+{page.view === 'jobOffer' && <JobOffer alternates={alternates} entry={page.entry} />}

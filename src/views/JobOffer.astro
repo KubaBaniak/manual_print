@@ -1,0 +1,58 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+
+import Breadcrumb from '@/components/ui/Breadcrumb.astro';
+import CtaLink from '@/components/ui/CtaLink.astro';
+import PageHeader from '@/components/ui/PageHeader.astro';
+import { url } from '@/i18n/routes';
+import { getUi } from '@/i18n/ui';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getCompany } from '@/lib/content/queries';
+import type { Alternates } from '@/lib/routing/pages';
+import { jobPosting } from '@/lib/seo/json-ld';
+
+interface Props {
+  alternates: Alternates;
+  entry: CollectionEntry<'ofertyPracy'>;
+}
+
+const LANG = 'pl';
+const { alternates, entry } = Astro.props;
+const ui = getUi(LANG);
+const { data } = entry;
+const { Content } = await render(entry);
+const company = await getCompany();
+const lists = [
+  { title: ui.jobDuties, items: data.obowiazki },
+  { title: ui.jobReqs, items: data.wymagania },
+  { title: ui.jobOffer, items: data.oferujemy },
+].filter((list) => list.items.length > 0);
+---
+
+<BaseLayout
+  lang={LANG}
+  alternates={alternates}
+  title={`${data.stanowisko} – ${ui.nav.careers}`}
+  jsonLd={company && jobPosting(entry, company)}
+>
+  <Breadcrumb href={url(LANG, 'careers')} label={ui.nav.careers} />
+  <PageHeader title={data.stanowisko} lead={`${ui.jobPlace}: ${data.miejsce} · ${ui.jobType[data.wymiar]}`} />
+  {lists.map((list) => (
+    <section class="mt-8">
+      <h2 class="mb-2 text-xl font-bold">{list.title}</h2>
+      <ul class="max-w-3xl list-disc space-y-1 pl-5">
+        {list.items.map((item) => (
+          <li>{item}</li>
+        ))}
+      </ul>
+    </section>
+  ))}
+  <div class="tresc mt-8">
+    <Content />
+  </div>
+  {data.linkPracuj && (
+    <CtaLink href={data.linkPracuj} external class="mt-8">
+      {ui.jobApply}
+    </CtaLink>
+  )}
+</BaseLayout>

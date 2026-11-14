@@ -1,0 +1,18 @@
+nazwa: Zawieszka produktowa
+tytul:
+  pl: Zawieszka produktowa
+  en: Product hang tag
+  de: Produktanhänger
+opis:
+  pl: Zadruk dwustronny. Zawieszka do przysmaków dla psów, branża zoologiczna.
+  en: Printed on both sides. Hang tag for dog treats, pet supply industry.
+  de: Beidseitig bedruckt. Anhänger für Hundeleckerlis, Heimtierbranche.
+kategoria: opakowania
+specyfikacja: []
+zdjecia:
+  - zdjecie: ../../assets/images/realizacje/zawieszka.png
+    alt:
+      pl: Dwustronna zawieszka do przysmaków dla psów
+      en: Double-sided hang tag for dog treats
+      de: Beidseitig bedruckter Anhänger für Hundeleckerlis
+wyroznione: true

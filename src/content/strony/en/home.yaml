@@ -1,0 +1,40 @@
+hero:
+  naglowek: We print every colour. Preferably black.
+  podtytul: Operating manuals, CMR forms and packaging. Offset and digital printing, papers from 50 to 450 g/m², our own bindery and DTP studio. From artwork to finished print run.
+  ctaTekst: Request a quote
+  ctaLink: /en/contact/
+  zdjecie: ../../../assets/images/home/hero.png
+liczby:
+  - wartosc: '1902'
+    opis: the Czechak family's printing tradition
+  - wartosc: '4'
+    opis: generations of printers
+  - wartosc: ISO 9001:2015
+    opis: certified quality management system
+  - wartosc: Heidelberg · Horizon
+    opis: saddle stitching and perfect binding in-house
+papieryNaglowek: Touch the paper
+papieryLead: Every stock takes ink differently. Pick a sample and see under the loupe how the halftone dot behaves, and on the scale below where its weight sits.
+proces:
+  naglowek: From file to parcel, under one roof
+  lead: Every job passes through five stations in our production hall in Jarocin. At each one you know what is happening and on which machine.
+  etapy:
+    - nazwa: File and artwork
+      opis: DTP studio. Typesetting, file checks and prepress. If needed, we design from scratch.
+    - nazwa: Printing
+      opis: Offset and digital presses. Offset in black and CMYK, Pantone and metallic inks. Short runs are printed digitally.
+    - nazwa: Cutting and folding
+      opis: Bindery. The guillotine cuts sheets to size, the folding machine folds manuals to the required format.
+    - nazwa: Binding
+      opis: Saddle stitching on Heidelberg, perfect binding on the Horizon line, and spiral binding.
+    - nazwa: Inspection and dispatch
+      opis: Quality control under ISO 9001:2015 procedures, packing and shipping, or pickup in person.
+      zdjecie: ../../../assets/images/home/proces/kontrola-koloru.png
+film:
+  naglowek: Printing for generations
+  tytul: ManualPrint.pl – drukujemy od pokoleń
+  youtubeId: RZDFp_R8w24
+seo:
+  title: Manual Print | Printer of manuals, CMR forms and packaging
+  description: Family-run printing house in Poland with a tradition dating back to 1902. Operating manuals, CMR forms and packaging. Offset and digital, ISO 9001:2015.
+  noindex: false

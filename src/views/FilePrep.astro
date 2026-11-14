@@ -1,0 +1,74 @@
+---
+import { getEntry, render } from 'astro:content';
+
+import PageHeader from '@/components/ui/PageHeader.astro';
+import type { Lang } from '@/i18n/routes';
+import { getUi } from '@/i18n/ui';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import type { Alternates } from '@/lib/routing/pages';
+
+interface Props {
+  lang: Lang;
+  alternates: Alternates;
+}
+
+const { lang, alternates } = Astro.props;
+const ui = getUi(lang);
+const entry = await getEntry('przygotowanie', `${lang}/przygotowanie-plikow`);
+const data = entry?.data;
+const Content = entry ? (await render(entry)).Content : undefined;
+const downloads = data?.doPobrania.filter((file) => file.plik) ?? [];
+---
+
+<BaseLayout
+  lang={lang}
+  alternates={alternates}
+  title={data?.seo.title || ui.nav.filePrep}
+  description={data?.seo.description || data?.lead}
+  noindex={data?.seo.noindex}
+>
+  <PageHeader title={ui.nav.filePrep} lead={data?.lead} />
+  {data && data.wymagania.length > 0 && (
+    <section>
+      <h2 class="mb-4 text-2xl font-bold">{ui.requirements}</h2>
+      <dl class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {data.wymagania.map((requirement) => (
+          <div class="border-key/15 border p-4">
+            <dt class="text-key/70 text-sm">{requirement.parametr}</dt>
+            <dd class="text-xl font-bold">{requirement.wartosc}</dd>
+            {requirement.wyjasnienie && <dd class="mt-2 text-sm">{requirement.wyjasnienie}</dd>}
+          </div>
+        ))}
+      </dl>
+    </section>
+  )}
+  {data && data.powodyOdrzucenia.length > 0 && (
+    <section class="mt-12">
+      <h2 class="mb-4 text-2xl font-bold">{ui.rejectReasons}</h2>
+      <ul class="max-w-3xl list-disc space-y-1 pl-5">
+        {data.powodyOdrzucenia.map((reason) => (
+          <li>{reason}</li>
+        ))}
+      </ul>
+    </section>
+  )}
+  {downloads.length > 0 && (
+    <section class="mt-12">
+      <h2 class="mb-4 text-2xl font-bold">{ui.downloads}</h2>
+      <ul>
+        {downloads.map((file) => (
+          <li>
+            <a href={file.plik} download>
+              {file.nazwa}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+  {Content && (
+    <div class="tresc mt-12">
+      <Content />
+    </div>
+  )}
+</BaseLayout>

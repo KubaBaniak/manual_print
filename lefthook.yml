@@ -1,0 +1,10 @@
+# Git hooks (instalacja: npx lefthook install). Sprawdza tylko pliki w commicie.
+pre-commit:
+  parallel: true
+  commands:
+    prettier:
+      glob: '*.{ts,tsx,mjs,astro,css,json,md,yml}'
+      run: npx prettier --check --no-error-on-unmatched-pattern {staged_files}
+    eslint:
+      glob: '*.{ts,tsx,mjs,astro}'
+      run: npx eslint --max-warnings=0 --no-warn-ignored {staged_files}

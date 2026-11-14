@@ -1,0 +1,18 @@
+nazwa: Instrukcje obsługi
+tytul:
+  pl: Instrukcje obsługi
+  en: Operating manuals
+  de: Bedienungsanleitungen
+opis:
+  pl: Broszury wielostronicowe.
+  en: Multi-page booklets.
+  de: Mehrseitige Broschüren.
+kategoria: instrukcje
+specyfikacja: []
+zdjecia:
+  - zdjecie: ../../assets/images/realizacje/instrukcje.png
+    alt:
+      pl: Instrukcje obsługi w formie broszur
+      en: Operating manuals in booklet form
+      de: Bedienungsanleitungen als Broschüren
+wyroznione: true

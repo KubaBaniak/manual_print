@@ -1,0 +1,55 @@
+---
+import { getImage } from 'astro:assets';
+
+import type { ImageMetadata } from 'astro';
+
+import { HTML_LANG, type Lang } from '@/i18n/routes';
+import type { Alternates } from '@/lib/routing/pages';
+
+export interface SeoProps {
+  title: string;
+  description?: string | undefined;
+  noindex?: boolean | undefined;
+  ogImage?: ImageMetadata | null | undefined;
+  jsonLd?: object | object[] | undefined;
+}
+
+interface Props extends SeoProps {
+  lang: Lang;
+  alternates: Alternates;
+}
+
+const { lang, alternates, title, description, noindex, ogImage, jsonLd } = Astro.props;
+const site = Astro.site ?? new URL('https://www.manualprint.pl');
+function absolute(path: string): string {
+  return new URL(path, site).href;
+}
+const canonical = absolute(Astro.url.pathname);
+const fullTitle = title.includes('Manual Print') ? title : `${title} | Manual Print`;
+const ogImageUrl = ogImage
+  ? absolute((await getImage({ src: ogImage, width: 1200, format: 'jpg' })).src)
+  : undefined;
+const robotsNoindex = noindex === true || import.meta.env.PUBLIC_NOINDEX === '1';
+const xDefault = alternates.pl ?? alternates[lang];
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{fullTitle}</title>
+{description && <meta name="description" content={description} />}
+<link rel="canonical" href={canonical} />
+{Object.entries(alternates).map(([alternateLang, href]) => (
+  <link rel="alternate" hreflang={alternateLang} href={absolute(href)} />
+))}
+{xDefault && <link rel="alternate" hreflang="x-default" href={absolute(xDefault)} />}
+{robotsNoindex && <meta name="robots" content="noindex, nofollow" />}
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="sitemap" href="/sitemap-index.xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Manual Print" />
+<meta property="og:title" content={fullTitle} />
+{description && <meta property="og:description" content={description} />}
+<meta property="og:url" content={canonical} />
+<meta property="og:locale" content={HTML_LANG[lang].replace('-', '_')} />
+{ogImageUrl && <meta property="og:image" content={ogImageUrl} />}
+{jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}

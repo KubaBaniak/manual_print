@@ -1,0 +1,23 @@
+---
+import PortfolioGrid from '@/components/sections/PortfolioGrid.astro';
+import PageHeader from '@/components/ui/PageHeader.astro';
+import type { Lang } from '@/i18n/routes';
+import { getUi } from '@/i18n/ui';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getPortfolio } from '@/lib/content/queries';
+import type { Alternates } from '@/lib/routing/pages';
+
+interface Props {
+  lang: Lang;
+  alternates: Alternates;
+}
+
+const { lang, alternates } = Astro.props;
+const title = getUi(lang).nav.portfolio;
+const items = (await getPortfolio()).sort((a, b) => (b.data.rok ?? 0) - (a.data.rok ?? 0));
+---
+
+<BaseLayout lang={lang} alternates={alternates} title={title}>
+  <PageHeader title={title} />
+  <PortfolioGrid items={items} lang={lang} />
+</BaseLayout>

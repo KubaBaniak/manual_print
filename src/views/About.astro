@@ -1,0 +1,61 @@
+---
+import { Image } from 'astro:assets';
+import { getEntry, render } from 'astro:content';
+
+import ownerPhoto from '@/assets/images/o-nas/wlasciciel.jpg';
+import CertificateNote from '@/components/sections/CertificateNote.astro';
+import HistoryTimeline from '@/components/sections/HistoryTimeline.astro';
+import MachineList from '@/components/sections/MachineList.astro';
+import PageHeader from '@/components/ui/PageHeader.astro';
+import type { Lang } from '@/i18n/routes';
+import { getUi } from '@/i18n/ui';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getValidCertificates } from '@/lib/content/queries';
+import type { Alternates } from '@/lib/routing/pages';
+
+interface Props {
+  lang: Lang;
+  alternates: Alternates;
+}
+
+const { lang, alternates } = Astro.props;
+const ui = getUi(lang);
+const entry = await getEntry('oNas', `${lang}/o-nas`);
+const data = entry?.data;
+const Content = entry ? (await render(entry)).Content : undefined;
+const certificates = await getValidCertificates();
+---
+
+<BaseLayout
+  lang={lang}
+  alternates={alternates}
+  title={data?.seo.title || ui.nav.about}
+  description={data?.seo.description || data?.lead}
+  noindex={data?.seo.noindex}
+>
+  <PageHeader title={ui.nav.about} lead={data?.lead} />
+  <div class="grid gap-10 lg:grid-cols-[1fr_20rem]">
+    {Content && (
+      <div class="tresc">
+        <Content />
+      </div>
+    )}
+    <figure>
+      <Image src={ownerPhoto} alt="Maciej Czechak" width={600} class="h-auto w-full" />
+      <figcaption class="mt-2 text-sm">Maciej Czechak</figcaption>
+    </figure>
+  </div>
+
+  <HistoryTimeline lang={lang} />
+
+  {certificates.length > 0 && (
+    <section class="mt-16">
+      <h2 class="mb-4 text-2xl font-bold">{ui.certificates}</h2>
+      {certificates.map((certificate) => (
+        <CertificateNote certificate={certificate} lang={lang} />
+      ))}
+    </section>
+  )}
+
+  <MachineList lang={lang} />
+</BaseLayout>

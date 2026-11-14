@@ -1,0 +1,60 @@
+# Cloudflare _redirects — mapa ze starej strony WordPress (stan z 11.2026) na nową strukturę.
+# Źródło i opis: docs/plan/mapa-przekierowan.md. Astro: trailingSlash: 'always'.
+# Każda reguła w dwóch wariantach (ze slashem i bez), bo stare linki krążą w obu formach.
+# NIE przekierowujemy: /witaj-swiecie/, /category/*, /author/*, /wp-admin/*, /wp-login.php
+#   → mają zwracać 404 (to śmieci WordPressa / cel botów, nie treść).
+# Reguły hosta (apex → www, http → https) i parametrów (?page_id=, ?p=) NIE działają w tym pliku
+#   → patrz plan/mapa-przekierowan.md.
+
+# ---------- PL (adresy niezmienione: /, /oferta/, /kariera/, /kontakt/) ----------
+/instrukcje/                 /oferta/instrukcje-obslugi/   301
+/instrukcje                  /oferta/instrukcje-obslugi/   301
+/cmr/                        /oferta/druki-cmr/            301
+/cmr                         /oferta/druki-cmr/            301
+/opakowania/                 /oferta/opakowania/           301
+/opakowania                  /oferta/opakowania/           301
+/sposob-przygotowania/       /przygotowanie-plikow/        301
+/sposob-przygotowania        /przygotowanie-plikow/        301
+/galeria/                    /realizacje/                  301
+/galeria                     /realizacje/                  301
+/timeline/                   /o-nas/                       301
+/timeline                    /o-nas/                       301
+
+# ---------- EN (niezmienione: /en/offer/, /en/contact/) ----------
+/en/start-2/                 /en/                          301
+/en/start-2                  /en/                          301
+/en/instructions/            /en/offer/operating-manuals/  301
+/en/instructions             /en/offer/operating-manuals/  301
+/en/cmr-2/                   /en/offer/cmr-forms/          301
+/en/cmr-2                    /en/offer/cmr-forms/          301
+/en/method-of-preparing/     /en/file-preparation/         301
+/en/method-of-preparing      /en/file-preparation/         301
+/en/gallery/                 /en/portfolio/                301
+/en/gallery                  /en/portfolio/                301
+/en/timeline-2/              /en/about/                    301
+/en/timeline-2               /en/about/                    301
+
+# ---------- DE (niezmienione: /de/angebot/) ----------
+/de/start-3/                                 /de/                                 301
+/de/start-3                                  /de/                                 301
+/de/druckanweisungen/                        /de/angebot/bedienungsanleitungen/   301
+/de/druckanweisungen                         /de/angebot/bedienungsanleitungen/   301
+/de/cmr-3/                                   /de/angebot/cmr-frachtbriefe/        301
+/de/cmr-3                                    /de/angebot/cmr-frachtbriefe/        301
+/de/vorbereitung-von-dateien-zum-drucken/    /de/druckdaten/                      301
+/de/vorbereitung-von-dateien-zum-drucken     /de/druckdaten/                      301
+/de/galerie/                                 /de/referenzen/                      301
+/de/galerie                                  /de/referenzen/                      301
+/de/geschichte/                              /de/ueber-uns/                       301
+/de/geschichte                               /de/ueber-uns/                       301
+/de/kontakt-2/                               /de/kontakt/                         301
+/de/kontakt-2                                /de/kontakt/                         301
+
+# ---------- Pliki ----------
+# Decyzja 11.2026: certyfikat bez PDF na stronie → stare linki do PDF prowadzą do „O nas”.
+/wp-content/uploads/2025/04/Cert-ISO-9001-Manual-Print-Sp.-z-o.o.-2024-PL.pdf   /o-nas/      301
+/wp-content/uploads/2025/04/Cert-ISO-9001-Manual-Print-Sp.-z-o.o.-2024-EN.pdf   /en/about/   301
+
+# ---------- Kanały WordPressa ----------
+/feed/        /    301
+/feed         /    301

@@ -1,0 +1,19 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+import PortfolioCard from '@/components/cards/PortfolioCard.astro';
+import type { Lang } from '@/i18n/routes';
+
+interface Props {
+  items: CollectionEntry<'realizacje'>[];
+  lang: Lang;
+}
+
+const { items, lang } = Astro.props;
+---
+
+<div class="grid gap-8 sm:grid-cols-2">
+  {items.map((item) => (
+    <PortfolioCard entry={item} lang={lang} />
+  ))}
+</div>

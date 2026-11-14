@@ -1,0 +1,39 @@
+---
+import { getEntry, render } from 'astro:content';
+
+import ServiceGrid from '@/components/sections/ServiceGrid.astro';
+import PageHeader from '@/components/ui/PageHeader.astro';
+import type { Lang } from '@/i18n/routes';
+import { getUi } from '@/i18n/ui';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getServices } from '@/lib/content/queries';
+import type { Alternates } from '@/lib/routing/pages';
+
+interface Props {
+  lang: Lang;
+  alternates: Alternates;
+}
+
+const { lang, alternates } = Astro.props;
+const title = getUi(lang).nav.offer;
+const entry = await getEntry('oferta', `${lang}/oferta`);
+const data = entry?.data;
+const Content = entry ? (await render(entry)).Content : undefined;
+const services = await getServices(lang);
+---
+
+<BaseLayout
+  lang={lang}
+  alternates={alternates}
+  title={data?.seo.title || title}
+  description={data?.seo.description || data?.lead}
+  noindex={data?.seo.noindex}
+>
+  <PageHeader title={title} lead={data?.lead} />
+  <ServiceGrid services={services} lang={lang} />
+  {Content && (
+    <div class="tresc mt-12">
+      <Content />
+    </div>
+  )}
+</BaseLayout>

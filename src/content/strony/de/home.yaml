@@ -1,0 +1,40 @@
+hero:
+  naglowek: Wir drucken jede Farbe. Am liebsten Schwarz.
+  podtytul: Bedienungsanleitungen, CMR-Frachtbriefe und Verpackungen. Offset- und Digitaldruck, Papiere von 50 bis 450 g/m², eigene Buchbinderei und eigenes DTP-Studio. Von der Gestaltung bis zur fertigen Auflage.
+  ctaTekst: Angebot anfragen
+  ctaLink: /de/kontakt/
+  zdjecie: ../../../assets/images/home/hero.png
+liczby:
+  - wartosc: '1902'
+    opis: Drucktradition der Familie Czechak
+  - wartosc: '4'
+    opis: Generationen von Druckern
+  - wartosc: ISO 9001:2015
+    opis: zertifiziertes Qualitätsmanagementsystem
+  - wartosc: Heidelberg · Horizon
+    opis: Rückstichheftung und Klebebindung im Haus
+papieryNaglowek: Papier zum Anfassen
+papieryLead: Jedes Material nimmt die Farbe anders an. Wählen Sie ein Muster und sehen Sie unter der Lupe, wie sich der Rasterpunkt verhält, und auf der Skala darunter, wo sein Flächengewicht liegt.
+proces:
+  naglowek: Von der Datei bis zum Paket, alles unter einem Dach
+  lead: Jeder Auftrag durchläuft fünf Stationen in unserer Halle in Jarocin. An jeder wissen Sie, was passiert und auf welcher Maschine.
+  etapy:
+    - nazwa: Daten und Gestaltung
+      opis: DTP-Studio. Satz, Datenprüfung, Druckvorstufe. Bei Bedarf gestalten wir von Grund auf.
+    - nazwa: Druck
+      opis: Offset- und Digitalmaschinen. Offset in Schwarz und CMYK, Pantone und Metallicfarben. Kleinauflagen drucken wir digital.
+    - nazwa: Schneiden und Falzen
+      opis: Buchbinderei. Die Schneidemaschine schneidet die Bogen auf Format, die Falzmaschine falzt Anleitungen auf das gewünschte Maß.
+    - nazwa: Bindung
+      opis: Drahtheftung auf Heidelberg, Klebebindung auf der Horizon-Linie sowie Spiralbindung.
+    - nazwa: Kontrolle und Versand
+      opis: Qualitätskontrolle nach ISO-9001:2015-Verfahren, Verpackung und Versand oder Selbstabholung.
+      zdjecie: ../../../assets/images/home/proces/kontrola-koloru.png
+film:
+  naglowek: Wir drucken seit Generationen
+  tytul: ManualPrint.pl – drukujemy od pokoleń
+  youtubeId: RZDFp_R8w24
+seo:
+  title: Manual Print | Druckerei für Anleitungen, CMR und Verpackungen
+  description: Familiendruckerei in Polen mit Tradition seit 1902. Bedienungsanleitungen, CMR-Frachtbriefe und Verpackungen. Offset- und Digitaldruck, ISO 9001:2015.
+  noindex: false

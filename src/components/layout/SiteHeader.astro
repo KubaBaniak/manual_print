@@ -1,0 +1,61 @@
+---
+import { LANGS, hasPage, url, type Lang, type PageKey } from '@/i18n/routes';
+import { getUi } from '@/i18n/ui';
+import type { Alternates } from '@/lib/routing/pages';
+
+interface Props {
+  lang: Lang;
+  alternates: Alternates;
+}
+
+const NAV_KEYS: PageKey[] = ['offer', 'filePrep', 'portfolio', 'about', 'careers', 'contact'];
+
+const { lang, alternates } = Astro.props;
+const ui = getUi(lang);
+const current = Astro.url.pathname;
+const nav = NAV_KEYS.filter((key) => hasPage(lang, key)).map((key) => ({
+  href: url(lang, key),
+  label: ui.nav[key],
+}));
+// When a page has no version in a language, the switcher leads to that language's home page.
+const switcher = LANGS.map((target) => ({
+  lang: target,
+  href: alternates[target] ?? url(target, 'home'),
+  active: target === lang,
+}));
+---
+
+<header class="border-key/15 border-b">
+  <div class="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-3 px-4 py-4">
+    <a href={url(lang, 'home')} class="text-lg font-bold no-underline">
+      Manual Print
+    </a>
+    <nav aria-label={ui.menu} class="flex flex-wrap gap-x-4 gap-y-1 text-sm">
+      {nav.map((item) => (
+        <a
+          href={item.href}
+          aria-current={current.startsWith(item.href) ? 'page' : undefined}
+          class="hover:underline aria-[current=page]:underline"
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
+    <ul class="ml-auto flex gap-2 text-sm" aria-label="Język / Language / Sprache">
+      {switcher.map((item) => (
+        <li>
+          <a
+            href={item.href}
+            hreflang={item.lang}
+            lang={item.lang}
+            aria-current={item.active ? 'true' : undefined}
+            title={getUi(item.lang).langName}
+            class="border-key/30 aria-[current=true]:bg-key aria-[current=true]:text-paper border px-1.5 py-0.5 uppercase"
+          >
+            {item.lang}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</header>

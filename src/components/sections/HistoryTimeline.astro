@@ -1,0 +1,30 @@
+---
+import { Image } from 'astro:assets';
+
+import type { Lang } from '@/i18n/routes';
+import { getUi, localize } from '@/i18n/ui';
+import { getHistory } from '@/lib/content/queries';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const history = await getHistory();
+---
+
+<section class="mt-16">
+  <h2 class="mb-6 text-2xl font-bold">{getUi(lang).history}</h2>
+  <ol class="space-y-8">
+    {history.map(({ data: item }) => (
+      <li class="border-key/15 grid gap-4 border-t pt-4 md:grid-cols-[6rem_1fr_minmax(0,24rem)]">
+        <span class="text-2xl font-bold">{item.rok}</span>
+        <div>
+          <h3 class="font-bold">{localize(item.tytul, lang)}</h3>
+          <p class="whitespace-pre-line">{localize(item.opis, lang)}</p>
+        </div>
+        {item.zdjecie && <Image src={item.zdjecie} alt="" width={800} class="h-auto w-full" />}
+      </li>
+    ))}
+  </ol>
+</section>

@@ -1,0 +1,35 @@
+---
+import { getEntry, render } from 'astro:content';
+
+import PageHeader from '@/components/ui/PageHeader.astro';
+import type { Lang } from '@/i18n/routes';
+import { getUi } from '@/i18n/ui';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import type { Alternates } from '@/lib/routing/pages';
+
+interface Props {
+  lang: Lang;
+  alternates: Alternates;
+}
+
+const { lang, alternates } = Astro.props;
+const title = getUi(lang).nav.privacy;
+const entry = await getEntry('polityka', `${lang}/polityka-prywatnosci`);
+const data = entry?.data;
+const Content = entry ? (await render(entry)).Content : undefined;
+---
+
+<BaseLayout
+  lang={lang}
+  alternates={alternates}
+  title={data?.seo.title || title}
+  description={data?.seo.description}
+  noindex={data?.seo.noindex}
+>
+  <PageHeader title={title} />
+  {Content && (
+    <div class="tresc">
+      <Content />
+    </div>
+  )}
+</BaseLayout>

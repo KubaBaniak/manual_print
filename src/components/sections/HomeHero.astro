@@ -1,0 +1,35 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+
+import CtaLink from '@/components/ui/CtaLink.astro';
+import { url, type Lang } from '@/i18n/routes';
+import { getUi } from '@/i18n/ui';
+
+interface Props {
+  hero: CollectionEntry<'home'>['data']['hero'];
+  lang: Lang;
+}
+
+const { hero, lang } = Astro.props;
+---
+
+<section class="grid items-center gap-8 md:grid-cols-2">
+  <div>
+    <h1 class="text-4xl font-bold sm:text-5xl">{hero.naglowek}</h1>
+    {hero.podtytul && <p class="mt-4 text-lg whitespace-pre-line">{hero.podtytul}</p>}
+    <CtaLink href={hero.ctaLink || url(lang, 'contact')} class="mt-6">
+      {hero.ctaTekst || getUi(lang).cta}
+    </CtaLink>
+  </div>
+  {hero.zdjecie && (
+    <Image
+      src={hero.zdjecie}
+      alt=""
+      widths={[600, 900]}
+      sizes="(min-width: 768px) 50vw, 100vw"
+      loading="eager"
+      class="h-auto w-full"
+    />
+  )}
+</section>

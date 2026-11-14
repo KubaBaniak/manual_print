@@ -1,0 +1,21 @@
+---
+// FAQPage JSON-LD is added by the view (lib/seo/json-ld.ts).
+interface Props {
+  items: { pytanie: string; odpowiedz: string }[];
+  title: string;
+}
+
+const { items, title } = Astro.props;
+---
+
+{items.length > 0 && (
+  <section class="mt-12">
+    <h2 class="mb-4 text-2xl font-bold">{title}</h2>
+    {items.map((item) => (
+      <details class="border-key/15 max-w-3xl border-b py-3">
+        <summary class="cursor-pointer font-medium">{item.pytanie}</summary>
+        <p class="mt-2 whitespace-pre-line">{item.odpowiedz}</p>
+      </details>
+    ))}
+  </section>
+)}

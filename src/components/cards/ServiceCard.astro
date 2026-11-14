@@ -1,0 +1,33 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+
+import { url, type Lang } from '@/i18n/routes';
+import { getUi } from '@/i18n/ui';
+import { slugOf } from '@/lib/content/ids';
+
+interface Props {
+  entry: CollectionEntry<'uslugi'>;
+  lang: Lang;
+}
+
+const { entry, lang } = Astro.props;
+const { data } = entry;
+---
+
+<article class="border-key/15 flex flex-col gap-3 border p-5">
+  {data.zdjecie && (
+    <Image
+      src={data.zdjecie}
+      alt=""
+      widths={[400, 800]}
+      sizes="(min-width: 768px) 33vw, 100vw"
+      class="h-auto w-full"
+    />
+  )}
+  <h3 class="text-xl font-bold">{data.tytul}</h3>
+  {data.lead && <p>{data.lead}</p>}
+  <a href={url(lang, 'offer', slugOf(entry.id))} class="mt-auto underline">
+    {getUi(lang).more}: {data.tytul}
+  </a>
+</article>

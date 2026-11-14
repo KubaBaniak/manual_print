@@ -1,0 +1,18 @@
+nazwa: Opakowania kartonowe
+tytul:
+  pl: Opakowania kartonowe
+  en: Folding cartons
+  de: Faltschachteln
+opis:
+  pl: Zadruk CMYK. Opakowania dla branży elektronicznej i producenta suplementów.
+  en: CMYK print. Packaging for electronics and dietary supplements.
+  de: CMYK-Druck. Verpackungen für Elektronik und Nahrungsergänzungsmittel.
+kategoria: opakowania
+specyfikacja: []
+zdjecia:
+  - zdjecie: ../../assets/images/realizacje/opakowania.png
+    alt:
+      pl: Opakowania kartonowe czujników ruchu i suplementu diety
+      en: Folding cartons for motion sensors and a dietary supplement
+      de: Faltschachteln für Bewegungsmelder und ein Nahrungsergänzungsmittel
+wyroznione: true

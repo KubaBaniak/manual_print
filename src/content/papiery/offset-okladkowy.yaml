@@ -1,0 +1,21 @@
+nazwa: Offset okładkowy
+nazwaL10n:
+  pl: Offset okładkowy
+  en: Offset cover paper
+  de: Offset-Umschlagpapier
+rodzaj: offsetowy-okladkowy
+gramatury: [120, 140, 200, 300]
+gramaturyOpis:
+  pl: ''
+  en: ''
+  de: ''
+chlonnosc: wysoka
+opis:
+  pl: Ta sama naturalna, matowa powierzchnia co w środku, ale grubszy arkusz. Okładka trzyma formę, a druk pozostaje spójny z resztą publikacji.
+  en: The same natural, matt surface as the inner pages, only on a heavier sheet. The cover keeps its shape and the print matches the rest of the publication.
+  de: Dieselbe natürliche, matte Oberfläche wie im Innenteil, nur auf einem stärkeren Bogen. Der Umschlag bleibt formstabil, der Druck passt zum Rest der Publikation.
+zastosowania:
+  pl: okładki broszur i instrukcji
+  en: covers of brochures and manuals
+  de: Umschläge von Broschüren und Anleitungen
+kolejnosc: 20

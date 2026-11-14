@@ -1,0 +1,21 @@
+nazwa: Papier samokopiujący
+nazwaL10n:
+  pl: Papier samokopiujący
+  en: Carbonless paper
+  de: Selbstdurchschreibepapier
+rodzaj: samokopiujacy
+gramatury: []
+gramaturyOpis:
+  pl: komplety 1+3 i 1+4, format A4
+  en: 1+3 and 1+4 sets, A4 format
+  de: Sätze 1+3 und 1+4, Format A4
+chlonnosc: srednia
+opis:
+  pl: 'Kopie powstają bez kalki: nacisk długopisu na oryginale przenosi zapis na kolejne kartki w pięciu kolorach.'
+  en: 'Copies are made without carbon paper: the pressure of a pen on the original transfers the writing to the following sheets in five colours.'
+  de: 'Durchschläge entstehen ohne Kohlepapier: Der Druck des Kugelschreibers auf dem Original überträgt die Schrift auf die folgenden Blätter in fünf Farben.'
+zastosowania:
+  pl: międzynarodowy list przewozowy CMR
+  en: CMR international consignment notes
+  de: internationale CMR-Frachtbriefe
+kolejnosc: 50

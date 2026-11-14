@@ -1,0 +1,28 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+import type { Lang } from '@/i18n/routes';
+import { getUi, localize } from '@/i18n/ui';
+
+interface Props {
+  certificate: CollectionEntry<'certyfikaty'>;
+  lang: Lang;
+  headingLevel?: 'h2' | 'h3';
+}
+
+const { certificate, lang, headingLevel = 'h3' } = Astro.props;
+const { data } = certificate;
+const Heading = headingLevel;
+const validUntil = data.waznyDo
+  ? ` · ${getUi(lang).validUntil} ${data.waznyDo.toLocaleDateString(lang)}`
+  : '';
+---
+
+<div class="border-yellow mb-4 max-w-3xl border-l-4 pl-4">
+  <Heading class="font-bold">{data.nazwa}</Heading>
+  <p>{localize(data.zakres, lang)}</p>
+  <p class="text-sm">
+    {data.numer} · {data.jednostka}
+    {validUntil}
+  </p>
+</div>

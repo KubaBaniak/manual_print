@@ -1,0 +1,33 @@
+---
+import PageHeader from '@/components/ui/PageHeader.astro';
+import { url, type Lang } from '@/i18n/routes';
+import { getUi } from '@/i18n/ui';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { slugOf } from '@/lib/content/ids';
+import { getArticles } from '@/lib/content/queries';
+import type { Alternates } from '@/lib/routing/pages';
+
+interface Props {
+  lang: Lang;
+  alternates: Alternates;
+}
+
+const { lang, alternates } = Astro.props;
+const title = getUi(lang).nav.guide;
+const articles = await getArticles(lang);
+---
+
+<BaseLayout lang={lang} alternates={alternates} title={title}>
+  <PageHeader title={title} />
+  <ul class="space-y-6">
+    {articles.map((article) => (
+      <li>
+        <a href={url(lang, 'guide', slugOf(article.id))} class="text-xl font-bold underline">
+          {article.data.tytul}
+        </a>
+        <p class="text-key/70 text-sm">{article.data.data.toLocaleDateString(lang)}</p>
+        {article.data.lead && <p>{article.data.lead}</p>}
+      </li>
+    ))}
+  </ul>
+</BaseLayout>

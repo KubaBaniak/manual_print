@@ -1,0 +1,21 @@
+nazwa: Karton
+nazwaL10n:
+  pl: Karton
+  en: Folding boxboard
+  de: Karton
+rodzaj: karton
+gramatury: []
+gramaturyOpis:
+  pl: do 450 g/m²
+  en: up to 450 g/m²
+  de: bis 450 g/m²
+chlonnosc: srednia
+opis:
+  pl: Biały, kremowy albo szary spód. Przyjmuje CMYK, Pantone i kolory metalizowane, a lakiery, folie i hot-stamping wykańczają powierzchnię.
+  en: White, cream or grey back. Takes CMYK, Pantone and metallic inks, and the surface can be finished with varnishes, laminates and hot-foil stamping.
+  de: Weiße, cremefarbene oder graue Rückseite. Nimmt CMYK, Pantone und Metallicfarben an, die Oberfläche lässt sich mit Lacken, Folien und Heißfolienprägung veredeln.
+zastosowania:
+  pl: pudełka, zawieszki, opakowania małogabarytowe
+  en: boxes, hang tags, small packaging
+  de: Faltschachteln, Anhänger, kleinformatige Verpackungen
+kolejnosc: 60

@@ -1,0 +1,56 @@
+---
+import type { Lang } from '@/i18n/routes';
+import { getUi, localize } from '@/i18n/ui';
+import type { Company } from '@/lib/content/queries';
+import { telHref } from '@/lib/format';
+
+interface Props {
+  company: Company;
+  lang: Lang;
+}
+
+const { company, lang } = Astro.props;
+const ui = getUi(lang);
+const hours = localize(company.godziny, lang);
+---
+
+<address class="space-y-4 not-italic">
+  <div>
+    <h2 class="font-bold">{ui.address}</h2>
+    <p>
+      {company.nazwaPelna}
+      <br />
+      {company.drukarnia.ulica}
+      <br />
+      {company.drukarnia.kodMiasto}
+    </p>
+    {company.mapaUrl && (
+      <a href={company.mapaUrl} rel="noopener" class="underline">
+        {ui.map}
+      </a>
+    )}
+  </div>
+  <div>
+    <h2 class="font-bold">{ui.email}</h2>
+    <a href={`mailto:${company.email}`} class="underline">
+      {company.email}
+    </a>
+  </div>
+  {company.telefony.length > 0 && (
+    <div>
+      <h2 class="font-bold">{ui.phone}</h2>
+      {company.telefony.map((phone) => (
+        <p>
+          <a href={telHref(phone.numer)}>{phone.numer}</a>
+          {localize(phone.opis, lang) && ` (${localize(phone.opis, lang)})`}
+        </p>
+      ))}
+    </div>
+  )}
+  {hours && (
+    <div>
+      <h2 class="font-bold">{ui.hours}</h2>
+      <p class="whitespace-pre-line">{hours}</p>
+    </div>
+  )}
+</address>

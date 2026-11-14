@@ -1,0 +1,72 @@
+---
+import { getEntry } from 'astro:content';
+
+import CertificateNote from '@/components/sections/CertificateNote.astro';
+import HomeHero from '@/components/sections/HomeHero.astro';
+import KeyFacts from '@/components/sections/KeyFacts.astro';
+import PaperList from '@/components/sections/PaperList.astro';
+import PortfolioGrid from '@/components/sections/PortfolioGrid.astro';
+import ProcessSteps from '@/components/sections/ProcessSteps.astro';
+import ServiceGrid from '@/components/sections/ServiceGrid.astro';
+import VideoTeaser from '@/components/sections/VideoTeaser.astro';
+import { url, type Lang } from '@/i18n/routes';
+import { getUi } from '@/i18n/ui';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getCompany, getPortfolio, getServices, getValidCertificates } from '@/lib/content/queries';
+import type { Alternates } from '@/lib/routing/pages';
+import { localBusiness } from '@/lib/seo/json-ld';
+
+interface Props {
+  lang: Lang;
+  alternates: Alternates;
+}
+
+const { lang, alternates } = Astro.props;
+const ui = getUi(lang);
+const data = (await getEntry('home', `${lang}/home`))?.data;
+const services = (await getServices(lang)).filter((service) => service.data.wyrozniona);
+const portfolio = await getPortfolio((item) => item.data.wyroznione);
+const [certificate] = await getValidCertificates();
+const company = await getCompany();
+---
+
+<BaseLayout
+  lang={lang}
+  alternates={alternates}
+  title={data?.seo.title || data?.hero.naglowek || 'Manual Print'}
+  description={data?.seo.description || data?.hero.podtytul}
+  ogImage={data?.hero.zdjecie}
+  noindex={data?.seo.noindex}
+  jsonLd={company && localBusiness(company)}
+>
+  {data && <HomeHero hero={data.hero} lang={lang} />}
+  {data && <KeyFacts facts={data.liczby} />}
+
+  <section class="mt-16">
+    <h2 class="mb-6 text-2xl font-bold">{ui.nav.offer}</h2>
+    <ServiceGrid services={services} lang={lang} />
+  </section>
+
+  {portfolio.length > 0 && (
+    <section class="mt-16">
+      <h2 class="mb-6 text-2xl font-bold">
+        <a href={url(lang, 'portfolio')}>{ui.nav.portfolio}</a>
+      </h2>
+      <PortfolioGrid items={portfolio} lang={lang} />
+    </section>
+  )}
+
+  <section class="mt-16">
+    <h2 class="text-2xl font-bold">{data?.papieryNaglowek || ui.papers}</h2>
+    {data?.papieryLead && <p class="mt-2 mb-6 max-w-3xl">{data.papieryLead}</p>}
+    <PaperList lang={lang} />
+  </section>
+
+  {data && <ProcessSteps process={data.proces} />}
+  {data && <VideoTeaser video={data.film} lang={lang} />}
+  {certificate && (
+    <section class="mt-16">
+      <CertificateNote certificate={certificate} lang={lang} headingLevel="h2" />
+    </section>
+  )}
+</BaseLayout>

@@ -1,0 +1,33 @@
+nazwaKrotka: Manual Print
+nazwaPelna: Manual Print Sp. z o.o.
+drukarnia:
+  ulica: ul. Św. Ducha 13
+  kodMiasto: 63-200 Jarocin
+siedziba:
+  ulica: ul. Jarosława Dąbrowskiego 7
+  kodMiasto: 63-200 Jarocin
+sad: Sąd Rejonowy Poznań – Nowe Miasto i Wilda w Poznaniu, IX Wydział Gospodarczy KRS
+krs: '0000739102'
+nip: '6172214026'
+regon: '380371265'
+kapital: 5 000,00 zł
+email: biuro@manualprint.pl
+telefony:
+  - opis:
+      pl: Biuro
+      en: Office
+      de: Büro
+    numer: +48 62 720 14 20
+  - opis:
+      pl: Telefon komórkowy
+      en: Mobile
+      de: Mobil
+    numer: +48 531 986 001
+godziny:
+  pl: ''
+  en: ''
+  de: ''
+mapaUrl: https://www.google.com/maps/search/?api=1&query=ul.+%C5%9Aw.+Ducha+13%2C+63-200+Jarocin
+facebook: https://www.facebook.com/jarocinmanualprint/
+youtube: https://www.youtube.com/watch?v=RZDFp_R8w24
+kontoBankowe: ''

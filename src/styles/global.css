@@ -1,0 +1,64 @@
+@import 'tailwindcss';
+
+/* Tokeny marki (docs/plan/model-tresci.md §1.1). Fonty i pełny wygląd przyjdą z zaakceptowanej makiety. */
+@theme {
+  --color-cyan: #00aeef;
+  --color-magenta: #ec008c;
+  --color-yellow: #fff200;
+  --color-key: #342e37;
+  --color-paper: #fafffd;
+  --bleed: 3mm;
+}
+
+@layer base {
+  html {
+    color: var(--color-key);
+    background: var(--color-paper);
+  }
+  a {
+    color: inherit;
+  }
+}
+
+/* Treść z Keystatic (Markdoc). Tymczasowo, do czasu przeniesienia wyglądu makiety. */
+.tresc {
+  max-width: 70ch;
+  line-height: 1.65;
+
+  & > * + * {
+    margin-top: 1em;
+  }
+  & h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-top: 2em;
+  }
+  & h3 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-top: 1.5em;
+  }
+  & ul {
+    list-style: disc;
+    padding-left: 1.25em;
+  }
+  & ol {
+    list-style: decimal;
+    padding-left: 1.25em;
+  }
+  & a {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  & table {
+    border-collapse: collapse;
+    width: 100%;
+  }
+  & th,
+  & td {
+    border: 1px solid color-mix(in srgb, var(--color-key) 20%, transparent);
+    padding: 0.4em 0.6em;
+    text-align: left;
+    vertical-align: top;
+  }
+}

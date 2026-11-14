@@ -1,0 +1,24 @@
+---
+interface Props {
+  rows: { parametr: string; wartosc: string }[];
+  caption?: string;
+}
+
+const { rows, caption } = Astro.props;
+---
+
+{rows.length > 0 && (
+  <table class="w-full max-w-2xl border-collapse text-sm">
+    {caption && <caption class="mb-2 text-left font-bold">{caption}</caption>}
+    <tbody>
+      {rows.map((row) => (
+        <tr class="border-key/15 border-b">
+          <th scope="row" class="w-1/3 py-2 pr-4 text-left align-top font-medium">
+            {row.parametr}
+          </th>
+          <td class="py-2">{row.wartosc}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+)}

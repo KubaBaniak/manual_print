@@ -1,0 +1,33 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+
+import type { Lang } from '@/i18n/routes';
+import { localize } from '@/i18n/ui';
+
+interface Props {
+  entry: CollectionEntry<'realizacje'>;
+  lang: Lang;
+}
+
+const { entry, lang } = Astro.props;
+const { data } = entry;
+const [cover] = data.zdjecia;
+const description = localize(data.opis, lang);
+---
+
+<figure class="flex flex-col gap-2">
+  {cover && (
+    <Image
+      src={cover.zdjecie}
+      alt={localize(cover.alt, lang)}
+      widths={[400, 800, 1200]}
+      sizes="(min-width: 768px) 50vw, 100vw"
+      class="h-auto w-full"
+    />
+  )}
+  <figcaption>
+    <strong>{localize(data.tytul, lang)}</strong>
+    {description && <span class="block text-sm">{description}</span>}
+  </figcaption>
+</figure>

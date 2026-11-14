@@ -1,0 +1,21 @@
+nazwa: Papier offsetowy
+nazwaL10n:
+  pl: Papier offsetowy
+  en: Offset paper
+  de: Offsetpapier
+rodzaj: offsetowy
+gramatury: [50, 60, 80]
+gramaturyOpis:
+  pl: ''
+  en: ''
+  de: ''
+chlonnosc: wysoka
+opis:
+  pl: Farba wsiąka we włókna, a punkt rastra lekko się rozlewa. Czarny tekst jest miękki, matowy i czytelny bez odblasków.
+  en: The ink soaks into the fibres and the halftone dot spreads slightly. Black text looks soft and matt and stays legible without glare.
+  de: Die Farbe dringt in die Fasern ein, der Rasterpunkt läuft leicht auseinander. Schwarzer Text wirkt weich und matt und bleibt ohne Spiegelungen gut lesbar.
+zastosowania:
+  pl: środki instrukcji, instrukcje falcowane
+  en: inner pages of manuals, folded manuals
+  de: Innenteile von Anleitungen, gefalzte Anleitungen
+kolejnosc: 10
