@@ -18,6 +18,7 @@ export const certificateSchema = z.object({
 export const jobOfferSchema = z.object({
   stanowisko: z.string(),
   aktywna: z.boolean().default(true),
+  dataPublikacji: z.coerce.date(),
   miejsce: z.string().default('Jarocin'),
   wymiar: z.enum(['pelny', 'czesc', 'zmianowa']).default('pelny'),
   obowiazki: z.array(z.string()).default([]),

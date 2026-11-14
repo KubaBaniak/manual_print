@@ -38,6 +38,12 @@ export const ofertyPracy = collection({
   schema: {
     stanowisko: fields.slug({ name: { label: 'Stanowisko', validation: { isRequired: true } } }),
     aktywna: fields.checkbox({ label: 'Aktywna (widoczna na stronie)', defaultValue: true }),
+    dataPublikacji: fields.date({
+      label: 'Data publikacji',
+      description: 'Google pokazuje ofertę w wynikach „Praca” tylko z tą datą.',
+      defaultValue: { kind: 'today' },
+      validation: { isRequired: true },
+    }),
     miejsce: fields.text({ label: 'Miejsce pracy', defaultValue: 'Jarocin' }),
     wymiar: fields.select({
       label: 'Wymiar',

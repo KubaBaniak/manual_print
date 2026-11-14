@@ -74,7 +74,7 @@ export function jobPosting(entry: CollectionEntry<'ofertyPracy'>, company: Compa
     '@type': 'JobPosting',
     title: data.stanowisko,
     description: description.join(''),
-    // TODO: datePosted (wymagane przez Google) — dodać pole w CMS, gdy pojawią się linki do ogłoszeń.
+    datePosted: data.dataPublikacji.toISOString().slice(0, 10),
     employmentType: EMPLOYMENT_TYPE[data.wymiar],
     hiringOrganization: { '@type': 'Organization', name: company.nazwaPelna, sameAs: SITE },
     jobLocation: { '@type': 'Place', address: postalAddress(company.drukarnia) },
