@@ -55,4 +55,12 @@ export const en: Dictionary = {
   formSoon: 'The quote form will appear here. Until then, email or call us.',
   articles: 'Articles',
   footerNote: 'Offset print shop in Jarocin, Poland',
+  footer: {
+    company: 'Company',
+    sheet: 'Sheet',
+    resolution: 'Resolution',
+    colourSpace: 'Colour space',
+    printRun: 'Print run',
+    unlimited: 'unlimited',
+  },
 };

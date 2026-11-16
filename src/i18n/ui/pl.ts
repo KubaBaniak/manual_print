@@ -55,6 +55,14 @@ export const pl = {
   formSoon: 'Formularz wyceny pojawi się tutaj. Do tego czasu napisz lub zadzwoń.',
   articles: 'Artykuły',
   footerNote: 'Drukarnia offsetowa w Jarocinie',
+  footer: {
+    company: 'Firma',
+    sheet: 'Arkusz',
+    resolution: 'Rozdzielczość',
+    colourSpace: 'Przestrzeń',
+    printRun: 'Nakład',
+    unlimited: 'nielimitowany',
+  },
 };
 
 export type Dictionary = typeof pl;

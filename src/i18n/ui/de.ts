@@ -55,4 +55,12 @@ export const de: Dictionary = {
   formSoon: 'Hier erscheint das Angebotsformular. Bis dahin schreiben Sie uns oder rufen Sie an.',
   articles: 'Artikel',
   footerNote: 'Offsetdruckerei in Jarocin, Polen',
+  footer: {
+    company: 'Unternehmen',
+    sheet: 'Bogen',
+    resolution: 'Auflösung',
+    colourSpace: 'Farbraum',
+    printRun: 'Auflage',
+    unlimited: 'unbegrenzt',
+  },
 };

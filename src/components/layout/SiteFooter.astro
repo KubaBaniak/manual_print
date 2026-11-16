@@ -1,5 +1,10 @@
 ---
-import { url, type Lang } from '@/i18n/routes';
+import { Image } from 'astro:assets';
+
+import logo from '@/assets/images/marka/logo.png';
+import ColorBar from '@/components/ui/ColorBar.astro';
+import Icon from '@/components/ui/Icon.astro';
+import { hasPage, url, type Lang, type PageKey } from '@/i18n/routes';
 import { getUi, localize } from '@/i18n/ui';
 import { getCompany } from '@/lib/content/queries';
 import { telHref } from '@/lib/format';
@@ -11,63 +16,130 @@ interface Props {
 const { lang } = Astro.props;
 const ui = getUi(lang);
 const company = await getCompany();
+
+// Makieta linkuje do sekcji strony głównej; tu odpowiadają im prawdziwe podstrony.
+const OFFER_KEYS: PageKey[] = ['offer', 'filePrep', 'portfolio', 'guide'];
+const COMPANY_KEYS: PageKey[] = ['about', 'careers', 'contact', 'privacy'];
+const columns = [
+  { id: 'foot-offer', title: ui.nav.offer, keys: OFFER_KEYS },
+  { id: 'foot-company', title: ui.footer.company, keys: COMPANY_KEYS },
+].map((column) => ({ ...column, keys: column.keys.filter((key) => hasPage(lang, key)) }));
+
+const hours = company ? localize(company.godziny, lang) : '';
+const year = new Date().getFullYear();
 ---
 
-<footer class="border-ink/15 border-t text-sm">
-  {company && (
-    <div class="mx-auto grid max-w-6xl gap-6 px-4 py-8 sm:grid-cols-3">
-      <div>
-        <p class="font-bold">{company.nazwaKrotka}</p>
-        <p>{ui.footerNote}</p>
-        <p class="mt-2">
-          {company.drukarnia.ulica}
-          <br />
-          {company.drukarnia.kodMiasto}
-        </p>
-      </div>
-      <div>
-        <p>
-          <a href={`mailto:${company.email}`}>{company.email}</a>
-        </p>
-        {company.telefony.map((phone) => (
-          <p>
-            <a href={telHref(phone.numer)}>{phone.numer}</a>
-          </p>
-        ))}
-        <p class="mt-2 flex gap-3">
-          {company.facebook && (
-            <a href={company.facebook} rel="noopener">
-              Facebook
-            </a>
-          )}
-          {company.youtube && (
-            <a href={company.youtube} rel="noopener">
-              YouTube
-            </a>
-          )}
-          <a href={url(lang, 'privacy')}>{ui.nav.privacy}</a>
-        </p>
-      </div>
-      <div class="text-ink/70">
-        <p>{company.nazwaPelna}</p>
-        <p>
-          {ui.seat}: {company.siedziba.ulica}, {company.siedziba.kodMiasto}
-        </p>
-        {company.sad && (
-          <p>
-            {ui.legal.court}: {company.sad}
-          </p>
-        )}
-        <p>
-          KRS {company.krs} · NIP {company.nip} · REGON {company.regon}
-        </p>
-        {company.kapital && (
-          <p>
-            {ui.legal.capital}: {company.kapital}
-          </p>
-        )}
-        {localize(company.godziny, lang) && <p>{localize(company.godziny, lang)}</p>}
-      </div>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-strip" aria-hidden="true">
+      <Icon name="registration" />
+      <ColorBar tints={[100, 75, 50, 25]} />
+      <Icon name="registration" />
     </div>
-  )}
+    <div class="foot-grid">
+      <div>
+        <a class="foot-logo" href={url(lang, 'home')}>
+          <Image src={logo} alt="" width={30} height={30} />
+          manual_print
+        </a>
+        {company && (
+          <p class="foot-about">
+            {ui.footerNote}
+            <br />
+            {company.drukarnia.ulica}, {company.drukarnia.kodMiasto}
+            {hours && (
+              <>
+                <br />
+                {hours}
+              </>
+            )}
+          </p>
+        )}
+      </div>
+      {columns.map((column) => (
+        <nav aria-labelledby={column.id}>
+          {/* Tytuł kolumny to <p>, nie nagłówek: stopka nie ma zaburzać konspektu strony */}
+          <p class="foot-title" id={column.id}>
+            {column.title}
+          </p>
+          <ul>
+            {column.keys.map((key) => (
+              <li>
+                <a href={url(lang, key)}>{ui.nav[key]}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      ))}
+      {company && (
+        <div>
+          <p class="foot-title">{ui.nav.contact}</p>
+          <ul>
+            <li>
+              <a href={`mailto:${company.email}`}>{company.email}</a>
+            </li>
+            {company.telefony.map((phone) => (
+              <li>
+                <a href={telHref(phone.numer)}>{phone.numer}</a>
+              </li>
+            ))}
+            {company.facebook && (
+              <li>
+                <a href={company.facebook} target="_blank" rel="noopener">
+                  Facebook <span aria-hidden="true">↗</span>
+                </a>
+              </li>
+            )}
+            {company.youtube && (
+              <li>
+                <a href={company.youtube} target="_blank" rel="noopener">
+                  YouTube <span aria-hidden="true">↗</span>
+                </a>
+              </li>
+            )}
+          </ul>
+        </div>
+      )}
+    </div>
+  </div>
+  <div class="wrap">
+    {company && (
+      <p class="foot-legal">
+        {[
+          company.nazwaPelna,
+          `${ui.seat}: ${company.siedziba.ulica}, ${company.siedziba.kodMiasto}`,
+          company.sad,
+          `KRS ${company.krs}`,
+          `NIP ${company.nip}`,
+          `REGON ${company.regon}`,
+          company.kapital && `${ui.legal.capital}: ${company.kapital}`,
+        ]
+          .filter(Boolean)
+          .join(' · ')}
+      </p>
+    )}
+    <p class="foot-meta">
+      <span>
+        {ui.footer.sheet}: <b>1/1</b>
+      </span>
+      <span>
+        {ui.footer.resolution}: <b data-dpi>96 DPI</b>
+      </span>
+      <span>
+        {ui.footer.colourSpace}: <b>sRGB → CMYK</b>
+      </span>
+      <span>
+        {ui.footer.printRun}: <b>{ui.footer.unlimited}</b>
+      </span>
+      <span>
+        © <b>{year} Manual Print</b>
+      </span>
+    </p>
+  </div>
 </footer>
+
+<script>
+  // Ozdobnik z makiety: „rozdzielczość” = DPI ekranu. Bez JS zostaje 96 DPI.
+  const dpi = document.querySelector('[data-dpi]');
+  if (dpi) dpi.textContent = `${Math.round(96 * (window.devicePixelRatio || 1))} DPI`;
+</script>

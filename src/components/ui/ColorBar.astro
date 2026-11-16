@@ -6,13 +6,15 @@
  */
 interface Props {
   thin?: boolean;
+  /** Własne stopnie pokrycia w %, np. [100, 75, 50, 25] (stopka). Domyślnie 100/50/25. */
+  tints?: number[];
   class?: string;
 }
 
-const { thin = false, class: className } = Astro.props;
+const { thin = false, tints: customTints, class: className } = Astro.props;
 
 const inks = ['cyan', 'magenta', 'yellow', 'ink'] as const;
-const tints = thin ? [100] : [100, 50, 25];
+const tints = customTints ?? (thin ? [100] : [100, 50, 25]);
 
 const swatches = tints.flatMap((tint) =>
   inks.map((ink) =>
