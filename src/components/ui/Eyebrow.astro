@@ -25,5 +25,7 @@ const DOT_CLASS = {
 
 <p class:list={['eyebrow', className]} {...rest}>
   {icon ? <Icon name={icon} size="sm" /> : dot && <i class={DOT_CLASS[dot]} aria-hidden="true" />}
-  <slot />
+  <span>
+    <slot />
+  </span>
 </p>

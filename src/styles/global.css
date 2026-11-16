@@ -156,11 +156,16 @@
     color: var(--color-ink-soft);
     display: flex;
     gap: 0.6rem;
-    align-items: center;
-    flex-wrap: wrap;
+    /* Kropka zostaje przy pierwszej linii, gdy tekst się zawija (bez wrap, żeby nie spadała do osobnej linii). */
+    align-items: flex-start;
     margin: 0;
 
+    & > span {
+      min-width: 0;
+    }
     & i {
+      flex: none;
+      margin-top: 0.4em;
       display: inline-block;
       width: 0.6rem;
       height: 0.6rem;
