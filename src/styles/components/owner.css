@@ -1,0 +1,157 @@
+/* Właściciel i czcionka ołowiana (odbitka) z makiety wariantu 6 (OwnerProof.astro), w stopce sekcji „Historia”. */
+@layer components {
+  .owner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.4rem;
+    align-items: center;
+    max-width: 580px;
+
+    & img {
+      flex: none;
+      width: 180px;
+      height: 225px;
+      object-fit: cover;
+      object-position: 50% 15%;
+      display: block;
+      border: 6px solid #edebe6;
+    }
+    /* Tekst stoi obok zdjęcia, a przy mocno powiększonej czcionce schodzi pod nie. */
+    & p {
+      flex: 1 1 11rem;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    & b {
+      font: 700 1.05rem var(--font-display);
+      display: block;
+      margin-bottom: 0.3rem;
+    }
+    & span {
+      color: var(--color-on-dark-soft);
+      font-size: 0.95rem;
+    }
+  }
+  .lead-type {
+    display: grid;
+    gap: 1rem;
+    min-width: 0;
+  }
+  .type-stage {
+    perspective: 900px;
+    border: 0;
+    background: none;
+    padding: 0;
+    cursor: pointer;
+    text-align: left;
+    color: inherit;
+    font: inherit;
+    max-width: 100%;
+    justify-self: start;
+  }
+  .type-flip {
+    display: grid;
+    transform-style: preserve-3d;
+    transition: transform 1s cubic-bezier(0.6, 0, 0.2, 1);
+  }
+  .type-face {
+    grid-area: 1 / 1;
+    display: flex;
+    flex-wrap: wrap;
+    /* odstęp między wyrazami = justunek 12px + światła 4px po obu stronach, jak w makiecie */
+    gap: 4px 20px;
+    backface-visibility: hidden;
+
+    /* Wiersz łamie się między wyrazami, a nie w środku wyrazu. */
+    & .type-word {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    & i {
+      width: 30px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      font: 900 19px / 1 var(--font-display);
+      font-style: normal;
+    }
+    /* Metal: litery lustrzane, jak na prawdziwej czcionce. */
+    &.metal {
+      transform: scaleX(-1);
+
+      & i {
+        color: #cfcad2;
+        background: linear-gradient(180deg, #5a5260, #3b353f);
+        border: 1px solid #6a6270;
+        box-shadow: inset 0 -3px 0 rgb(0 0 0 / 0.35);
+      }
+    }
+    /* Odbitka: druga strona składu, czytelna po obrocie. */
+    &.print {
+      transform: rotateY(180deg);
+
+      & i {
+        color: var(--color-ink);
+        background: #f2efe8;
+        border: 1px solid #f2efe8;
+      }
+    }
+  }
+  .type-stage[aria-pressed='true'] .type-flip,
+  .type-stage:not(.is-ready):focus-visible .type-flip {
+    transform: rotateY(180deg);
+  }
+  /* Tylko prawdziwy kursor: na dotyku „przyklejony” hover blokowałby powrót po drugim stuknięciu. */
+  @media (hover: hover) {
+    .type-stage:hover .type-flip {
+      transform: rotateY(180deg);
+    }
+  }
+  .fact {
+    border: 1px solid var(--color-dark-rule);
+    padding: 0.9rem 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 0.8rem;
+    align-items: flex-start;
+    max-width: 520px;
+
+    & b {
+      font: 600 0.62rem / 1 var(--font-mono);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      background: var(--color-yellow);
+      color: var(--color-ink);
+      padding: 0.3rem 0.4rem;
+      margin-top: 0.15rem;
+    }
+    & p {
+      flex: 1 1 12rem;
+      min-width: 0;
+      color: var(--color-on-dark);
+      font-size: 0.95rem;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .owner img {
+      width: 135px;
+      height: 172px;
+    }
+    .type-face i {
+      width: 24px;
+      height: 34px;
+      font-size: 15px;
+    }
+    .type-face {
+      column-gap: 16px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .type-flip {
+      transition: none;
+    }
+  }
+}

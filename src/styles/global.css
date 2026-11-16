@@ -19,6 +19,7 @@
 @import './components/file-prep.css';
 @import './components/bleed-preview.css';
 @import './components/history.css';
+@import './components/owner.css';
 
 /* Tokeny z makiety wariantu 6 (design/makiety/wariant-6.html, :root). Nazwy klas: bg-paper, text-ink-soft, border-rule, bg-cyan, font-display… */
 @theme {

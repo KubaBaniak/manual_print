@@ -42,6 +42,11 @@ export const de: Dictionary = {
   downloads: 'Downloads',
   history: 'Geschichte',
   archivePhoto: 'Archivfoto',
+  // {word} zastępuje napis ze składu (OwnerProof.astro)
+  leadType: {
+    label: 'Bleilettern mit dem Schriftzug {word}. Klicken, um einen Abzug zu machen',
+    fact: 'Wissenswertes',
+  },
   certificates: 'Zertifikate',
   certificate: 'Zertifikat',
   accreditation: 'Akkreditierung',

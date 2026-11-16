@@ -1,0 +1,78 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+
+import type { Lang } from '@/i18n/routes';
+import { getUi } from '@/i18n/ui';
+
+interface Props {
+  owner: CollectionEntry<'home'>['data']['wlasciciel'];
+  /** Tekst ciekawostki pod składem (home → historia.ciekawostka) */
+  fact?: string;
+  lang: Lang;
+}
+
+/** Napis złożony z czcionek ołowianych (nazwa własna, taka sama we wszystkich językach). */
+const WORD = 'Drukarnia Czechak';
+
+const { owner, fact, lang } = Astro.props;
+const ui = getUi(lang);
+const words = WORD.toUpperCase().split(' ');
+---
+
+{(owner.imie || owner.zdjecie) && (
+  <div class="owner">
+    {owner.zdjecie && (
+      <Image
+        src={owner.zdjecie}
+        alt={owner.zdjecieAlt || owner.imie}
+        widths={[180, 270, 360, 540]}
+        sizes="(max-width: 640px) 135px, 180px"
+        loading="lazy"
+      />
+    )}
+    <p>
+      {owner.imie && <b>{owner.imie}</b>}
+      {owner.opis && <span>{owner.opis}</span>}
+    </p>
+  </div>
+)}
+<div class="lead-type">
+  <button
+    class="type-stage"
+    type="button"
+    aria-pressed="false"
+    aria-label={ui.leadType.label.replace('{word}', WORD)}
+    data-proof
+  >
+    <span class="type-flip" aria-hidden="true">
+      {['metal', 'print'].map((face) => (
+        <span class:list={['type-face', face]}>
+          {words.map((word) => (
+            <span class="type-word">
+              {[...word].map((letter) => (
+                <i>{letter}</i>
+              ))}
+            </span>
+          ))}
+        </span>
+      ))}
+    </span>
+  </button>
+  {fact && (
+    <div class="fact">
+      <b>{ui.leadType.fact}</b>
+      <p>{fact}</p>
+    </div>
+  )}
+</div>
+
+<script>
+  // Bez JS odbitkę robi samo najechanie albo fokus (CSS); z JS przycisk przełącza stan (aria-pressed).
+  for (const stage of document.querySelectorAll<HTMLButtonElement>('[data-proof]')) {
+    stage.classList.add('is-ready');
+    stage.addEventListener('click', () => {
+      stage.setAttribute('aria-pressed', String(stage.getAttribute('aria-pressed') !== 'true'));
+    });
+  }
+</script>

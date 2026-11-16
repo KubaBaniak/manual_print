@@ -45,6 +45,11 @@ export const pl = {
   downloads: 'Do pobrania',
   history: 'Historia',
   archivePhoto: 'Zdjęcie archiwalne',
+  // {word} zastępuje napis ze składu (OwnerProof.astro)
+  leadType: {
+    label: 'Czcionki ołowiane z napisem {word}. Kliknij, żeby zrobić odbitkę',
+    fact: 'Ciekawostka',
+  },
   certificates: 'Certyfikaty',
   certificate: 'Certyfikat',
   accreditation: 'akredytacja',

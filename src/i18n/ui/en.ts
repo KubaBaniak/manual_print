@@ -42,6 +42,11 @@ export const en: Dictionary = {
   downloads: 'Downloads',
   history: 'History',
   archivePhoto: 'Archival photo',
+  // {word} zastępuje napis ze składu (OwnerProof.astro)
+  leadType: {
+    label: 'Lead type set to read {word}. Click to make a proof print',
+    fact: 'Did you know',
+  },
   certificates: 'Certificates',
   certificate: 'Certificate',
   accreditation: 'accreditation',
