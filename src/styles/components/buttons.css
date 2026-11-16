@@ -1,0 +1,163 @@
+/* Przyciski z makiety wariantu 6: efekt spadu na każdym przycisku (Button.astro) i link ze strzałką (LinkArrow.astro).
+   Hover/focus: kolor wychodzi 3 mm poza format (spad), krawędź formatu to przerywana linia cięcia,
+   w narożnikach pojawiają się znaczniki cięcia i plakietka +3mm. */
+@layer components {
+  .btn {
+    --bfill: var(--color-cyan);
+    --bfg: var(--color-ink);
+    --bcut: var(--color-magenta);
+    --bmark: var(--color-ink);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font: 600 1rem var(--font-body);
+    text-decoration: none;
+    padding: 1rem 1.55rem;
+    border: 0;
+    cursor: pointer;
+    position: relative;
+    isolation: isolate;
+    color: var(--bfg);
+    background: none;
+    white-space: nowrap;
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--bfill);
+      z-index: -1;
+      transition: inset 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border: 1.5px dashed var(--bcut);
+      opacity: 0;
+      transition: opacity 0.2s;
+      pointer-events: none;
+    }
+    &:hover::before,
+    &:focus-visible::before {
+      inset: -6px;
+    }
+    &:hover::after,
+    &:focus-visible::after {
+      opacity: 1;
+    }
+    &:hover .marks,
+    &:focus-visible .marks {
+      opacity: 1;
+      inset: -19px;
+    }
+    &:hover .marks::after,
+    &:focus-visible .marks::after {
+      transform: none;
+    }
+    &:focus-visible {
+      outline: none;
+    }
+    &:hover .arr {
+      transform: translateX(3px);
+    }
+    @media (max-width: 640px) {
+      white-space: normal;
+    }
+  }
+
+  /* Znaczniki cięcia: osiem kresek w narożnikach (po dwie na róg), rysowane gradientami */
+  .btn .marks {
+    --mk: linear-gradient(var(--bmark), var(--bmark));
+    position: absolute;
+    inset: -15px;
+    pointer-events: none;
+    opacity: 0;
+    transition:
+      opacity 0.2s,
+      inset 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+    background:
+      var(--mk) 0 15px / 9px 1px no-repeat,
+      var(--mk) 15px 0 / 1px 9px no-repeat,
+      var(--mk) 100% 15px / 9px 1px no-repeat,
+      var(--mk) calc(100% - 15px) 0 / 1px 9px no-repeat,
+      var(--mk) 0 calc(100% - 15px) / 9px 1px no-repeat,
+      var(--mk) 15px 100% / 1px 9px no-repeat,
+      var(--mk) 100% calc(100% - 15px) / 9px 1px no-repeat,
+      var(--mk) calc(100% - 15px) 100% / 1px 9px no-repeat;
+
+    &::after {
+      content: '+3mm';
+      position: absolute;
+      top: -6px;
+      right: -14px;
+      font: 600 0.6rem/1 var(--font-mono);
+      letter-spacing: 0.06em;
+      background: var(--color-magenta);
+      color: var(--color-white);
+      padding: 3px 5px;
+      transform: translateY(4px);
+      transition: transform 0.2s;
+    }
+  }
+  .btn .arr {
+    transition: transform 0.25s;
+  }
+  .btn-sm {
+    padding: 0.6rem 1rem;
+    font-size: 0.9rem;
+
+    & .marks {
+      inset: -13px;
+    }
+    &:hover .marks {
+      inset: -16px;
+    }
+  }
+  .btn-dark {
+    --bfill: var(--color-ink);
+    --bfg: var(--color-paper);
+    --bcut: var(--color-cyan);
+  }
+  .on-dark .btn {
+    --bmark: var(--color-on-dark);
+  }
+  .on-dark .btn-dark {
+    --bfill: var(--color-paper);
+    --bfg: var(--color-ink);
+  }
+
+  .link-arrow {
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    gap: 0.45rem;
+    align-items: center;
+    padding-block: 0.5rem;
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat;
+    transition: background-size 0.3s;
+
+    &:hover {
+      background-size: 100% 1.5px;
+    }
+    &::after {
+      content: '→';
+      transition: transform 0.2s;
+    }
+    &:hover::after {
+      transform: translateX(4px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn::before,
+    .btn::after,
+    .btn .marks,
+    .btn .marks::after,
+    .btn .arr,
+    .link-arrow,
+    .link-arrow::after {
+      transition: none;
+    }
+  }
+}

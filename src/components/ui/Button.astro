@@ -1,0 +1,51 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends Omit<HTMLAttributes<'a'>, 'type'> {
+  /** Z href renderuje <a>, bez href <button>. */
+  href?: string;
+  type?: 'button' | 'submit';
+  variant?: 'primary' | 'dark';
+  size?: 'md' | 'sm';
+  arrow?: '→' | '↗' | false;
+  /** Nowa karta: target="_blank" rel="noopener" */
+  external?: boolean;
+  class?: string;
+}
+
+const {
+  href,
+  type = 'button',
+  variant = 'primary',
+  size = 'md',
+  arrow = false,
+  external = false,
+  class: className,
+  ...rest
+} = Astro.props;
+
+const classes = ['btn', variant === 'dark' && 'btn-dark', size === 'sm' && 'btn-sm', className];
+const externalAttrs = external ? { target: '_blank', rel: 'noopener' } : {};
+---
+
+{href ? (
+  <a href={href} class:list={classes} {...externalAttrs} {...rest}>
+    <slot />
+    {arrow && (
+      <span class="arr" aria-hidden="true">
+        {arrow}
+      </span>
+    )}
+    <span class="marks" aria-hidden="true" />
+  </a>
+) : (
+  <button type={type} class:list={classes} {...rest}>
+    <slot />
+    {arrow && (
+      <span class="arr" aria-hidden="true">
+        {arrow}
+      </span>
+    )}
+    <span class="marks" aria-hidden="true" />
+  </button>
+)}

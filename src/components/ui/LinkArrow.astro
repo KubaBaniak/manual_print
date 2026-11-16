@@ -1,0 +1,19 @@
+---
+interface Props {
+  href: string;
+  external?: boolean;
+  class?: string;
+}
+
+const { href, external = false, class: className } = Astro.props;
+---
+
+<!-- Komponent, nie sama klasa: wymusza spójny markup, a strzałkę rysuje ::after (dekoracyjna) -->
+<a
+  href={href}
+  class:list={['link-arrow', className]}
+  target={external ? '_blank' : undefined}
+  rel={external ? 'noopener' : undefined}
+>
+  <slot />
+</a>
