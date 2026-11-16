@@ -21,9 +21,11 @@ const data = certificate?.data;
 const validUntil = data?.waznyDo;
 
 const issuer = data?.jednostkaSkrot || data?.jednostka;
+// Pełna `jednostka` zawiera już akredytację, więc dopisujemy ją tylko przy skrócie.
+const showAccreditation = Boolean(data?.jednostkaSkrot && data?.akredytacja);
 const details = [
   [ui.certificate, issuer].filter(Boolean).join(' '),
-  data?.akredytacja ? `${ui.accreditation} ${data.akredytacja}` : '',
+  showAccreditation ? `${ui.accreditation} ${data?.akredytacja}` : '',
 ]
   .filter(Boolean)
   .join(', ');
@@ -35,7 +37,10 @@ const details = [
     <div>
       <b>{title || data.nazwa}</b>
       <span>
-        {details} · {ui.validUntil} {formatCertDate(validUntil, lang)}
+        {details}{' '}
+        <span class="nw">
+          · {ui.validUntil}&nbsp;{formatCertDate(validUntil, lang)}
+        </span>
       </span>
     </div>
   </a>

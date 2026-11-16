@@ -35,10 +35,11 @@ export async function getValidCertificates(): Promise<CollectionEntry<'certyfika
 /** Certyfikat ISO 9001 do plakietki w hero; undefined, gdy brak albo wygasł (data z CMS, bez zgadywania). */
 export async function getIsoCertificate(): Promise<CollectionEntry<'certyfikaty'> | undefined> {
   const valid = await getValidCertificates();
-  return valid.find(
-    (entry) =>
-      entry.data.nazwa.startsWith('ISO 9001') && entry.data.waznyDo && !isExpired(entry.data.waznyDo),
+  const matching = valid.filter(
+    (entry) => /ISO\s*9001/i.test(entry.data.nazwa) && entry.data.waznyDo && !isExpired(entry.data.waznyDo),
   );
+  // Gdy pasuje kilka, bierzemy ten z najpóźniejszą datą ważności.
+  return matching.sort((a, b) => (b.data.waznyDo?.getTime() ?? 0) - (a.data.waznyDo?.getTime() ?? 0))[0];
 }
 
 export async function getPapers(): Promise<CollectionEntry<'papiery'>[]> {

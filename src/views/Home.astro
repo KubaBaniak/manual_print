@@ -14,7 +14,7 @@ import SectionHead from '@/components/ui/SectionHead.astro';
 import { url, type Lang } from '@/i18n/routes';
 import { getUi } from '@/i18n/ui';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { getCompany, getPortfolio, getServices, getValidCertificates } from '@/lib/content/queries';
+import { getCompany, getIsoCertificate, getPortfolio, getServices } from '@/lib/content/queries';
 import type { Alternates } from '@/lib/routing/pages';
 import { localBusiness } from '@/lib/seo/json-ld';
 
@@ -28,7 +28,7 @@ const ui = getUi(lang);
 const data = (await getEntry('home', `${lang}/home`))?.data;
 const services = (await getServices(lang)).filter((service) => service.data.wyrozniona);
 const portfolio = await getPortfolio((item) => item.data.wyroznione);
-const [certificate] = await getValidCertificates();
+const certificate = await getIsoCertificate();
 const company = await getCompany();
 ---
 

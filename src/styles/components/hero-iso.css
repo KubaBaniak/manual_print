@@ -34,5 +34,8 @@
       font: 400 0.7rem/1.5 var(--font-mono);
       color: var(--color-ink-soft);
     }
+    & .nw {
+      white-space: nowrap;
+    }
   }
 }

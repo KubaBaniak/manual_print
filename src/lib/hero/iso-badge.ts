@@ -5,7 +5,11 @@ import type { Lang } from '@/i18n/routes';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
-/** Certyfikat jest ważny przez cały dzień `waznyDo` (data z CMS to północ UTC tego dnia). */
+/**
+ * Certyfikat jest ważny przez cały dzień `waznyDo` (data z CMS to północ UTC tego dnia).
+ * Koniec liczymy w UTC, więc plakietka znika ok. 01:00-02:00 czasu warszawskiego następnego dnia
+ * (godzinę lub dwie po północy lokalnej); to świadome uproszczenie.
+ */
 export function isExpired(validUntil: Date | string | number, now: number = Date.now()): boolean {
   return now >= new Date(validUntil).getTime() + DAY_MS;
 }
