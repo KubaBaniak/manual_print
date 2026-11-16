@@ -26,9 +26,9 @@
   --color-on-dark-soft: #b9b3bd;
   --color-dark-rule: #4a4350;
 
-  /* Fonty: nazwy "… Variable" pochodzą z src/styles/fonts.css (Fontsource) */
-  --font-display: 'Unbounded Variable', 'Arial Black', system-ui, sans-serif;
-  --font-body: 'Figtree Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* Fonty: nazwy "… Variable" i "… Fallback" pochodzą z src/styles/fonts.css */
+  --font-display: 'Unbounded Variable', 'Unbounded Fallback', system-ui, sans-serif;
+  --font-body: 'Figtree Variable', 'Figtree Fallback', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, monospace;
 
   /* Szerokość treści (klasa max-w-page) */

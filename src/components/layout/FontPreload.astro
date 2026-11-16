@@ -1,0 +1,24 @@
+---
+// Wstępne ładowanie fontów widocznych od razu (nagłówki, tekst). Te same pliki co w src/styles/fonts.css,
+// więc Vite nadaje im ten sam hash i przeglądarka nie pobiera ich dwa razy.
+// Unbounded latin-ext (118 KB) świadomie pominięty: konkuruje z LCP, a zastępczy font ma dopasowane wymiary.
+import figtreeLatinExt from '@fontsource-variable/figtree/files/figtree-latin-ext-wght-normal.woff2?url';
+import figtreeLatin from '@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2?url';
+import unboundedLatin from '@fontsource-variable/unbounded/files/unbounded-latin-wght-normal.woff2?url';
+
+import type { Lang } from '@/i18n/routes';
+
+interface Props {
+  lang: Lang;
+}
+
+// Polskie znaki (ą, ę, ł, ś…) są w latin-ext; niemieckie umlauty mieszczą się w latin.
+const files =
+  Astro.props.lang === 'pl'
+    ? [unboundedLatin, figtreeLatin, figtreeLatinExt]
+    : [unboundedLatin, figtreeLatin];
+---
+
+{files.map((href) => (
+  <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />
+))}
