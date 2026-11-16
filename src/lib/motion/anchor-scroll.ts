@@ -93,7 +93,7 @@ function onClick(event: MouseEvent): void {
   const target = document.getElementById(id);
   if (!target) return;
   event.preventDefault();
-  void scrollToTarget(target, anchor.hash);
+  scrollToTarget(target, anchor.hash).catch((error: unknown) => console.warn('anchor-scroll', error));
 }
 
 /** Płynne przewijanie do #kotwic. GSAP ładuje się dopiero przy pierwszym kwalifikującym się kliknięciu. */

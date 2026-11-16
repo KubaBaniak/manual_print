@@ -15,8 +15,11 @@
     initMotion(Array.from(document.querySelectorAll('[data-a]')));
   }
 
-  void loadMotion();
+  // Brak animacji nie psuje strony (treść jest widoczna), więc błąd ładowania tylko logujemy.
+  loadMotion().catch((error: unknown) => console.warn('Motion: nie udało się załadować animacji', error));
 
   // Kotwice działają na każdej stronie, niezależnie od [data-a]; sam moduł nie importuje GSAP-a.
-  void import('@/lib/motion/anchor-scroll').then(({ initAnchorScroll }) => initAnchorScroll());
+  import('@/lib/motion/anchor-scroll')
+    .then(({ initAnchorScroll }) => initAnchorScroll())
+    .catch((error: unknown) => console.warn('Motion: kotwice działają natywnie', error));
 </script>
