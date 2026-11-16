@@ -33,6 +33,11 @@ export const pl = {
   absorbencyLevels: { niska: 'niska', srednia: 'średnia', wysoka: 'wysoka' },
   uses: 'Zastosowanie',
   paperFan: { tablist: 'Rodzaje papieru', loupe: 'Pod lupą: raster K 50%, kąt 45°' },
+  paperAxis: {
+    title: 'Gramatura: od cienkiej instrukcji do kartonu',
+    hint: 'Grubość kreski = grubość arkusza · g/m²',
+    bands: { instructions: 'Instrukcje i środki', covers: 'Okładki', board: 'Karton' },
+  },
   inkBehaviour: 'Jak zachowuje się farba',
   requirements: 'Wymagania techniczne',
   rejectReasons: 'Najczęstsze powody odrzucenia pliku',

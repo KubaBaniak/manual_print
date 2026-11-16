@@ -27,7 +27,7 @@ const DEFAULT_LOOK: Look = { texture: 'tex-offset', blur: 0.6 };
 
 const METER_LEVEL: Record<Absorbency, number> = { niska: 1, srednia: 2, wysoka: 3 };
 
-interface GsmRange {
+export interface GsmRange {
   from: number;
   to: number;
 }

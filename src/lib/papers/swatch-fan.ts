@@ -1,4 +1,5 @@
 // Wzornik papierów: wybór próbnika (WAI-ARIA tabs, roving tabindex) i rozkładanie wachlarza przy wejściu w widok.
+import { growAxis, highlightAxis, readRange } from '@/lib/papers/gsm-axis-dom';
 import { nextTabIndex } from '@/lib/papers/tabs';
 
 const UNFOLD_QUERY = '(min-width: 641px) and (prefers-reduced-motion: no-preference)';
@@ -6,6 +7,7 @@ const UNFOLD_QUERY = '(min-width: 641px) and (prefers-reduced-motion: no-prefere
 const UNFOLD_MS = 1300;
 
 interface Parts {
+  root: HTMLElement;
   fan: HTMLElement;
   tabs: HTMLElement[];
   panels: HTMLElement[];
@@ -19,10 +21,10 @@ function findParts(root: HTMLElement): Parts | null {
     const panel = document.getElementById(tab.getAttribute('aria-controls') ?? '');
     return panel ? [panel] : [];
   });
-  return tabs.length > 0 && panels.length === tabs.length ? { fan, tabs, panels } : null;
+  return tabs.length > 0 && panels.length === tabs.length ? { root, fan, tabs, panels } : null;
 }
 
-function selectTab({ tabs, panels }: Parts, index: number): void {
+function selectTab({ root, tabs, panels }: Parts, index: number): void {
   for (const [i, tab] of tabs.entries()) {
     tab.setAttribute('aria-selected', String(i === index));
     tab.tabIndex = i === index ? 0 : -1;
@@ -31,6 +33,8 @@ function selectTab({ tabs, panels }: Parts, index: number): void {
     panel.hidden = i !== index;
     panel.toggleAttribute('data-on', i === index);
   }
+  const tab = tabs[index];
+  if (tab) highlightAxis(root, readRange(tab));
 }
 
 /** Wachlarz zamknięty w stos, rozkłada się raz, gdy wejdzie w widok; bez ruchu od razu gotowy. */
@@ -76,4 +80,5 @@ export function initSwatchFan(root: HTMLElement): void {
   if (!parts) return;
   bindTabs(parts);
   setupUnfold(parts);
+  growAxis(root);
 }

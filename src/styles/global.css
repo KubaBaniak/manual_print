@@ -15,6 +15,7 @@
 @import './components/process.css';
 @import './components/papers.css';
 @import './components/papers-loupe.css';
+@import './components/papers-axis.css';
 
 /* Tokeny z makiety wariantu 6 (design/makiety/wariant-6.html, :root). Nazwy klas: bg-paper, text-ink-soft, border-rule, bg-cyan, font-display… */
 @theme {

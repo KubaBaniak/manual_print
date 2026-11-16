@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 
+import PaperAxis from '@/components/sections/PaperAxis.astro';
 import PaperPanel from '@/components/sections/PaperPanel.astro';
 import SectionHead from '@/components/ui/SectionHead.astro';
 import type { Lang } from '@/i18n/routes';
@@ -40,6 +41,8 @@ const papers = (await getPapers()).map((entry) => toPaperView(entry, lang));
               aria-selected={index === 0 ? 'true' : 'false'}
               aria-controls={`paper-panel-${index}`}
               tabindex={index === 0 ? 0 : -1}
+              data-from={paper.range?.from}
+              data-to={paper.range?.to}
             >
               <span class:list={['tex', paper.texture]} aria-hidden="true" />
               <span class="lbl">
@@ -56,6 +59,7 @@ const papers = (await getPapers()).map((entry) => toPaperView(entry, lang));
           ))}
         </div>
       </div>
+      <PaperAxis selected={papers[0]} lang={lang} />
     </div>
     <script>
       import { initSwatchFan } from '@/lib/papers/swatch-fan';

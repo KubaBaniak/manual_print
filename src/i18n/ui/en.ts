@@ -30,6 +30,11 @@ export const en: Dictionary = {
   absorbencyLevels: { niska: 'low', srednia: 'medium', wysoka: 'high' },
   uses: 'Used for',
   paperFan: { tablist: 'Paper types', loupe: 'Under the loupe: K 50% screen, 45° angle' },
+  paperAxis: {
+    title: 'Weight: from thin manuals to board',
+    hint: 'Line thickness = sheet thickness · gsm',
+    bands: { instructions: 'Manuals and inner pages', covers: 'Covers', board: 'Board' },
+  },
   inkBehaviour: 'How the ink behaves',
   requirements: 'Technical requirements',
   rejectReasons: 'Most common reasons a file is rejected',

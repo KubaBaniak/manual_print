@@ -1,0 +1,53 @@
+---
+import type { Lang } from '@/i18n/routes';
+import { getUi } from '@/i18n/ui';
+import { axisPosition, BANDS, bandSpan, isTickOn, MARKS, tickSize } from '@/lib/papers/gsm-axis';
+import type { PaperView } from '@/lib/papers/paper-view';
+
+interface Props {
+  /** Papier zaznaczony na starcie (podświetla kreski także bez JS). */
+  selected?: PaperView;
+  lang: Lang;
+}
+
+const { selected, lang } = Astro.props;
+const { paperAxis: text } = getUi(lang);
+const range = selected?.range ?? null;
+---
+
+{/* Oś jest dodatkiem do panelu (gramatura wybranego papieru stoi tam tekstem), więc czytniki ekranu ją pomijają. */}
+<div class="gsm" aria-hidden="true">
+  <div class="gsm-head">
+    <h3>{text.title}</h3>
+    <span class="mono">{text.hint}</span>
+  </div>
+  <div class="gsm-scroll">
+    <div class:list={['gsm-axis', { 'has-sel': range }]} data-gsm-axis>
+      {MARKS.map((gsm) => {
+        const band = BANDS.find(({ from }) => from === gsm);
+        const { thickness, length } = tickSize(gsm);
+        return (
+          <div
+            class:list={['tick', { on: isTickOn(gsm, range) }]}
+            data-g={gsm}
+            style={`left:${axisPosition(gsm).toFixed(2)}%;--th:${thickness}px;--len:${length}px`}
+          >
+            <small>{band ? text.bands[band.key] : ''}</small>
+            <i />
+            <b>{gsm}</b>
+          </div>
+        );
+      })}
+    </div>
+    <div class="gsm-zones">
+      {BANDS.map((band) => {
+        const { left, width } = bandSpan(band);
+        return (
+          <span style={`left:${left.toFixed(2)}%;width:${width.toFixed(2)}%`}>
+            {text.bands[band.key]} · {band.from}–{band.to} g
+          </span>
+        );
+      })}
+    </div>
+  </div>
+</div>

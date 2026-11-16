@@ -30,6 +30,11 @@ export const de: Dictionary = {
   absorbencyLevels: { niska: 'niedrig', srednia: 'mittel', wysoka: 'hoch' },
   uses: 'Einsatz',
   paperFan: { tablist: 'Papierarten', loupe: 'Unter der Lupe: Raster K 50 %, Winkel 45°' },
+  paperAxis: {
+    title: 'Grammatur: von dünnen Anleitungen bis Karton',
+    hint: 'Strichstärke = Blattstärke · g/m²',
+    bands: { instructions: 'Anleitungen und Innenteile', covers: 'Umschläge', board: 'Karton' },
+  },
   inkBehaviour: 'Wie sich die Farbe verhält',
   requirements: 'Technische Anforderungen',
   rejectReasons: 'Häufigste Gründe für abgelehnte Druckdaten',
