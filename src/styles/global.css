@@ -109,6 +109,21 @@
 }
 
 @layer components {
+  /* Ikony (Icon.astro): rozmiary z makiety, .ico 28px i .ico-lg 44px; .ico-sm 20px (eyebrow) */
+  .ico {
+    width: 28px;
+    height: 28px;
+    flex: none;
+    color: var(--color-ink);
+  }
+  .ico-lg {
+    width: 44px;
+    height: 44px;
+  }
+  .ico-sm {
+    width: 20px;
+    height: 20px;
+  }
   .wrap {
     max-width: var(--max);
     margin-inline: auto;
