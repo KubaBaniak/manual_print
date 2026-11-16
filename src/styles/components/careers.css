@@ -1,0 +1,109 @@
+/* Sekcja „Kariera” z makiety wariantu 6 (CareersSection.astro). */
+@layer components {
+  .jobs-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: start;
+  }
+  .jobs-copy {
+    display: grid;
+    gap: 1.3rem;
+    min-width: 0;
+
+    & .sec-head {
+      grid-template-columns: minmax(0, 1fr);
+      margin-bottom: 0;
+    }
+  }
+  .jobs-actions {
+    display: flex;
+    gap: 1.6rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .job-list {
+    display: grid;
+    gap: 1rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    min-width: 0;
+  }
+  .job {
+    position: relative;
+    border: 1.5px solid var(--color-ink);
+    background: var(--color-white);
+    padding: 1.3rem 1.4rem;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 1.1rem;
+    align-items: center;
+    transition:
+      transform 0.25s,
+      box-shadow 0.25s;
+
+    &:hover,
+    &:focus-within {
+      transform: translate(-3px, -3px);
+      box-shadow: 6px 6px 0 var(--color-cyan);
+    }
+    & .ico {
+      width: 36px;
+      height: 36px;
+    }
+    & b {
+      font: 700 1.05rem var(--font-display);
+      display: block;
+      overflow-wrap: anywhere;
+    }
+    & div > span {
+      font-size: 0.88rem;
+      color: var(--color-ink-soft);
+    }
+    /* Cała karta klika się w ofertę na naszej stronie; „Aplikuj” leży nad nią (brak zagnieżdżonych linków). */
+    & .job-link {
+      text-decoration: none;
+
+      &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+      }
+    }
+    & .go {
+      position: relative;
+      z-index: 1;
+      font: 600 0.7rem var(--font-mono);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: 1px solid var(--color-ink);
+      padding: 0.35rem 0.5rem;
+      white-space: nowrap;
+      text-decoration: none;
+      transition:
+        background 0.2s,
+        color 0.2s;
+
+      &:hover {
+        background: var(--color-ink);
+        color: var(--color-paper);
+      }
+    }
+  }
+  @media (max-width: 860px) {
+    .jobs-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 640px) {
+    .job {
+      grid-template-columns: auto minmax(0, 1fr);
+
+      & .go {
+        grid-column: 1 / -1;
+        justify-self: start;
+      }
+    }
+  }
+}

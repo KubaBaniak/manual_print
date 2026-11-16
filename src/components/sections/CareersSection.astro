@@ -1,0 +1,75 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+import Icon from '@/components/ui/Icon.astro';
+import type { IconName } from '@/components/ui/icons';
+import LinkArrow from '@/components/ui/LinkArrow.astro';
+import SectionHead from '@/components/ui/SectionHead.astro';
+import { hasPage, url, type Lang } from '@/i18n/routes';
+import { getUi } from '@/i18n/ui';
+import { pracujLink } from '@/lib/content/job-link';
+
+interface Props {
+  careers: CollectionEntry<'home'>['data']['kariera'];
+  offers: CollectionEntry<'ofertyPracy'>[];
+  lang: Lang;
+}
+
+const { careers, offers, lang } = Astro.props;
+const ui = getUi(lang);
+const ICONS: IconName[] = ['rollers', 'guillotine'];
+// Oferty istnieją tylko po polsku: bez strony kariery (EN/DE) albo bez ofert sekcji nie ma.
+const visible = hasPage(lang, 'careers') && offers.length > 0;
+---
+
+{visible && (
+  <section class="sec" id="kariera" aria-labelledby="kariera-t">
+    <div class="wrap jobs-grid">
+      <div class="jobs-copy">
+        <SectionHead
+          dot="magenta"
+          eyebrow={careers.nadtytul || ui.nav.careers}
+          title={careers.naglowek || ui.jobs}
+          titleId="kariera-t"
+          lead={careers.lead}
+        />
+        {careers.linkKariera && (
+          <div class="jobs-actions">
+            <LinkArrow href={url(lang, 'careers')}>{careers.linkKariera}</LinkArrow>
+          </div>
+        )}
+      </div>
+      <ul class="job-list" data-a="stagger">
+        {offers.map((offer, index) => {
+          const apply = pracujLink(offer.data.linkPracuj);
+          return (
+            <li class="job">
+              <Icon name={ICONS[index % ICONS.length] ?? 'rollers'} size="lg" />
+              <div>
+                <b>
+                  <a class="job-link" href={url(lang, 'careers', offer.id)}>
+                    {offer.data.stanowisko}
+                  </a>
+                </b>
+                <span>
+                  {offer.data.miejsce} · {ui.jobType[offer.data.wymiar]}
+                </span>
+              </div>
+              {apply && (
+                <a
+                  class="go"
+                  href={apply}
+                  target="_blank"
+                  rel="noopener"
+                  aria-label={`${ui.jobApplyShort}: ${offer.data.stanowisko} (${ui.jobOpensPracuj})`}
+                >
+                  {ui.jobApplyShort} <span aria-hidden="true">↗</span>
+                </a>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </section>
+)}

@@ -47,6 +47,8 @@ export const de: Dictionary = {
   machines: 'Maschinenpark',
   jobs: 'Stellenangebote',
   jobApply: 'Auf Pracuj.pl bewerben',
+  jobApplyShort: 'Bewerben',
+  jobOpensPracuj: 'öffnet Pracuj.pl in einem neuen Tab',
   jobDuties: 'Aufgaben',
   jobReqs: 'Anforderungen',
   jobOffer: 'Wir bieten',

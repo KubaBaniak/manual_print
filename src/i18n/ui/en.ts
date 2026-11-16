@@ -47,6 +47,8 @@ export const en: Dictionary = {
   machines: 'Machinery',
   jobs: 'Job offers',
   jobApply: 'Apply on Pracuj.pl',
+  jobApplyShort: 'Apply',
+  jobOpensPracuj: 'opens Pracuj.pl in a new tab',
   jobDuties: 'Responsibilities',
   jobReqs: 'Requirements',
   jobOffer: 'We offer',

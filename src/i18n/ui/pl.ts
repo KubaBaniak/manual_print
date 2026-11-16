@@ -50,6 +50,8 @@ export const pl = {
   machines: 'Park maszynowy',
   jobs: 'Oferty pracy',
   jobApply: 'Aplikuj na Pracuj.pl',
+  jobApplyShort: 'Aplikuj',
+  jobOpensPracuj: 'otwiera Pracuj.pl w nowej karcie',
   jobDuties: 'Obowiązki',
   jobReqs: 'Wymagania',
   jobOffer: 'Oferujemy',

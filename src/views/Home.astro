@@ -1,6 +1,7 @@
 ---
 import { getEntry } from 'astro:content';
 
+import CareersSection from '@/components/sections/CareersSection.astro';
 import CertificateNote from '@/components/sections/CertificateNote.astro';
 import FeatureCards from '@/components/sections/FeatureCards.astro';
 import HomeHero from '@/components/sections/HomeHero.astro';
@@ -13,7 +14,13 @@ import VideoSection from '@/components/sections/VideoSection.astro';
 import ColorBar from '@/components/ui/ColorBar.astro';
 import type { Lang } from '@/i18n/routes';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { getCompany, getIsoCertificate, getPortfolio, getServices } from '@/lib/content/queries';
+import {
+  getCompany,
+  getIsoCertificate,
+  getJobOffers,
+  getPortfolio,
+  getServices,
+} from '@/lib/content/queries';
 import type { Alternates } from '@/lib/routing/pages';
 import { localBusiness } from '@/lib/seo/json-ld';
 
@@ -28,6 +35,7 @@ const services = (await getServices(lang)).filter((service) => service.data.wyro
 const portfolio = await getPortfolio((item) => item.data.wyroznione);
 const certificate = await getIsoCertificate();
 const company = await getCompany();
+const jobOffers = await getJobOffers();
 ---
 
 <BaseLayout
@@ -65,5 +73,6 @@ const company = await getCompany();
     )}
   </div>
 
+  {data && <CareersSection careers={data.kariera} offers={jobOffers} lang={lang} />}
   {data && <QuoteSection quote={data.wycena} company={company} lang={lang} />}
 </BaseLayout>
