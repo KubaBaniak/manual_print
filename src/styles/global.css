@@ -205,3 +205,10 @@
     vertical-align: top;
   }
 }
+
+/* Maska linii nagłówka dla data-a="lines" (src/lib/motion). */
+.split-line {
+  overflow: hidden;
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
+}
