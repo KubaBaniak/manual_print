@@ -1,0 +1,62 @@
+---
+// Film: YouTube nie dostaje żadnego żądania przed kliknięciem (D4, polityka prywatności §8).
+// Plakat jest lokalny; bez JS <a> otwiera film w YouTube, skrypt zamienia go na <button> z iframe.
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+
+import poster from '@/assets/images/home/film.webp';
+import LinkArrow from '@/components/ui/LinkArrow.astro';
+import SectionHead from '@/components/ui/SectionHead.astro';
+import type { Lang } from '@/i18n/routes';
+import { getUi } from '@/i18n/ui';
+
+interface Props {
+  video: CollectionEntry<'home'>['data']['film'];
+  lang: Lang;
+}
+
+const { video, lang } = Astro.props;
+const ui = getUi(lang);
+const watchUrl = `https://www.youtube.com/watch?v=${video.youtubeId}`;
+---
+
+{video.youtubeId && (
+  <section class="sec" id="film" aria-labelledby="film-t">
+    <div class="wrap film">
+      <div class="film-player" data-film data-id={video.youtubeId} data-title={video.tytul}>
+        <a class="film-thumb" href={watchUrl} target="_blank" rel="noopener" data-film-open>
+          <Image src={poster} alt="" width={1280} height={720} loading="lazy" />
+          <span class="play" aria-hidden="true"></span>
+          <span class="dur" aria-hidden="true">
+            YouTube · Manual Print
+          </span>
+          <span class="sr-only">
+            {ui.videoPlay}: <span lang="pl">{video.tytul}</span>
+          </span>
+        </a>
+      </div>
+      <div class="film-copy">
+        <SectionHead
+          eyebrow={video.nadtytul || ui.video}
+          dot="magenta"
+          title={video.naglowek || ui.video}
+          titleId="film-t"
+          lead={video.lead}
+        />
+        {video.linkTekst && (
+          <p>
+            <LinkArrow href={watchUrl} external>
+              {video.linkTekst}
+            </LinkArrow>
+          </p>
+        )}
+      </div>
+    </div>
+  </section>
+)}
+
+<script>
+  import { initFilmPlayers } from '@/lib/film-player';
+
+  initFilmPlayers();
+</script>

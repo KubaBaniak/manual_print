@@ -8,7 +8,7 @@ import OfferSection from '@/components/sections/OfferSection.astro';
 import PaperList from '@/components/sections/PaperList.astro';
 import PortfolioShowcase from '@/components/sections/PortfolioShowcase.astro';
 import ProcessSteps from '@/components/sections/ProcessSteps.astro';
-import VideoTeaser from '@/components/sections/VideoTeaser.astro';
+import VideoSection from '@/components/sections/VideoSection.astro';
 import ColorBar from '@/components/ui/ColorBar.astro';
 import SectionHead from '@/components/ui/SectionHead.astro';
 import type { Lang } from '@/i18n/routes';
@@ -67,7 +67,7 @@ const company = await getCompany();
     </section>
 
     {data && <ProcessSteps process={data.proces} />}
-    {data && <VideoTeaser video={data.film} lang={lang} />}
+    {data && <VideoSection video={data.film} lang={lang} />}
     {certificate && (
       <section class="mt-16">
         <CertificateNote certificate={certificate} lang={lang} headingLevel="h2" />

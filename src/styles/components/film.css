@@ -1,0 +1,100 @@
+/* Sekcja „Film” z makiety wariantu 6 (VideoSection.astro). */
+@layer components {
+  .film {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+    gap: clamp(1.5rem, 4vw, 3rem);
+    align-items: center;
+  }
+  .film-player {
+    aspect-ratio: 16 / 9;
+    background: var(--color-ink);
+    overflow: hidden;
+    min-width: 0;
+  }
+  .film-thumb {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    background: var(--color-ink);
+    cursor: pointer;
+    text-decoration: none;
+
+    & img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    &:hover img {
+      transform: scale(1.03);
+    }
+    & .play {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 84px;
+      height: 84px;
+      margin: -42px 0 0 -42px;
+      background: var(--color-cyan);
+      display: grid;
+      place-items: center;
+      transition: transform 0.25s;
+
+      &::after {
+        content: '';
+        border-left: 22px solid var(--color-ink);
+        border-top: 13px solid transparent;
+        border-bottom: 13px solid transparent;
+        margin-left: 6px;
+      }
+    }
+    &:hover .play {
+      transform: scale(1.08);
+    }
+    & .dur {
+      position: absolute;
+      left: 12px;
+      bottom: 12px;
+      font: 600 0.7rem var(--font-mono);
+      background: var(--color-paper);
+      padding: 0.3rem 0.5rem;
+    }
+  }
+  .film-frame {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .film-copy {
+    display: grid;
+    gap: 1.1rem;
+
+    /* Makieta układa tu eyebrow, h2 i lead w jednej kolumnie (węższa kolumna obok plakatu). */
+    & .sec-head {
+      grid-template-columns: minmax(0, 1fr);
+      margin-bottom: 0;
+    }
+  }
+  @media (max-width: 860px) {
+    .film {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .film-thumb img,
+    .film-thumb .play {
+      transition: none;
+    }
+    .film-thumb:hover img,
+    .film-thumb:hover .play {
+      transform: none;
+    }
+  }
+}
