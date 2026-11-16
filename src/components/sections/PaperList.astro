@@ -16,19 +16,19 @@ const papers = await getPapers();
 
 <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
   {papers.map(({ data: paper }) => (
-    <article class="border-key/15 border p-4 text-sm">
+    <article class="border-ink/15 border p-4 text-sm">
       {paper.zdjecieMakro && <Image src={paper.zdjecieMakro} alt="" width={400} class="mb-3 h-auto w-full" />}
       <h3 class="text-lg font-bold">{localize(paper.nazwaL10n, lang) || paper.nazwa}</h3>
       <dl class="mt-2 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1">
-        <dt class="text-key/70">{ui.gsm}</dt>
+        <dt class="text-ink/70">{ui.gsm}</dt>
         <dd>
           {paper.gramatury.length > 0
             ? `${paper.gramatury.join(', ')} g/m²`
             : localize(paper.gramaturyOpis, lang)}
         </dd>
-        <dt class="text-key/70">{ui.absorbency}</dt>
+        <dt class="text-ink/70">{ui.absorbency}</dt>
         <dd>{ui.absorbencyLevels[paper.chlonnosc]}</dd>
-        <dt class="text-key/70">{ui.uses}</dt>
+        <dt class="text-ink/70">{ui.uses}</dt>
         <dd>{localize(paper.zastosowania, lang)}</dd>
       </dl>
       <p class="mt-2">{localize(paper.opis, lang)}</p>

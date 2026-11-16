@@ -25,7 +25,7 @@ const switcher = LANGS.map((target) => ({
 }));
 ---
 
-<header class="border-key/15 border-b">
+<header class="border-ink/15 border-b">
   <div class="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-3 px-4 py-4">
     <a href={url(lang, 'home')} class="text-lg font-bold no-underline">
       Manual Print
@@ -50,7 +50,7 @@ const switcher = LANGS.map((target) => ({
             lang={item.lang}
             aria-current={item.active ? 'true' : undefined}
             title={getUi(item.lang).langName}
-            class="border-key/30 aria-[current=true]:bg-key aria-[current=true]:text-paper border px-1.5 py-0.5 uppercase"
+            class="border-ink/30 aria-[current=true]:bg-ink aria-[current=true]:text-paper border px-1.5 py-0.5 uppercase"
           >
             {item.lang}
           </a>

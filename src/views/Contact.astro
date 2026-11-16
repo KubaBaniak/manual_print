@@ -32,14 +32,14 @@ const company = await getCompany();
   <PageHeader title={ui.nav.contact} lead={data?.lead} />
   <div class="grid gap-8 md:grid-cols-2">
     {company && <ContactDetails company={company} lang={lang} />}
-    <section aria-labelledby="form-t" class="border-key/30 border border-dashed p-6">
+    <section aria-labelledby="form-t" class="border-ink/30 border border-dashed p-6">
       <h2 id="form-t" class="font-bold">
         {ui.form}
       </h2>
       {/* TODO: quote form (React island in components/islands + Worker + Turnstile) — last stage. */}
       <p class="mt-2">{ui.formSoon}</p>
       {data?.klauzulaFormularza && (
-        <p class="text-key/70 mt-4 text-sm">
+        <p class="text-ink/70 mt-4 text-sm">
           {data.klauzulaFormularza}
           <a href={url(lang, 'privacy')} class="underline">
             {ui.nav.privacy}

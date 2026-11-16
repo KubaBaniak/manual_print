@@ -1,18 +1,58 @@
 @import 'tailwindcss';
 
-/* Tokeny marki (docs/plan/model-tresci.md §1.1). Fonty i pełny wygląd przyjdą z zaakceptowanej makiety. */
+/* Tokeny z makiety wariantu 6 (design/makiety/wariant-6.html, :root). Nazwy klas: bg-paper, text-ink-soft, border-rule, bg-c, font-display… */
 @theme {
-  --color-cyan: #00aeef;
-  --color-magenta: #ec008c;
-  --color-yellow: #fff200;
-  --color-key: #342e37;
+  /* Papier i atrament */
   --color-paper: #fafffd;
+  --color-white: #ffffff;
+  --color-ink: #342e37;
+  --color-ink-soft: #6a6470;
+  --color-ink-deep: #1e1a20;
+  --color-rule: #e1e5e4;
+  --color-rule-strong: #c9cecd;
+
+  /* Farby CMYK: c = cyan, m = magenta, y = yellow, k = key (czerń) */
+  --color-c: #00aeef;
+  --color-c-ink: #0083b5;
+  --color-c-tint: #e3f5fd;
+  --color-m: #ec008c;
+  --color-y: #fff200;
+  --color-k: #342e37;
+
+  /* Ciemne pasma */
+  --color-on-dark: #fafffd;
+  --color-on-dark-soft: #b9b3bd;
+  --color-dark-rule: #4a4350;
+
+  /* Fonty: nazwy "… Variable" pochodzą z src/styles/fonts.css (Fontsource) */
+  --font-display: 'Unbounded Variable', 'Arial Black', system-ui, sans-serif;
+  --font-body: 'Figtree Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  /* Szerokość treści (klasa max-w-page) */
+  --container-page: 1240px;
+
   --bleed: 3mm;
+}
+
+/* Wartości spoza przestrzeni nazw Tailwinda: zmienne CSS dla stylów komponentów. */
+:root {
+  color-scheme: light;
+  --max: 1240px;
+  --gutter-l: max(16px, env(safe-area-inset-left, 0px));
+  --gutter-r: max(16px, env(safe-area-inset-right, 0px));
+
+  /* Tekstury papieru (SVG jako data URI), kopia 1:1 z makiety */
+  --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.2  0 0 0 0 0.18  0 0 0 0 0.21  0.9 0 0 0 -0.32'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  --grain-fine: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.6' numOctaves='1' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.2  0 0 0 0 0.18  0 0 0 0 0.21  0.5 0 0 0 -0.2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  --fibers: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='0.012 0.55' numOctaves='3' seed='7' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.35  0 0 0 0 0.3  0 0 0 0 0.25  1.2 0 0 0 -0.55'/></filter><rect width='100%' height='100%' filter='url(%23f)'/></svg>");
+  --coarse: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.45' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.25  0 0 0 0 0.22  0 0 0 0 0.2  1.1 0 0 0 -0.38'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  --film: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0.6 0 0 0 -0.25'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }
 
 @layer base {
   html {
-    color: var(--color-key);
+    color: var(--color-ink);
     background: var(--color-paper);
   }
   a {
@@ -70,7 +110,7 @@
   }
   & th,
   & td {
-    border: 1px solid color-mix(in srgb, var(--color-key) 20%, transparent);
+    border: 1px solid color-mix(in srgb, var(--color-ink) 20%, transparent);
     padding: 0.4em 0.6em;
     text-align: left;
     vertical-align: top;

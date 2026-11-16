@@ -33,8 +33,8 @@ const downloads = data?.doPobrania.filter((file) => file.plik) ?? [];
       <h2 class="mb-4 text-2xl font-bold">{ui.requirements}</h2>
       <dl class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {data.wymagania.map((requirement) => (
-          <div class="border-key/15 border p-4">
-            <dt class="text-key/70 text-sm">{requirement.parametr}</dt>
+          <div class="border-ink/15 border p-4">
+            <dt class="text-ink/70 text-sm">{requirement.parametr}</dt>
             <dd class="text-xl font-bold">{requirement.wartosc}</dd>
             {requirement.wyjasnienie && <dd class="mt-2 text-sm">{requirement.wyjasnienie}</dd>}
           </div>

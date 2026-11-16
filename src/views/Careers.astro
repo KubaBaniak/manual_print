@@ -31,7 +31,7 @@ const offers = await getJobOffers();
   {offers.length > 0 ? (
     <ul class="space-y-3">
       {offers.map((offer) => (
-        <li class="border-key/15 border p-4">
+        <li class="border-ink/15 border p-4">
           <a href={url(LANG, 'careers', offer.id)} class="text-lg font-bold underline">
             {offer.data.stanowisko}
           </a>

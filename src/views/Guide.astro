@@ -25,7 +25,7 @@ const articles = await getArticles(lang);
         <a href={url(lang, 'guide', slugOf(article.id))} class="text-xl font-bold underline">
           {article.data.tytul}
         </a>
-        <p class="text-key/70 text-sm">{article.data.data.toLocaleDateString(lang)}</p>
+        <p class="text-ink/70 text-sm">{article.data.data.toLocaleDateString(lang)}</p>
         {article.data.lead && <p>{article.data.lead}</p>}
       </li>
     ))}

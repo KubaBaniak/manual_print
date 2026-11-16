@@ -19,7 +19,7 @@ const machines = await getMachines();
     <h2 class="mb-4 text-2xl font-bold">{getUi(lang).machines}</h2>
     <div class="grid gap-6 md:grid-cols-2">
       {machines.map(({ data: machine }) => (
-        <article class="border-key/15 border p-4">
+        <article class="border-ink/15 border p-4">
           {machine.zdjecie && <Image src={machine.zdjecie} alt="" width={600} class="mb-3 h-auto w-full" />}
           <h3 class="font-bold">{machine.nazwa}</h3>
           {localize(machine.opis, lang) && <p class="mb-2">{localize(machine.opis, lang)}</p>}
