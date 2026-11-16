@@ -104,6 +104,19 @@
     }
   }
 
+  /* Dotyk: linki w stopce mają min. 44px wysokości (pętla gap → 0, żeby układ się nie rozjechał) */
+  @media (pointer: coarse) {
+    .foot-grid ul {
+      gap: 0;
+    }
+    .foot-grid ul a,
+    .foot-logo {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+    }
+  }
+
   @media (max-width: 1060px) {
     .foot-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));

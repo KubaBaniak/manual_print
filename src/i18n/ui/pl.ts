@@ -50,7 +50,7 @@ export const pl = {
   email: 'E-mail',
   hours: 'Godziny pracy',
   map: 'Pokaż na mapie',
-  legal: { court: 'Sąd rejestrowy', capital: 'Kapitał zakładowy' },
+  legal: { capital: 'Kapitał zakładowy' },
   form: 'Formularz zapytania',
   formSoon: 'Formularz wyceny pojawi się tutaj. Do tego czasu napisz lub zadzwoń.',
   articles: 'Artykuły',

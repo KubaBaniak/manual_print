@@ -50,7 +50,7 @@ export const en: Dictionary = {
   email: 'E-mail',
   hours: 'Opening hours',
   map: 'Show on map',
-  legal: { court: 'Registry court', capital: 'Share capital' },
+  legal: { capital: 'Share capital' },
   form: 'Enquiry form',
   formSoon: 'The quote form will appear here. Until then, email or call us.',
   articles: 'Articles',

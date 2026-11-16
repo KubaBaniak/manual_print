@@ -6,7 +6,8 @@ import ColorBar from '@/components/ui/ColorBar.astro';
 import Icon from '@/components/ui/Icon.astro';
 import { hasPage, url, type Lang, type PageKey } from '@/i18n/routes';
 import { getUi, localize } from '@/i18n/ui';
-import { getCompany } from '@/lib/content/queries';
+import { slugOf } from '@/lib/content/ids';
+import { getArticles, getCompany, getServices } from '@/lib/content/queries';
 import { telHref } from '@/lib/format';
 
 interface Props {
@@ -18,12 +19,33 @@ const ui = getUi(lang);
 const company = await getCompany();
 
 // Makieta linkuje do sekcji strony głównej; tu odpowiadają im prawdziwe podstrony.
-const OFFER_KEYS: PageKey[] = ['offer', 'filePrep', 'portfolio', 'guide'];
-const COMPANY_KEYS: PageKey[] = ['about', 'careers', 'contact', 'privacy'];
+// Poradnik istnieje dopiero, gdy są artykuły (inaczej /poradnik/ to 404).
+interface FooterLink {
+  href: string;
+  label: string;
+}
+function pageLink(key: PageKey): FooterLink {
+  return { href: url(lang, key), label: ui.nav[key] };
+}
+const services = await getServices(lang);
+const hasArticles = (await getArticles(lang)).length > 0;
+const offerLinks: FooterLink[] = [
+  ...services.map((entry) => ({
+    href: url(lang, 'offer', slugOf(entry.id)),
+    label: entry.data.tytul,
+  })),
+  ...(['filePrep', 'portfolio'] as PageKey[]).filter((key) => hasPage(lang, key)).map(pageLink),
+  ...(hasArticles && hasPage(lang, 'guide') ? [pageLink('guide')] : []),
+];
+const companyKeys: PageKey[] = ['about', 'careers', 'privacy'];
 const columns = [
-  { id: 'foot-offer', title: ui.nav.offer, keys: OFFER_KEYS },
-  { id: 'foot-company', title: ui.footer.company, keys: COMPANY_KEYS },
-].map((column) => ({ ...column, keys: column.keys.filter((key) => hasPage(lang, key)) }));
+  { id: 'foot-offer', title: ui.nav.offer, links: offerLinks },
+  {
+    id: 'foot-company',
+    title: ui.footer.company,
+    links: companyKeys.filter((key) => hasPage(lang, key)).map(pageLink),
+  },
+];
 
 const hours = company ? localize(company.godziny, lang) : '';
 const year = new Date().getFullYear();
@@ -63,9 +85,9 @@ const year = new Date().getFullYear();
             {column.title}
           </p>
           <ul>
-            {column.keys.map((key) => (
+            {column.links.map((link) => (
               <li>
-                <a href={url(lang, key)}>{ui.nav[key]}</a>
+                <a href={link.href}>{link.label}</a>
               </li>
             ))}
           </ul>
