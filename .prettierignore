@@ -6,3 +6,4 @@ docs/stara-strona/
 src/content/
 package-lock.json
 worker-configuration.d.ts
+.claude/

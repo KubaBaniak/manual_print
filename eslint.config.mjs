@@ -87,6 +87,7 @@ export default tseslint.config(
       '.astro/',
       'node_modules/',
       'design/',
+      '.claude/',
       'docs/',
       'worker-configuration.d.ts',
       '.wrangler/',
