@@ -32,6 +32,7 @@ const switcher = LANGS.map((target) => ({
   lang: target,
   href: alternates[target] ?? url(target, 'home'),
   active: target === lang,
+  hasAlternate: alternates[target] !== undefined,
 }));
 ---
 
@@ -39,7 +40,9 @@ const switcher = LANGS.map((target) => ({
   <div class="wrap">
     <a class="logo" href={url(lang, 'home')} aria-label={ui.homeLabel}>
       <Image src={logo} alt="" width={30} height={30} loading="eager" />
-      manual_print
+      manual_
+      <wbr />
+      print
     </a>
     <button class="menu-btn" type="button" id="menu-btn" aria-expanded="false" aria-controls="nav">
       {ui.menu}
@@ -60,8 +63,9 @@ const switcher = LANGS.map((target) => ({
           <li>
             <a
               href={item.href}
-              hreflang={item.lang}
+              hreflang={item.hasAlternate ? item.lang : undefined}
               lang={item.lang}
+              aria-label={getUi(item.lang).langName}
               aria-current={item.active ? 'true' : undefined}
               title={getUi(item.lang).langName}
             >

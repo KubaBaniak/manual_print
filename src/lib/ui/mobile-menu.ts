@@ -1,6 +1,6 @@
 /** Menu mobilne nagłówka: przycisk .menu-btn otwiera i zamyka nawigację (#nav) w .site-head. */
 
-const BREAKPOINT = '(max-width: 1060px)';
+const BREAKPOINT = '(max-width: 1100px)';
 
 interface MenuParts {
   header: HTMLElement;

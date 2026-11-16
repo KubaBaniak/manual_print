@@ -1,6 +1,7 @@
 import {
   createLatestTracker,
   FALLBACK_OFFSET,
+  HEADER_GAP,
   isPlainClick,
   resolveAnchorId,
   scrollDuration,
@@ -11,7 +12,7 @@ function headerOffset(): number {
   const header = document.querySelector<HTMLElement>('[data-site-header]');
   if (!header) return FALLBACK_OFFSET;
   const position = getComputedStyle(header).position;
-  return position === 'sticky' || position === 'fixed' ? Math.round(header.offsetHeight) : 0;
+  return position === 'sticky' || position === 'fixed' ? Math.round(header.offsetHeight) + HEADER_GAP : 0;
 }
 
 function focusTarget(target: HTMLElement): void {

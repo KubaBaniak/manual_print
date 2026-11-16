@@ -59,7 +59,7 @@
   html {
     -webkit-text-size-adjust: 100%;
     /* Przyklejony nagłówek nie zasłania celu kotwic ani fokusu (--header-h w header.css). */
-    scroll-padding-top: var(--header-h, 0px);
+    scroll-padding-top: calc(var(--header-h, 0px) + 8px);
   }
   body {
     margin: 0;

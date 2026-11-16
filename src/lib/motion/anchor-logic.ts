@@ -1,6 +1,8 @@
 /** Czysta logika przewijania do kotwic (bez DOM-u poza typami), testowana osobno. */
 
 export const FALLBACK_OFFSET = 0;
+/** Odstęp pod przyklejonym nagłówkiem; ta sama wartość co w scroll-padding-top (global.css). */
+export const HEADER_GAP = 8;
 const MIN_DURATION = 1;
 const MAX_DURATION = 1.6;
 const FULL_DURATION_DISTANCE = 3000;
