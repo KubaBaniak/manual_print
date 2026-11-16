@@ -1,0 +1,111 @@
+/* Nagłówek z makiety wariantu 6 (.site-head, .logo, .nav, .jobs, .lang). Znaczniki: SiteHeader.astro. */
+@layer components {
+  .site-head {
+    position: sticky;
+    top: env(safe-area-inset-top, 0px);
+    z-index: 40;
+    background: color-mix(in srgb, var(--color-paper) 92%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--color-rule);
+    /* Znaczniki spadu przycisku wystają poza nagłówek i dawały przewijanie poziome. */
+    overflow-x: clip;
+  }
+  .site-head .wrap {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding-block: 0.8rem;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    text-decoration: none;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.05rem;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+  .logo img {
+    width: 30px;
+    height: 30px;
+    display: block;
+  }
+  .nav {
+    display: flex;
+    gap: 1.35rem;
+    margin-left: auto;
+    align-items: center;
+  }
+  .nav > a:not(.btn) {
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    position: relative;
+  }
+  .nav > a:not(.btn)::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 100%;
+    bottom: -4px;
+    height: 2px;
+    background: var(--color-cyan);
+    transition: right 0.2s;
+  }
+  .nav > a:not(.btn):hover::after,
+  .nav > a[aria-current='page']::after {
+    right: 0;
+  }
+  .nav .jobs {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .nav .jobs b {
+    font: 600 0.62rem/1 var(--font-mono);
+    background: var(--color-magenta);
+    color: var(--color-white);
+    padding: 0.22rem 0.38rem;
+  }
+  .lang {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border: 1px solid var(--color-ink);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+  }
+  .lang a {
+    display: block;
+    padding: 0.32rem 0.55rem;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+  .lang li + li {
+    border-left: 1px solid var(--color-ink);
+  }
+  .lang a[aria-current] {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+
+  /* Do czasu menu mobilnego (zadanie 1.2) nawigacja zawija się pod logo zamiast chować za przyciskiem. */
+  @media (max-width: 1060px) {
+    .site-head .wrap {
+      flex-wrap: wrap;
+      gap: 0.6rem 1.5rem;
+    }
+    .nav {
+      flex-wrap: wrap;
+      gap: 0.5rem 1.1rem;
+      margin-left: 0;
+      width: 100%;
+    }
+    .nav .lang {
+      margin-left: auto;
+    }
+  }
+}

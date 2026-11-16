@@ -15,6 +15,8 @@ export const de: Dictionary = {
     contact: 'Kontakt',
     privacy: 'Datenschutz',
   },
+  quickContact: 'Schnellkontakt',
+  jobsCount: { one: 'Angebot', few: 'Angebote', many: 'Angebote', other: 'Angebote' },
   cta: 'Angebot anfordern',
   more: 'Mehr',
   spec: 'Spezifikation',

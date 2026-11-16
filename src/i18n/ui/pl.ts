@@ -15,6 +15,8 @@ export const pl = {
     contact: 'Kontakt',
     privacy: 'Polityka prywatności',
   } satisfies Record<PageKey, string>,
+  quickContact: 'Szybki kontakt',
+  jobsCount: { one: 'oferta', few: 'oferty', many: 'ofert', other: 'oferty' },
   cta: 'Zapytaj o wycenę',
   more: 'Więcej',
   spec: 'Specyfikacja',

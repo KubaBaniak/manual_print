@@ -1,6 +1,11 @@
 ---
+import { Image } from 'astro:assets';
+
+import logo from '@/assets/images/marka/logo.png';
+import Button from '@/components/ui/Button.astro';
 import { LANGS, hasPage, url, type Lang, type PageKey } from '@/i18n/routes';
 import { getUi } from '@/i18n/ui';
+import { getJobOffers } from '@/lib/content/queries';
 import type { Alternates } from '@/lib/routing/pages';
 
 interface Props {
@@ -14,9 +19,17 @@ const { lang, alternates } = Astro.props;
 const ui = getUi(lang);
 const current = Astro.url.pathname;
 const nav = NAV_KEYS.filter((key) => hasPage(lang, key)).map((key) => ({
+  key,
   href: url(lang, key),
   label: ui.nav[key],
 }));
+const jobsCount = hasPage(lang, 'careers') ? (await getJobOffers()).length : 0;
+const category = new Intl.PluralRules(lang).select(jobsCount);
+const jobsWord =
+  category === 'one' || category === 'few' || category === 'many'
+    ? ui.jobsCount[category]
+    : ui.jobsCount.other;
+const jobsLabel = `${jobsCount} ${jobsWord}`;
 // When a page has no version in a language, the switcher leads to that language's home page.
 const switcher = LANGS.map((target) => ({
   lang: target,
@@ -25,37 +38,41 @@ const switcher = LANGS.map((target) => ({
 }));
 ---
 
-<header class="border-ink/15 border-b">
-  <div class="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-3 px-4 py-4">
-    <a href={url(lang, 'home')} class="text-lg font-bold no-underline">
-      Manual Print
+<header class="site-head" data-site-header>
+  <div class="wrap">
+    <a class="logo" href={url(lang, 'home')}>
+      <Image src={logo} alt="" width={30} height={30} loading="eager" />
+      manual_print
     </a>
-    <nav aria-label={ui.menu} class="flex flex-wrap gap-x-4 gap-y-1 text-sm">
+    <nav class="nav" aria-label={ui.menu}>
       {nav.map((item) => (
         <a
           href={item.href}
           aria-current={current.startsWith(item.href) ? 'page' : undefined}
-          class="hover:underline aria-[current=page]:underline"
+          class:list={[item.key === 'careers' && jobsCount > 0 && 'jobs']}
         >
           {item.label}
+          {item.key === 'careers' && jobsCount > 0 && <b>{jobsLabel}</b>}
         </a>
       ))}
+      <ul class="lang" aria-label="Język / Language / Sprache">
+        {switcher.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              hreflang={item.lang}
+              lang={item.lang}
+              aria-current={item.active ? 'true' : undefined}
+              title={getUi(item.lang).langName}
+            >
+              {item.lang}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <Button href={url(lang, 'contact')} size="sm" data-quick>
+        {ui.quickContact}
+      </Button>
     </nav>
-    <ul class="ml-auto flex gap-2 text-sm" aria-label="Język / Language / Sprache">
-      {switcher.map((item) => (
-        <li>
-          <a
-            href={item.href}
-            hreflang={item.lang}
-            lang={item.lang}
-            aria-current={item.active ? 'true' : undefined}
-            title={getUi(item.lang).langName}
-            class="border-ink/30 aria-[current=true]:bg-ink aria-[current=true]:text-paper border px-1.5 py-0.5 uppercase"
-          >
-            {item.lang}
-          </a>
-        </li>
-      ))}
-    </ul>
   </div>
 </header>
