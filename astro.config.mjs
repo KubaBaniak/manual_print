@@ -10,6 +10,8 @@ import { defineConfig } from 'astro/config';
 // Panel Keystatic (/keystatic) działa tylko w `npm run dev` (storage: local).
 // Produkcyjna edycja przez klienta: patrz docs/plan/model-tresci.md §6.
 const isDev = process.argv.includes('dev');
+// Vitest (getViteConfig) też ładuje tę konfigurację; adapter Cloudflare nie działa w jego runnerze.
+const isTest = process.env.VITEST === 'true';
 
 export default defineConfig({
   site: 'https://www.manualprint.pl',
@@ -33,5 +35,5 @@ export default defineConfig({
   // Strona jest w całości prerenderowana: obrazy optymalizujemy przy buildzie, bez Cloudflare Images i sesji KV.
   session: false,
   // W dev bez adaptera (zwykły Node): API Keystatic (zapis plików) nie działa w workerd.
-  adapter: isDev ? undefined : cloudflare({ imageService: 'compile' }),
+  adapter: isDev || isTest ? undefined : cloudflare({ imageService: 'compile' }),
 });
