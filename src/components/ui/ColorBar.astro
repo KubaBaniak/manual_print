@@ -1,0 +1,30 @@
+---
+/**
+ * Pasek kontroli koloru (separator sekcji). Pełny: 12 pól (CMYK × 100/50/25%).
+ * Cienki (`thin`): jak w makiecie, tylko 4 pola pełnego koloru. Dekoracja, więc aria-hidden.
+ * Animację `wipe` robi preset ruchu (data-a). Cienki pasek w makiecie stoi w kontenerze .wrap, owijanie robi wywołujący.
+ */
+interface Props {
+  thin?: boolean;
+  class?: string;
+}
+
+const { thin = false, class: className } = Astro.props;
+
+const inks = ['cyan', 'magenta', 'yellow', 'ink'] as const;
+const tints = thin ? [100] : [100, 50, 25];
+
+const swatches = tints.flatMap((tint) =>
+  inks.map((ink) =>
+    tint === 100
+      ? `var(--color-${ink})`
+      : `color-mix(in srgb, var(--color-${ink}) ${tint}%, var(--color-paper))`,
+  ),
+);
+---
+
+<div class:list={['colorbar', thin && 'colorbar-thin', className]} aria-hidden="true" data-a="wipe">
+  {swatches.map((background) => (
+    <b style={`background:${background}`} />
+  ))}
+</div>

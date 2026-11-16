@@ -4,7 +4,9 @@
   "ignore": [
     "src/components/ui/Icon.astro",
     "src/components/ui/Button.astro",
-    "src/components/ui/LinkArrow.astro"
+    "src/components/ui/LinkArrow.astro",
+    "src/components/ui/ColorBar.astro",
+    "src/components/ui/CropMarks.astro"
   ],
   "project": ["src/**/*.{ts,tsx,astro,css}", "*.{ts,mjs}"]
 }

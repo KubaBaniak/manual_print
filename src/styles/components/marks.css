@@ -1,0 +1,50 @@
+/* Elementy poligraficzne z makiety wariantu 6: pasek kontroli koloru (ColorBar.astro) i znaczniki cięcia (CropMarks.astro). */
+@layer components {
+  .colorbar {
+    display: flex;
+    height: 14px;
+    width: 100%;
+    transform-origin: 0 50%;
+  }
+  .colorbar > b {
+    flex: 1;
+  }
+  .colorbar-thin {
+    height: 8px;
+  }
+
+  .crop {
+    --crop-color: var(--color-ink);
+    position: absolute;
+    width: var(--crop-size, 18px);
+    height: var(--crop-size, 18px);
+    border: 0 solid var(--crop-color);
+  }
+  .crop-light {
+    --crop-color: var(--color-on-dark);
+  }
+  .crop-tl {
+    top: 0;
+    left: 0;
+    border-right-width: 1px;
+    border-bottom-width: 1px;
+  }
+  .crop-tr {
+    top: 0;
+    right: 0;
+    border-left-width: 1px;
+    border-bottom-width: 1px;
+  }
+  .crop-bl {
+    bottom: 0;
+    left: 0;
+    border-right-width: 1px;
+    border-top-width: 1px;
+  }
+  .crop-br {
+    bottom: 0;
+    right: 0;
+    border-left-width: 1px;
+    border-top-width: 1px;
+  }
+}

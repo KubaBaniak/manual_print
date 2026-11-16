@@ -1,0 +1,25 @@
+---
+/**
+ * Znaczniki cięcia w czterech narożnikach. Rodzic MUSI mieć `position: relative`
+ * (znaczniki są absolutne, przy krawędziach rodzica; odstęp od treści daje padding rodzica).
+ * Warianty z makiety: 18 px na jasnym tle (zdjęcie hero, bilet wyceny), 22 px jasne na ciemnym (certyfikat ISO).
+ */
+interface Props {
+  /** Długość ramion w px (makieta: 18 lub 22). */
+  size?: number;
+  /** ink: ciemne znaczniki na jasnym tle, light: jasne na ciemnym. */
+  tone?: 'ink' | 'light';
+  class?: string;
+}
+
+const { size = 18, tone = 'ink', class: className } = Astro.props;
+const corners = ['tl', 'tr', 'bl', 'br'] as const;
+---
+
+{corners.map((corner) => (
+  <span
+    class:list={['crop', `crop-${corner}`, tone === 'light' && 'crop-light', className]}
+    style={`--crop-size:${size}px`}
+    aria-hidden="true"
+  />
+))}
