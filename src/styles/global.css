@@ -22,6 +22,8 @@
   --color-cyan-ink: #0083b5;
   --color-cyan-tint: #e3f5fd;
   --color-magenta: #ec008c;
+  /* Magenta pod mały biały tekst (plakietki): #ec008c ma z bielą 4.25:1, ten 5.04:1 (WCAG AA) */
+  --color-magenta-deep: #d6007f;
   --color-yellow: #fff200;
 
   /* Ciemne pasma */
