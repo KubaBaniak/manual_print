@@ -5,14 +5,12 @@ import CertificateNote from '@/components/sections/CertificateNote.astro';
 import FeatureCards from '@/components/sections/FeatureCards.astro';
 import HomeHero from '@/components/sections/HomeHero.astro';
 import OfferSection from '@/components/sections/OfferSection.astro';
-import PaperList from '@/components/sections/PaperList.astro';
+import PaperSwatches from '@/components/sections/PaperSwatches.astro';
 import PortfolioShowcase from '@/components/sections/PortfolioShowcase.astro';
 import ProcessSection from '@/components/sections/ProcessSection.astro';
 import VideoSection from '@/components/sections/VideoSection.astro';
 import ColorBar from '@/components/ui/ColorBar.astro';
-import SectionHead from '@/components/ui/SectionHead.astro';
 import type { Lang } from '@/i18n/routes';
-import { getUi } from '@/i18n/ui';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { getCompany, getIsoCertificate, getPortfolio, getServices } from '@/lib/content/queries';
 import type { Alternates } from '@/lib/routing/pages';
@@ -24,7 +22,6 @@ interface Props {
 }
 
 const { lang, alternates } = Astro.props;
-const ui = getUi(lang);
 const data = (await getEntry('home', `${lang}/home`))?.data;
 const services = (await getServices(lang)).filter((service) => service.data.wyrozniona);
 const portfolio = await getPortfolio((item) => item.data.wyroznione);
@@ -54,18 +51,7 @@ const company = await getCompany();
 
   {data && <PortfolioShowcase section={data.realizacje} items={portfolio} lang={lang} />}
 
-  <div class="mx-auto w-full max-w-6xl px-4 py-10">
-    <section class="mt-16" aria-labelledby="papiery-t">
-      <SectionHead
-        eyebrow={data?.papiery.nadtytul || ui.papers}
-        icon="ink"
-        title={data?.papiery.naglowek || ui.papers}
-        titleId="papiery-t"
-        lead={data?.papiery.lead}
-      />
-      <PaperList lang={lang} />
-    </section>
-  </div>
+  <PaperSwatches head={data?.papiery} lang={lang} />
 
   {data && <ProcessSection process={data.proces} lang={lang} />}
 

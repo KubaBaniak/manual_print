@@ -9,6 +9,21 @@ gramaturyOpis:
   pl: 90–350 g/m²
   en: 90–350 g/m²
   de: 90–350 g/m²
+nazwaKrotka:
+  pl: Kreda silk
+  en: Silk coated
+  de: Silk gestrichen
+rodzajOpis:
+  pl: Powlekany, matowy
+  en: Coated, matt
+  de: Gestrichen, matt
+etykieta:
+  pl: mat
+  en: matt
+  de: matt
+zakresGramatur:
+  od: 90
+  do: 350
 chlonnosc: srednia
 opis:
   pl: Powłoka zatrzymuje farbę na powierzchni, więc punkt rastra jest ostry, a zdjęcia mają głębię bez połysku.

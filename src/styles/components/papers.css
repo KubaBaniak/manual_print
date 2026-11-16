@@ -1,0 +1,268 @@
+/* Sekcja „Dotknij papieru” z makiety wariantu 6 (PaperSwatches.astro): wachlarz próbników i panel szczegółów. */
+@layer components {
+  .papers {
+    background: var(--color-yellow);
+    position: relative;
+    overflow: hidden;
+    /* Pełna szerokość okna także wtedy, gdy sekcja leży w wąskim kontenerze strony głównej. */
+    width: 100vw;
+    margin-inline: calc(50% - 50vw);
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, rgb(52 46 55 / 11%) 1.1px, transparent 1.6px);
+      background-size: 9px 9px;
+      pointer-events: none;
+      mask-image: linear-gradient(90deg, transparent 30%, #000 100%);
+    }
+    & .wrap {
+      position: relative;
+    }
+    & .lead,
+    & .eyebrow {
+      color: var(--color-ink);
+    }
+  }
+  .fan-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(2rem, 4vw, 4rem);
+    align-items: center;
+    @media (max-width: 860px) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .fan {
+    position: relative;
+    height: 460px;
+    min-width: 0;
+    @media (max-width: 640px) {
+      height: auto;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.6rem;
+    }
+  }
+  .sw {
+    position: absolute;
+    left: 50%;
+    bottom: 20px;
+    width: 118px;
+    height: 400px;
+    margin-left: -59px;
+    transform-origin: 50% 372px;
+    transform: rotate(var(--a));
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    background: var(--color-white);
+    border-radius: 6px;
+    box-shadow:
+      0 1px 0 rgb(52 46 55 / 25%),
+      0 14px 28px -18px rgb(52 46 55 / 60%);
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    color: var(--color-ink);
+    overflow: hidden;
+    font-family: var(--font-body);
+    transition:
+      transform 0.9s cubic-bezier(0.34, 1.4, 0.5, 1) calc(var(--i, 0) * 60ms),
+      box-shadow 0.3s;
+
+    & .tex {
+      height: 62%;
+      border-bottom: 1px solid var(--color-rule);
+    }
+    & .lbl {
+      padding: 0.6rem 0.65rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      flex: 1;
+      min-width: 0;
+    }
+    & .lbl b {
+      font: 700 0.78rem/1.2 var(--font-display);
+      letter-spacing: -0.01em;
+      overflow-wrap: anywhere;
+    }
+    & .lbl small {
+      font: 400 0.64rem var(--font-mono);
+      color: var(--color-ink-soft);
+    }
+    & .rivet {
+      position: absolute;
+      left: 50%;
+      top: 372px;
+      width: 14px;
+      height: 14px;
+      margin: -7px 0 0 -7px;
+      border-radius: 50%;
+      background: var(--color-ink-soft);
+      box-shadow: inset 0 0 0 3px var(--color-rule-strong);
+    }
+    @media (max-width: 640px) {
+      position: relative;
+      left: auto;
+      bottom: auto;
+      margin: 0;
+      width: auto;
+      height: 170px;
+      transform: none !important;
+      & .tex {
+        height: 55%;
+      }
+      & .rivet {
+        display: none;
+      }
+    }
+  }
+  /* Stos zamknięty przed rozłożeniem (klasę dodaje skrypt) i stan gotowy po rozłożeniu. */
+  .fan.closed .sw {
+    transform: rotate(0deg) translateY(30px);
+  }
+  .fan.ready {
+    & .sw {
+      transition:
+        transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
+        box-shadow 0.3s;
+    }
+    &:hover .sw {
+      transform: rotate(calc(var(--a) * 1.2));
+    }
+    & .sw[aria-selected='true'] {
+      transform: rotate(0deg) translateY(-26px) !important;
+      z-index: 9;
+      box-shadow:
+        0 1px 0 rgb(52 46 55 / 30%),
+        0 30px 40px -22px rgb(52 46 55 / 70%);
+      @media (max-width: 640px) {
+        outline: 2.5px solid var(--color-ink);
+        outline-offset: 2px;
+        transform: none !important;
+      }
+    }
+  }
+  .tex-offset {
+    background: var(--grain), #f6f4ee;
+  }
+  .tex-offset-h {
+    background: var(--fibers), var(--grain), #f3f1ea;
+  }
+  .tex-silk {
+    background: var(--grain-fine), linear-gradient(160deg, #f5f7f7, #e9edee 60%, #f4f6f6);
+  }
+  .tex-gloss {
+    background:
+      var(--grain-fine), linear-gradient(118deg, #e8ecee 0 30%, #fff 42%, #eef1f2 52%, #dde2e4 100%);
+  }
+  .tex-ncr {
+    background:
+      var(--grain),
+      linear-gradient(180deg, #f2b9bb 0 20%, #bcd5ef 20% 40%, #f6eba2 40% 60%, #fff 60% 80%, #c3e3c6 80%);
+  }
+  .tex-board {
+    background: var(--coarse), var(--fibers), linear-gradient(180deg, #fbfaf6 0 55%, #b9b8b4 55%);
+  }
+  .sw-panels {
+    min-width: 0;
+    display: grid;
+    gap: 1.2rem;
+  }
+  .sw-panel {
+    background: var(--color-paper);
+    border: 1.5px solid var(--color-ink);
+    padding: clamp(1.3rem, 2.5vw, 2rem);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 1.2rem 1.6rem;
+    min-width: 0;
+    @media (max-width: 640px) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    & h3 {
+      font-size: 1.4rem;
+      overflow-wrap: anywhere;
+    }
+    & .sw-head {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      min-width: 0;
+    }
+    & .kind {
+      font: 600 0.68rem var(--font-mono);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-ink-soft);
+    }
+    & .paper-spec,
+    & .ink-text {
+      grid-column: 1 / -1;
+    }
+    & .ink-text {
+      margin: 0;
+      color: var(--color-ink);
+    }
+  }
+  .paper-spec {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    border-top: 1px solid var(--color-rule);
+    font-size: 0.93rem;
+    margin: 0;
+
+    & dt,
+    & dd {
+      overflow-wrap: anywhere;
+      margin: 0;
+      padding: 0.55rem 0;
+      border-bottom: 1px solid var(--color-rule);
+    }
+    & dt {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--color-ink-soft);
+      padding-right: 1.2rem;
+      padding-top: 0.7rem;
+    }
+  }
+  .meter {
+    display: inline-flex;
+    gap: 3px;
+    vertical-align: middle;
+    margin-right: 0.5rem;
+
+    & i {
+      width: 18px;
+      height: 8px;
+      border: 1px solid var(--color-ink);
+      display: block;
+    }
+    & i.on {
+      background: var(--color-ink);
+    }
+  }
+  /* Z JS aktywny jest jeden panel; bez JS wzornik jest ukryty, a wszystkie panele leżą jeden pod drugim. */
+  html.js .sw-panel:not([data-on]) {
+    display: none;
+  }
+  html:not(.js) .fan {
+    display: none;
+  }
+  html:not(.js) .fan-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sw,
+    .fan.ready .sw {
+      transition: none;
+    }
+  }
+}

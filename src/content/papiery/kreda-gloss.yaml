@@ -9,6 +9,21 @@ gramaturyOpis:
   pl: 90–350 g/m²
   en: 90–350 g/m²
   de: 90–350 g/m²
+nazwaKrotka:
+  pl: Kreda gloss
+  en: Gloss coated
+  de: Glanz gestrichen
+rodzajOpis:
+  pl: Powlekany, błyszczący
+  en: Coated, glossy
+  de: Gestrichen, glänzend
+etykieta:
+  pl: błysk
+  en: gloss
+  de: Glanz
+zakresGramatur:
+  od: 90
+  do: 350
 chlonnosc: niska
 opis:
   pl: Najmniejsze rozlewanie punktu i najwyższe nasycenie barw CMYK, kosztem odblasków przy ostrym świetle.

@@ -9,6 +9,21 @@ gramaturyOpis:
   pl: 60 g/m², komplety 1+3 i 1+4, format A4
   en: 60 g/m², 1+3 and 1+4 sets, A4 format
   de: 60 g/m², Sätze 1+3 und 1+4, Format A4
+nazwaKrotka:
+  pl: Samo­kopiujący
+  en: Carbonless
+  de: Selbst­durch­schreibend
+rodzajOpis:
+  pl: Samokopiujący
+  en: Carbonless
+  de: Selbstdurchschreibend
+etykieta:
+  pl: CMR · 5 kolorów
+  en: CMR · 5 colours
+  de: CMR · 5 Farben
+zakresGramatur:
+  od: 60
+  do: 60
 chlonnosc: srednia
 opis:
   pl: 'Kopie powstają bez kalki: nacisk długopisu na oryginale przenosi zapis na kolejne kartki w pięciu kolorach.'

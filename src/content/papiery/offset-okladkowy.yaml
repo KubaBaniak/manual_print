@@ -9,6 +9,21 @@ gramaturyOpis:
   pl: ''
   en: ''
   de: ''
+nazwaKrotka:
+  pl: Offset okładkowy
+  en: Cover offset
+  de: Offset-Umschlag
+rodzajOpis:
+  pl: Niepowlekany, sztywny
+  en: Uncoated, stiff
+  de: Ungestrichen, steif
+etykieta:
+  pl: 120–300 g/m²
+  en: 120–300 gsm
+  de: 120–300 g/m²
+zakresGramatur:
+  od: 120
+  do: 300
 chlonnosc: wysoka
 opis:
   pl: Ta sama naturalna, matowa powierzchnia co w środku, ale grubszy arkusz. Okładka trzyma formę, a druk pozostaje spójny z resztą publikacji.

@@ -1,0 +1,44 @@
+---
+import type { Lang } from '@/i18n/routes';
+import { getUi } from '@/i18n/ui';
+import type { PaperView } from '@/lib/papers/paper-view';
+
+interface Props {
+  paper: PaperView;
+  index: number;
+  lang: Lang;
+}
+
+const { paper, index, lang } = Astro.props;
+const ui = getUi(lang);
+---
+
+<div
+  class="sw-panel"
+  role="tabpanel"
+  id={`paper-panel-${index}`}
+  aria-labelledby={`paper-tab-${index}`}
+  tabindex="0"
+  data-on={index === 0 ? '' : undefined}
+>
+  <div class="sw-head">
+    {paper.kind && <span class="kind">{paper.kind}</span>}
+    <h3>{paper.name}</h3>
+  </div>
+  <dl class="paper-spec">
+    <dt>{ui.gsm}</dt>
+    <dd>{paper.gsmText}</dd>
+    <dt>{ui.absorbency}</dt>
+    <dd>
+      <span class="meter" aria-hidden="true">
+        {[1, 2, 3].map((level) => (
+          <i class:list={{ on: level <= paper.meter }} />
+        ))}
+      </span>
+      {ui.absorbencyLevels[paper.absorbency]}
+    </dd>
+    <dt>{ui.uses}</dt>
+    <dd>{paper.uses}</dd>
+  </dl>
+  <p class="ink-text">{paper.description}</p>
+</div>

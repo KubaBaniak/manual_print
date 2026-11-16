@@ -9,7 +9,11 @@ export function paperSchema({ image }: SchemaContext) {
   return z.object({
     nazwa: z.string(),
     nazwaL10n: localizedText,
+    nazwaKrotka: localizedText,
     rodzaj: z.string(),
+    rodzajOpis: localizedText,
+    etykieta: localizedText,
+    zakresGramatur: z.object({ od: z.number(), do: z.number() }).nullish(),
     gramatury: z.array(z.number()).default([]),
     gramaturyOpis: localizedText,
     chlonnosc: z.enum(['niska', 'srednia', 'wysoka']),

@@ -29,6 +29,7 @@ export const de: Dictionary = {
   absorbency: 'Farbaufnahme',
   absorbencyLevels: { niska: 'niedrig', srednia: 'mittel', wysoka: 'hoch' },
   uses: 'Einsatz',
+  paperFan: { tablist: 'Papierarten' },
   inkBehaviour: 'Wie sich die Farbe verhält',
   requirements: 'Technische Anforderungen',
   rejectReasons: 'Häufigste Gründe für abgelehnte Druckdaten',

@@ -9,6 +9,21 @@ gramaturyOpis:
   pl: ''
   en: ''
   de: ''
+nazwaKrotka:
+  pl: Offset
+  en: Offset
+  de: Offset
+rodzajOpis:
+  pl: Niepowlekany
+  en: Uncoated
+  de: Ungestrichen
+etykieta:
+  pl: 50–80 g/m²
+  en: 50–80 gsm
+  de: 50–80 g/m²
+zakresGramatur:
+  od: 50
+  do: 80
 chlonnosc: wysoka
 opis:
   pl: Farba wsiąka we włókna, a punkt rastra lekko się rozlewa. Czarny tekst jest miękki, matowy i czytelny bez odblasków.

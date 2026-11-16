@@ -9,6 +9,21 @@ gramaturyOpis:
   pl: do 450 g/m²
   en: up to 450 g/m²
   de: bis 450 g/m²
+nazwaKrotka:
+  pl: Karton
+  en: Boxboard
+  de: Karton
+rodzajOpis:
+  pl: Karton opakowaniowy
+  en: Packaging board
+  de: Verpackungskarton
+etykieta:
+  pl: do 450 g/m²
+  en: up to 450 gsm
+  de: bis 450 g/m²
+zakresGramatur:
+  od: 300
+  do: 450
 chlonnosc: srednia
 opis:
   pl: Biały, kremowy albo szary spód. Przyjmuje CMYK, Pantone i kolory metalizowane, a lakiery, folie i hot-stamping wykańczają powierzchnię.

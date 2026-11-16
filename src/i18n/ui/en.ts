@@ -29,6 +29,7 @@ export const en: Dictionary = {
   absorbency: 'Ink absorbency',
   absorbencyLevels: { niska: 'low', srednia: 'medium', wysoka: 'high' },
   uses: 'Used for',
+  paperFan: { tablist: 'Paper types' },
   inkBehaviour: 'How the ink behaves',
   requirements: 'Technical requirements',
   rejectReasons: 'Most common reasons a file is rejected',

@@ -14,6 +14,7 @@ export const papiery = collection({
   schema: {
     nazwa: fields.slug({ name: { label: 'Nazwa (np. „Kraft brązowy”)' } }),
     nazwaL10n: localizedText('Nazwa wyświetlana'),
+    nazwaKrotka: localizedText('Nazwa na próbniku (krótka, np. „Offset”)', { optional: true }),
     rodzaj: fields.select({
       label: 'Rodzaj',
       options: [
@@ -28,6 +29,15 @@ export const papiery = collection({
       ],
       defaultValue: 'offsetowy',
     }),
+    rodzajOpis: localizedText('Rodzaj słownie (np. „Powlekany, matowy”)', { optional: true }),
+    etykieta: localizedText('Podpis na próbniku (np. „mat” albo „50–80 g/m²”)', { optional: true }),
+    zakresGramatur: fields.object(
+      {
+        od: fields.integer({ label: 'Od (g/m²)', validation: { min: 1 } }),
+        do: fields.integer({ label: 'Do (g/m²)', validation: { min: 1 } }),
+      },
+      { label: 'Zakres na osi gramatur', description: 'Podświetla kreski osi; puste = z listy gramatur.' },
+    ),
     gramatury: fields.array(fields.integer({ label: 'g/m²' }), {
       label: 'Dostępne gramatury (g/m²)',
       itemLabel: (item) => `${item.value} g/m²`,

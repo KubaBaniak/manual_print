@@ -1,0 +1,67 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+import PaperPanel from '@/components/sections/PaperPanel.astro';
+import SectionHead from '@/components/ui/SectionHead.astro';
+import type { Lang } from '@/i18n/routes';
+import { getUi } from '@/i18n/ui';
+import { getPapers } from '@/lib/content/queries';
+import { fanAngle, toPaperView } from '@/lib/papers/paper-view';
+
+interface Props {
+  head?: CollectionEntry<'home'>['data']['papiery'];
+  lang: Lang;
+}
+
+const { head, lang } = Astro.props;
+const ui = getUi(lang);
+const papers = (await getPapers()).map((entry) => toPaperView(entry, lang));
+---
+
+{papers.length > 0 && (
+  <section class="sec papers" id="papiery" aria-labelledby="papiery-t">
+    <div class="wrap" data-paper-fan>
+      <SectionHead
+        eyebrow={head?.nadtytul || ui.papers}
+        icon="ink"
+        title={head?.naglowek || ui.papers}
+        titleId="papiery-t"
+        lead={head?.lead}
+      />
+      <div class="fan-grid">
+        <div class="fan" role="tablist" aria-label={ui.paperFan.tablist}>
+          {papers.map((paper, index) => (
+            <button
+              type="button"
+              class="sw"
+              role="tab"
+              id={`paper-tab-${index}`}
+              style={`--a:${fanAngle(index, papers.length)}deg`}
+              aria-selected={index === 0 ? 'true' : 'false'}
+              aria-controls={`paper-panel-${index}`}
+              tabindex={index === 0 ? 0 : -1}
+            >
+              <span class:list={['tex', paper.texture]} aria-hidden="true" />
+              <span class="lbl">
+                <b>{paper.shortName}</b>
+                <small>{paper.label}</small>
+              </span>
+              <span class="rivet" aria-hidden="true" />
+            </button>
+          ))}
+        </div>
+        <div class="sw-panels" aria-live="polite">
+          {papers.map((paper, index) => (
+            <PaperPanel paper={paper} index={index} lang={lang} />
+          ))}
+        </div>
+      </div>
+    </div>
+    <script>
+      import { initSwatchFan } from '@/lib/papers/swatch-fan';
+
+      const root = document.querySelector<HTMLElement>('[data-paper-fan]');
+      if (root) initSwatchFan(root);
+    </script>
+  </section>
+)}
