@@ -1,9 +1,19 @@
 ---
 // Animacje data-a (src/lib/motion). Bez JS i przy prefers-reduced-motion treść zostaje widoczna.
+// GSAP ładuje się dynamicznie, tylko na stronach, które mają elementy [data-a].
 ---
 
 <script>
-  import { initMotion } from '@/lib/motion/init';
+  function shouldAnimate(): boolean {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
+    return document.querySelector('[data-a]') !== null;
+  }
 
-  initMotion();
+  async function loadMotion(): Promise<void> {
+    if (!shouldAnimate()) return;
+    const { initMotion } = await import('@/lib/motion/init');
+    initMotion(Array.from(document.querySelectorAll('[data-a]')));
+  }
+
+  void loadMotion();
 </script>

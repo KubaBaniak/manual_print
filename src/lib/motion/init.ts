@@ -32,11 +32,8 @@ function animateOnLoad(elements: Element[], preset: Preset): void {
   gsap.from(elements, preset.from);
 }
 
-/** Rejestruje wtyczki i podpina presety pod elementy [data-a] Przy reduced-motion nic nie robi. */
-export function initMotion(): void {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const elements = Array.from(document.querySelectorAll('[data-a]'));
-  if (elements.length === 0) return;
+/** Rejestruje wtyczki i podpina presety pod elementy [data-a] (warunki startu sprawdza loader w Motion.astro). */
+export function initMotion(elements: Element[]): void {
   gsap.registerPlugin(ScrollTrigger, SplitText);
   const onLoad: Element[] = [];
   let fadePreset: Preset | undefined;
