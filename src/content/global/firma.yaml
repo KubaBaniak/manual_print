@@ -4,7 +4,7 @@ drukarnia:
   ulica: ul. Św. Ducha 13
   kodMiasto: 63-200 Jarocin
 siedziba:
-  ulica: ul. Jarosława Dąbrowskiego 7
+  ulica: ul. Św. Ducha 13
   kodMiasto: 63-200 Jarocin
 sad: Sąd Rejonowy Poznań – Nowe Miasto i Wilda w Poznaniu, IX Wydział Gospodarczy KRS
 krs: '0000739102'
@@ -24,9 +24,9 @@ telefony:
       de: Mobil
     numer: +48 531 986 001
 godziny:
-  pl: ''
-  en: ''
-  de: ''
+  pl: pon.–pt. 8:00–16:00
+  en: Mon–Fri 8:00–16:00
+  de: Mo–Fr 8:00–16:00
 mapaUrl: https://www.google.com/maps/search/?api=1&query=ul.+%C5%9Aw.+Ducha+13%2C+63-200+Jarocin
 facebook: https://www.facebook.com/jarocinmanualprint/
 youtube: https://www.youtube.com/watch?v=RZDFp_R8w24

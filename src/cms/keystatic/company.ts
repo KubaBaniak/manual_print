@@ -77,7 +77,7 @@ export const firma = singleton({
     ),
     siedziba: fields.object(
       {
-        ulica: fields.text({ label: 'Ulica', defaultValue: 'ul. Jarosława Dąbrowskiego 7' }),
+        ulica: fields.text({ label: 'Ulica', defaultValue: 'ul. Św. Ducha 13' }),
         kodMiasto: fields.text({ label: 'Kod i miasto', defaultValue: '63-200 Jarocin' }),
       },
       { label: 'Siedziba (z KRS)' },

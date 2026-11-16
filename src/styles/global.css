@@ -18,6 +18,20 @@
   a {
     color: inherit;
   }
+  /* Krótkie słowa i jednostki wiąże twarda spacja (src/middleware.ts); tu tylko rozkład linii. */
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+  p,
+  li,
+  dd,
+  figcaption,
+  blockquote {
+    text-wrap: pretty;
+  }
 }
 
 /* Treść z Keystatic (Markdoc). Tymczasowo, do czasu przeniesienia wyglądu makiety. */
