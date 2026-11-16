@@ -1,8 +1,10 @@
 ---
+import type { HTMLAttributes } from 'astro/types';
+
 import Icon from '@/components/ui/Icon.astro';
 import type { IconName } from '@/components/ui/icons';
 
-interface Props {
+interface Props extends HTMLAttributes<'p'> {
   /** Kolorowa kropka (dekoracyjna); ignorowana, gdy podano `icon` */
   dot?: 'cyan' | 'magenta' | 'yellow' | 'ink';
   /** Ikona zamiast kropki */
@@ -10,7 +12,7 @@ interface Props {
   class?: string;
 }
 
-const { dot, icon, class: className } = Astro.props;
+const { dot, icon, class: className, ...rest } = Astro.props;
 
 // Pełne nazwy klas, żeby Tailwind je wykrył
 const DOT_CLASS = {
@@ -21,7 +23,7 @@ const DOT_CLASS = {
 };
 ---
 
-<p class:list={['eyebrow', className]}>
+<p class:list={['eyebrow', className]} {...rest}>
   {icon ? <Icon name={icon} size="sm" /> : dot && <i class={DOT_CLASS[dot]} aria-hidden="true" />}
   <slot />
 </p>

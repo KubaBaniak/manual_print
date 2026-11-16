@@ -1,8 +1,14 @@
 ---
+// Hero strony głównej (makieta wariantu 6, sekcja #hero). Wersja statyczna: płyty CMYK na pasowaniu 0, zdjęcie bez lupy.
+// Zaczepy dla kolejnych zadań: [data-hero] (2.3 ustawia na nim --mis/--mx/--my i data-off-*),
+// [data-plate] w H1 (2.3), [data-hero-photo] z kontenerem pod <canvas> lupy (2.4), [data-hero-extras] pod plakietkę ISO i rozpasowanie (2.3, 2.5).
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 
-import CtaLink from '@/components/ui/CtaLink.astro';
+import Button from '@/components/ui/Button.astro';
+import CropMarks from '@/components/ui/CropMarks.astro';
+import Eyebrow from '@/components/ui/Eyebrow.astro';
+import Icon from '@/components/ui/Icon.astro';
 import { url, type Lang } from '@/i18n/routes';
 import { getUi } from '@/i18n/ui';
 
@@ -12,27 +18,76 @@ interface Props {
 }
 
 const { hero, lang } = Astro.props;
+const ui = getUi(lang);
+
+// Kolejność jak w makiecie: czerń pierwsza (jedyna dla czytników ekranu), potem płyty kolorowe jako dekoracja.
+const plates = ['k', 'c', 'm', 'y'] as const;
+const angles = [
+  { ink: 'cyan', label: 'C 15°' },
+  { ink: 'magenta', label: 'M 75°' },
+  { ink: 'yellow', label: 'Y 0°' },
+  { ink: 'ink', label: 'K 45°' },
+] as const;
+const DOT_CLASS = { cyan: 'bg-cyan', magenta: 'bg-magenta', yellow: 'bg-yellow', ink: 'bg-ink' };
 ---
 
-<section class="grid items-center gap-8 md:grid-cols-2">
-  <div>
-    {hero.nadtytul && <p class="text-sm">{hero.nadtytul}</p>}
-    <h1 class="text-4xl font-bold sm:text-5xl">
-      {hero.naglowek} {hero.naglowekLinia2}
-    </h1>
-    {hero.lead && <p class="mt-4 text-lg whitespace-pre-line">{hero.lead}</p>}
-    <CtaLink href={url(lang, 'contact')} class="mt-6">
-      {hero.przyciskWycena || getUi(lang).cta}
-    </CtaLink>
+<section class="hero" id="hero" aria-labelledby="hero-title" data-hero>
+  <div class="wrap">
+    <div class="hero-copy">
+      {hero.nadtytul && (
+        <Eyebrow dot="cyan" data-a="fade">
+          {hero.nadtytul}
+        </Eyebrow>
+      )}
+      <h1 class="sep" id="hero-title">
+        {plates.map((plate) => (
+          <span class={`plate ${plate}`} data-plate={plate} aria-hidden={plate === 'k' ? undefined : 'true'}>
+            {hero.naglowek}
+            {hero.naglowekLinia2 && <span class="l2"> {hero.naglowekLinia2}</span>}
+          </span>
+        ))}
+      </h1>
+      {hero.lead && (
+        <p class="lead" data-a="fade">
+          {hero.lead}
+        </p>
+      )}
+      <div class="hero-actions" data-a="fade">
+        <Button href={url(lang, 'contact')} arrow="→" data-quick>
+          {hero.przyciskKontakt || ui.quickContact}
+        </Button>
+        <Button href="#wycena" variant="dark" arrow="→">
+          {hero.przyciskWycena || ui.cta}
+        </Button>
+      </div>
+      <div data-hero-extras></div>
+    </div>
+
+    {hero.zdjecie && (
+      <figure class="press" data-hero-photo>
+        <CropMarks />
+        <Icon name="registration" class="reg-mark l" />
+        <Icon name="registration" class="reg-mark r" />
+        <div class="photo-press" data-hero-stage>
+          <Image
+            src={hero.zdjecie}
+            alt={hero.zdjecieAlt}
+            widths={[480, 720, 960]}
+            sizes="(min-width: 1240px) 500px, (min-width: 861px) 40vw, 100vw"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </div>
+        <figcaption class="press-meta mono" aria-hidden="true">
+          {angles.map(({ ink, label }) => (
+            <span>
+              <b class={DOT_CLASS[ink]} />
+              {label}
+            </span>
+          ))}
+        </figcaption>
+      </figure>
+    )}
   </div>
-  {hero.zdjecie && (
-    <Image
-      src={hero.zdjecie}
-      alt={hero.zdjecieAlt}
-      widths={[600, 900]}
-      sizes="(min-width: 768px) 50vw, 100vw"
-      loading="eager"
-      class="h-auto w-full"
-    />
-  )}
 </section>

@@ -9,14 +9,22 @@
     return document.querySelector('[data-a]') !== null;
   }
 
+  // Ukrycie początkowe (motion.css) musi zniknąć, gdy animacji nie będzie; przy udanym starcie zdejmuje je initMotion.
+  function releaseHide(): void {
+    document.documentElement.classList.remove('js-motion');
+  }
+
   async function loadMotion(): Promise<void> {
-    if (!shouldAnimate()) return;
+    if (!shouldAnimate()) return releaseHide();
     const { initMotion } = await import('@/lib/motion/init');
     initMotion(Array.from(document.querySelectorAll('[data-a]')));
   }
 
   // Brak animacji nie psuje strony (treść jest widoczna), więc błąd ładowania tylko logujemy.
-  loadMotion().catch((error: unknown) => console.warn('Motion: nie udało się załadować animacji', error));
+  loadMotion().catch((error: unknown) => {
+    releaseHide();
+    console.warn('Motion: nie udało się załadować animacji', error);
+  });
 
   // Kotwice działają na każdej stronie, niezależnie od [data-a]; sam moduł nie importuje GSAP-a.
   import('@/lib/motion/anchor-scroll')

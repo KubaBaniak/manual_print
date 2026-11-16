@@ -1,0 +1,173 @@
+/* Hero strony głównej z makiety wariantu 6 (HomeHero.astro). Zmienne --mis/--mx/--my ustawia rozpasowanie płyt (zadanie 2.3). */
+@property --mx {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+@property --my {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+@layer components {
+  .hero {
+    --mis: 0;
+    --mx: 0;
+    --my: 0;
+    padding-block: clamp(1.8rem, 4vw, 3.2rem) clamp(2.5rem, 5vw, 4rem);
+    /* Znaczniki cięcia przycisków (.marks) wystają poza ekran; clip nie tworzy kontenera przewijania. */
+    overflow-x: clip;
+
+    & > .wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: clamp(2rem, 5vw, 4.5rem);
+      align-items: center;
+      @media (max-width: 860px) {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  }
+  .hero-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 1.3rem;
+    min-width: 0;
+  }
+  .hero-actions {
+    display: flex;
+    gap: 1.6rem;
+    flex-wrap: wrap;
+    align-items: center;
+    padding-top: 0.4rem;
+
+    /* Długie słowa (DE „Schnellkontakt”) przy tekście 200% nie mogą wypchnąć przycisku poza ekran. */
+    & .btn {
+      max-width: 100%;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  /* H1: cztery płyty CMYK jedna na drugiej (multiply). Czarna niesie tekst, kolorowe są dekoracją (aria-hidden). */
+  .sep {
+    display: grid;
+    isolation: isolate;
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: clamp(1.9rem, 4.2vw, 3.9rem);
+    line-height: 1.04;
+    letter-spacing: -0.025em;
+    text-wrap: wrap;
+    margin: 0;
+  }
+  .plate {
+    grid-area: 1 / 1;
+    mix-blend-mode: multiply;
+    transition: opacity 0.25s;
+    min-width: 0;
+    overflow-wrap: break-word;
+
+    &.c {
+      color: var(--color-cyan);
+      transform: translate(
+        calc(var(--mis) * -0.07em + var(--mx) * 0.11em),
+        calc(var(--mis) * -0.035em + var(--my) * 0.08em)
+      );
+    }
+    &.m {
+      color: var(--color-magenta);
+      transform: translate(
+        calc(var(--mis) * 0.06em + var(--mx) * 0.07em),
+        calc(var(--mis) * -0.05em + var(--my) * 0.05em)
+      );
+    }
+    &.y {
+      color: var(--color-yellow);
+      transform: translate(
+        calc(var(--mis) * -0.035em + var(--mx) * 0.035em),
+        calc(var(--mis) * 0.07em + var(--my) * 0.025em)
+      );
+    }
+    &.k {
+      color: var(--color-ink);
+    }
+    /* Druga linia zaczyna się w nowym wierszu we wszystkich płytach. */
+    & .l2 {
+      display: block;
+    }
+  }
+  .plate:not(.k) .l2 {
+    visibility: hidden;
+  }
+
+  /* Zdjęcie jak z prasy: znaczniki cięcia, pasery, podpis z kątami rastra. */
+  .press {
+    position: relative;
+    padding: 22px;
+    min-width: 0;
+    margin: 0;
+    max-width: 460px;
+    @media (min-width: 861px) {
+      max-width: none;
+    }
+    /* Makieta chowa zdjęcie na telefonie i tablecie w pionie. */
+    @media (max-width: 860px) {
+      display: none;
+    }
+  }
+  .photo-press {
+    position: relative;
+    background: var(--color-white);
+    box-shadow:
+      0 1px 0 var(--color-rule-strong),
+      0 24px 50px -30px rgba(52, 46, 55, 0.45);
+    touch-action: pan-y;
+
+    & img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+    }
+  }
+  /* .press: wyższa specyficzność niż .ico (global.css), które ustawia 28 px */
+  .press .reg-mark {
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--color-ink);
+
+    &.l {
+      left: -1px;
+    }
+    &.r {
+      right: -1px;
+    }
+  }
+  .press-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-top: 0.7rem;
+    color: var(--color-ink-soft);
+    flex-wrap: wrap;
+
+    & span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    & b {
+      width: 0.6rem;
+      height: 0.6rem;
+      display: inline-block;
+    }
+    & .bg-yellow {
+      outline: 1px solid var(--color-rule-strong);
+    }
+  }
+}

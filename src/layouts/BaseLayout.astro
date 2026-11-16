@@ -15,15 +15,18 @@ import type { Alternates } from '@/lib/routing/pages';
 interface Props extends SeoProps {
   lang: Lang;
   alternates: Alternates;
+  /** Strona sama układa sekcje na pełną szerokość (każda we własnym `.wrap`); bez tego treść trafia do wąskiego kontenera. */
+  bleed?: boolean;
 }
 
-const { lang, alternates } = Astro.props;
+const { bleed = false, ...seoProps } = Astro.props;
+const { lang, alternates } = seoProps;
 ---
 
 <!doctype html>
 <html lang={HTML_LANG[lang]}>
   <head>
-    <SeoHead {...Astro.props} />
+    <SeoHead {...seoProps} />
     <FontPreload lang={lang} />
     <!-- Menu mobilne chowa nawigację tylko z JS; klasa ustawiana przed renderem, żeby nie było migotania.
          Gdy moduł menu się nie załaduje (zablokowany chunk, stara przeglądarka), po 3 s klasa znika i nawigacja wraca. -->
@@ -36,13 +39,23 @@ const { lang, alternates } = Astro.props;
         }, 3000);
       })();
     </script>
+    <!-- Początkowy stan animacji (motion.css): elementy [data-a] są ukryte od pierwszego malowania, tylko gdy JS i ruch są włączone.
+         Moduł animacji zdejmuje klasę przed startem tweenów. Bezpiecznik: po 3 s klasa znika, więc treść nie zostaje ukryta. -->
+    <script is:inline>
+      (() => {
+        const root = document.documentElement;
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        root.classList.add('js-motion');
+        setTimeout(() => root.classList.remove('js-motion'), 3000);
+      })();
+    </script>
   </head>
   <body class="flex min-h-dvh flex-col">
     <a href="#tresc" class="skip-link" data-no-scroll>
       {getUi(lang).skip}
     </a>
     <SiteHeader lang={lang} alternates={alternates} />
-    <main id="tresc" tabindex="-1" class="mx-auto w-full max-w-6xl flex-1 px-4 py-10">
+    <main id="tresc" tabindex="-1" class:list={['flex-1', !bleed && 'mx-auto w-full max-w-6xl px-4 py-10']}>
       <slot />
     </main>
     <SiteFooter lang={lang} />

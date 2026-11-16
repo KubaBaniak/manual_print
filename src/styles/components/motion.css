@@ -1,0 +1,12 @@
+/* Stan początkowy presetów ruchu (src/lib/motion/presets.ts), bez migotania.
+   Klasę js-motion dodaje skrypt w <head> BaseLayout (tylko z JS i bez prefers-reduced-motion), więc bez JS i przy
+   ograniczonym ruchu treść jest zwykła. Zdejmuje ją initMotion tuż przed tweenami, a po 3 s bezpiecznik w <head>. */
+@layer components {
+  @media (prefers-reduced-motion: no-preference) {
+    .js-motion [data-a='fade'],
+    .js-motion [data-a='rise'],
+    .js-motion [data-a='stagger'] > * {
+      opacity: 0;
+    }
+  }
+}

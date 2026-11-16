@@ -5,7 +5,11 @@ import { SplitText } from 'gsap/SplitText';
 import { getPreset, type Preset } from '@/lib/motion/presets';
 
 function tweenScroll(targets: Element[], el: Element, preset: Preset): gsap.core.Tween {
-  return gsap.from(targets, { ...preset.from, scrollTrigger: { trigger: el, start: preset.start } });
+  return gsap.from(targets, {
+    ...preset.from,
+    lazy: false,
+    scrollTrigger: { trigger: el, start: preset.start },
+  });
 }
 
 /**
@@ -29,11 +33,19 @@ function animateScrollPreset(el: Element, preset: Preset): void {
 
 /** Presety bez triggera (fade) animujemy razem, w kolejności DOM, ze staggerem. */
 function animateOnLoad(elements: Element[], preset: Preset): void {
-  gsap.from(elements, preset.from);
+  // lazy: false, bo domyślnie GSAP ustawia stan początkowy dopiero w następnym ticku, co daje klatkę z widoczną treścią.
+  gsap.from(elements, { ...preset.from, lazy: false });
+}
+
+/** Zdejmuje klasę `js-motion` (ukrycie przed pierwszym malowaniem, motion.css). */
+function releaseMotionHide(): void {
+  document.documentElement.classList.remove('js-motion');
 }
 
 /** Rejestruje wtyczki i podpina presety pod elementy [data-a] (warunki startu sprawdza loader w Motion.astro). */
 export function initMotion(elements: Element[]): void {
+  // Najpierw zdejmujemy ukrycie z motion.css: gsap.from odczytuje stan końcowy z CSS, a stan początkowy ustawia od razu (bez klatki pośredniej).
+  releaseMotionHide();
   gsap.registerPlugin(ScrollTrigger, SplitText);
   const onLoad: Element[] = [];
   let fadePreset: Preset | undefined;

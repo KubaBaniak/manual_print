@@ -31,6 +31,7 @@ const company = await getCompany();
 ---
 
 <BaseLayout
+  bleed
   lang={lang}
   alternates={alternates}
   title={data?.seo.title || data?.hero.naglowek || 'Manual Print'}
@@ -41,36 +42,38 @@ const company = await getCompany();
 >
   {data && <HomeHero hero={data.hero} lang={lang} />}
 
-  <section class="mt-16">
-    <h2 class="mb-6 text-2xl font-bold">{ui.nav.offer}</h2>
-    <ServiceGrid services={services} lang={lang} />
-  </section>
-
-  {portfolio.length > 0 && (
+  <div class="mx-auto w-full max-w-6xl px-4 py-10">
     <section class="mt-16">
-      <h2 class="mb-6 text-2xl font-bold">
-        <a href={url(lang, 'portfolio')}>{ui.nav.portfolio}</a>
-      </h2>
-      <PortfolioGrid items={portfolio} lang={lang} />
+      <h2 class="mb-6 text-2xl font-bold">{ui.nav.offer}</h2>
+      <ServiceGrid services={services} lang={lang} />
     </section>
-  )}
 
-  <section class="mt-16" aria-labelledby="papiery-t">
-    <SectionHead
-      eyebrow={data?.papiery.nadtytul || ui.papers}
-      icon="ink"
-      title={data?.papiery.naglowek || ui.papers}
-      titleId="papiery-t"
-      lead={data?.papiery.lead}
-    />
-    <PaperList lang={lang} />
-  </section>
+    {portfolio.length > 0 && (
+      <section class="mt-16">
+        <h2 class="mb-6 text-2xl font-bold">
+          <a href={url(lang, 'portfolio')}>{ui.nav.portfolio}</a>
+        </h2>
+        <PortfolioGrid items={portfolio} lang={lang} />
+      </section>
+    )}
 
-  {data && <ProcessSteps process={data.proces} />}
-  {data && <VideoTeaser video={data.film} lang={lang} />}
-  {certificate && (
-    <section class="mt-16">
-      <CertificateNote certificate={certificate} lang={lang} headingLevel="h2" />
+    <section class="mt-16" aria-labelledby="papiery-t">
+      <SectionHead
+        eyebrow={data?.papiery.nadtytul || ui.papers}
+        icon="ink"
+        title={data?.papiery.naglowek || ui.papers}
+        titleId="papiery-t"
+        lead={data?.papiery.lead}
+      />
+      <PaperList lang={lang} />
     </section>
-  )}
+
+    {data && <ProcessSteps process={data.proces} />}
+    {data && <VideoTeaser video={data.film} lang={lang} />}
+    {certificate && (
+      <section class="mt-16">
+        <CertificateNote certificate={certificate} lang={lang} headingLevel="h2" />
+      </section>
+    )}
+  </div>
 </BaseLayout>
