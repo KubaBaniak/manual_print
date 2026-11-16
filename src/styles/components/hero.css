@@ -60,6 +60,8 @@
     letter-spacing: -0.025em;
     text-wrap: wrap;
     margin: 0;
+    /* Palec przesuwa płyty w poziomie (zadanie 2.3), a pionowe przewijanie i powiększanie strony działają dalej. */
+    touch-action: pan-y pinch-zoom;
   }
   .plate {
     grid-area: 1 / 1;
@@ -67,6 +69,12 @@
     transition: opacity 0.25s;
     min-width: 0;
     overflow-wrap: break-word;
+    /* Płyty dojeżdżają miękko za kursorem; przy ograniczonym ruchu przycisk przełącza je skokowo. */
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        opacity 0.25s,
+        transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
 
     &.c {
       color: var(--color-cyan);

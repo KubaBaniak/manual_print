@@ -60,6 +60,20 @@ export const pl = {
   formSoon: 'Formularz wyceny pojawi się tutaj. Do tego czasu napisz lub zadzwoń.',
   articles: 'Artykuły',
   footerNote: 'Drukarnia offsetowa w Jarocinie',
+  registration: {
+    toggle: 'Rozpasuj płyty',
+    tilt: 'Przechyl telefon',
+    legendOff: 'niespasowane',
+    legendOn: 'spasowane',
+    // {mm} zastępuje liczba sformatowana dla języka (src/lib/hero/misregistration-math.ts)
+    registered:
+      'Pasowanie: {mm} mm. Cztery płyty C, M, Y i K leżą dokładnie na sobie, więc widać tylko czysty kolor.',
+    misregistered:
+      'Pasowanie: ±{mm} mm. Tak wygląda druk, gdy płyty przesuną się względem siebie: kolorowe obwódki przy literach.',
+    followsCursor: 'Pasowanie: ±{mm} mm. Płyty są rozpasowane i przesuwają się za kursorem.',
+    followsFinger: 'Pasowanie: ±{mm} mm. Płyty są rozpasowane i przesuwają się za palcem.',
+    followsTilt: 'Pasowanie: ±{mm} mm. Płyty są rozpasowane i przesuwają się za ruchem telefonu.',
+  },
   footer: {
     company: 'Firma',
     sheet: 'Arkusz',

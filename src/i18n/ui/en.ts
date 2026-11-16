@@ -57,6 +57,20 @@ export const en: Dictionary = {
   formSoon: 'The quote form will appear here. Until then, email or call us.',
   articles: 'Articles',
   footerNote: 'Offset print shop in Jarocin, Poland',
+  registration: {
+    toggle: 'Misregister the plates',
+    tilt: 'Tilt your phone',
+    legendOff: 'out of register',
+    legendOn: 'in register',
+    registered:
+      'Registration: {mm} mm. The four plates C, M, Y and K sit exactly on top of each other, so you only see clean colour.',
+    misregistered:
+      'Registration: ±{mm} mm. This is what print looks like when the plates shift against each other: coloured fringes around the letters.',
+    followsCursor: 'Registration: ±{mm} mm. The plates are out of register and follow the cursor.',
+    followsFinger: 'Registration: ±{mm} mm. The plates are out of register and follow your finger.',
+    followsTilt:
+      'Registration: ±{mm} mm. The plates are out of register and follow the movement of your phone.',
+  },
   footer: {
     company: 'Company',
     sheet: 'Sheet',

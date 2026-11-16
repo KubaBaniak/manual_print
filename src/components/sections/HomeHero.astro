@@ -1,10 +1,12 @@
 ---
-// Hero strony głównej (makieta wariantu 6, sekcja #hero). Wersja statyczna: płyty CMYK na pasowaniu 0, zdjęcie bez lupy.
-// Zaczepy dla kolejnych zadań: [data-hero] (2.3 ustawia na nim --mis/--mx/--my i data-off-*),
-// [data-plate] w H1 (2.3), [data-hero-photo] z kontenerem pod <canvas> lupy (2.4), [data-hero-extras] pod plakietkę ISO i rozpasowanie (2.3, 2.5).
+// Hero strony głównej (makieta wariantu 6, sekcja #hero). Zdjęcie na razie bez lupy.
+// Zaczepy dla kolejnych zadań: [data-plate] w H1,
+// [data-hero-photo] z kontenerem pod <canvas> lupy (2.4). Plakietka ISO (2.5) w makiecie stoi między leadem a przyciskami.
+// Rozpasowanie płyt (2.3): HeroRegistrationDemo + skrypt na dole, który ustawia --mis/--mx/--my na [data-hero].
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 
+import HeroRegistrationDemo from '@/components/sections/HeroRegistrationDemo.astro';
 import Button from '@/components/ui/Button.astro';
 import CropMarks from '@/components/ui/CropMarks.astro';
 import Eyebrow from '@/components/ui/Eyebrow.astro';
@@ -40,7 +42,7 @@ const DOT_CLASS = { cyan: 'bg-cyan', magenta: 'bg-magenta', yellow: 'bg-yellow',
           {hero.nadtytul}
         </Eyebrow>
       )}
-      <h1 class="sep" id="hero-title">
+      <h1 class="sep" id="hero-title" data-hero-title>
         <span class="plate k" data-plate="k">
           {hero.naglowek}
           {hero.naglowekLinia2 && <span class="l2"> {hero.naglowekLinia2}</span>}
@@ -60,7 +62,7 @@ const DOT_CLASS = { cyan: 'bg-cyan', magenta: 'bg-magenta', yellow: 'bg-yellow',
           {hero.przyciskWycena || ui.cta}
         </Button>
       </div>
-      <div data-hero-extras></div>
+      <HeroRegistrationDemo lang={lang} />
     </div>
 
     {hero.zdjecie && (
@@ -92,3 +94,10 @@ const DOT_CLASS = { cyan: 'bg-cyan', magenta: 'bg-magenta', yellow: 'bg-yellow',
     )}
   </div>
 </section>
+
+<script>
+  import { initMisregistration } from '@/lib/hero/misregistration';
+
+  const hero = document.querySelector<HTMLElement>('[data-hero]');
+  if (hero) initMisregistration(hero);
+</script>
