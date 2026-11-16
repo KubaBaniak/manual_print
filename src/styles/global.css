@@ -50,18 +50,54 @@
 
 @layer base {
   html {
-    color: var(--color-ink);
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    margin: 0;
     background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  img,
+  svg,
+  canvas {
+    max-width: 100%;
   }
   a {
     color: inherit;
   }
+  :focus-visible {
+    outline: 2px solid var(--color-magenta);
+    outline-offset: 3px;
+  }
   /* Krótkie słowa i jednostki wiąże twarda spacja (src/middleware.ts); tu tylko rozkład linii. */
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    line-height: 1.08;
+    margin: 0;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
   h1,
   h2,
   h3,
   h4 {
     text-wrap: balance;
+  }
+  h2 {
+    font-size: clamp(1.7rem, 3.6vw, 2.9rem);
+  }
+  h3 {
+    font-size: 1.15rem;
+    line-height: 1.25;
+  }
+  p {
+    margin: 0;
   }
   p,
   li,
@@ -69,6 +105,61 @@
   figcaption,
   blockquote {
     text-wrap: pretty;
+  }
+}
+
+@layer components {
+  .wrap {
+    max-width: var(--max);
+    margin-inline: auto;
+    padding-left: var(--gutter-l);
+    padding-right: var(--gutter-r);
+  }
+  .mono {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+  }
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-ink-soft);
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+    flex-wrap: wrap;
+    margin: 0;
+
+    & i {
+      display: inline-block;
+      width: 0.6rem;
+      height: 0.6rem;
+      border-radius: 50%;
+    }
+  }
+  .lead {
+    font-size: clamp(1.05rem, 1.4vw, 1.2rem);
+    color: var(--color-ink-soft);
+    max-width: 60ch;
+  }
+  .sec {
+    padding-block: clamp(3.5rem, 8vw, 6.5rem);
+  }
+  .sec-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1.2rem 3rem;
+    align-items: end;
+    margin-bottom: clamp(2rem, 4vw, 3.2rem);
+
+    & .eyebrow {
+      grid-column: 1 / -1;
+    }
+    @media (max-width: 860px) {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
 }
 
