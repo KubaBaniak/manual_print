@@ -1,0 +1,76 @@
+/* Sekcja „Realizacje” na ciemnym tle z makiety wariantu 6 (PortfolioShowcase.astro). */
+@layer components {
+  .works {
+    background: #0e0c0f;
+    color: var(--color-on-dark);
+
+    & .eyebrow,
+    & .lead {
+      color: var(--color-on-dark-soft);
+    }
+    & :focus-visible {
+      outline-color: var(--color-yellow);
+    }
+  }
+  .works-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  .work {
+    margin: 0;
+    position: relative;
+    overflow: hidden;
+    background: #000;
+    grid-column: span 6;
+
+    &.wide {
+      grid-column: span 7;
+    }
+    &.narrow {
+      grid-column: span 5;
+    }
+    & img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      aspect-ratio: 3 / 2;
+      transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    &:hover img {
+      transform: scale(1.04);
+    }
+    & figcaption {
+      position: absolute;
+      inset: auto 0 0;
+      padding: 1.6rem 1rem 0.9rem;
+      background: linear-gradient(transparent, rgb(0 0 0 / 0.75));
+      display: grid;
+      gap: 0.15rem;
+    }
+    & figcaption b {
+      font: 700 1rem var(--font-display);
+    }
+    & figcaption span {
+      font: 400 0.7rem var(--font-mono);
+      color: var(--color-on-dark-soft);
+      letter-spacing: 0.04em;
+    }
+  }
+  @media (max-width: 760px) {
+    .work,
+    .work.wide,
+    .work.narrow {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .work img {
+      transition: none;
+    }
+    .work:hover img {
+      transform: none;
+    }
+  }
+}

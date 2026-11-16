@@ -7,6 +7,10 @@ opis:
   pl: Broszury wielostronicowe.
   en: Multi-page booklets.
   de: Mehrseitige Broschüren.
+podpis:
+  pl: broszury wielostronicowe
+  en: multi-page booklets
+  de: mehrseitige Broschüren
 kategoria: instrukcje
 specyfikacja: []
 zdjecia:
@@ -16,3 +20,4 @@ zdjecia:
       en: Operating manuals in booklet form
       de: Bedienungsanleitungen als Broschüren
 wyroznione: true
+kolejnosc: 2

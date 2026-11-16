@@ -5,13 +5,13 @@ import CertificateNote from '@/components/sections/CertificateNote.astro';
 import FeatureCards from '@/components/sections/FeatureCards.astro';
 import HomeHero from '@/components/sections/HomeHero.astro';
 import PaperList from '@/components/sections/PaperList.astro';
-import PortfolioGrid from '@/components/sections/PortfolioGrid.astro';
+import PortfolioShowcase from '@/components/sections/PortfolioShowcase.astro';
 import ProcessSteps from '@/components/sections/ProcessSteps.astro';
 import ServiceGrid from '@/components/sections/ServiceGrid.astro';
 import VideoTeaser from '@/components/sections/VideoTeaser.astro';
 import ColorBar from '@/components/ui/ColorBar.astro';
 import SectionHead from '@/components/ui/SectionHead.astro';
-import { url, type Lang } from '@/i18n/routes';
+import type { Lang } from '@/i18n/routes';
 import { getUi } from '@/i18n/ui';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { getCompany, getIsoCertificate, getPortfolio, getServices } from '@/lib/content/queries';
@@ -55,16 +55,11 @@ const company = await getCompany();
       <h2 class="mb-6 text-2xl font-bold">{ui.nav.offer}</h2>
       <ServiceGrid services={services} lang={lang} />
     </section>
+  </div>
 
-    {portfolio.length > 0 && (
-      <section class="mt-16">
-        <h2 class="mb-6 text-2xl font-bold">
-          <a href={url(lang, 'portfolio')}>{ui.nav.portfolio}</a>
-        </h2>
-        <PortfolioGrid items={portfolio} lang={lang} />
-      </section>
-    )}
+  {data && <PortfolioShowcase section={data.realizacje} items={portfolio} lang={lang} />}
 
+  <div class="mx-auto w-full max-w-6xl px-4 py-10">
     <section class="mt-16" aria-labelledby="papiery-t">
       <SectionHead
         eyebrow={data?.papiery.nadtytul || ui.papers}

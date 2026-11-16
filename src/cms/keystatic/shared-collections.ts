@@ -98,11 +98,12 @@ export const realizacje = collection({
   label: 'Realizacje',
   slugField: 'nazwa',
   path: 'src/content/realizacje/*',
-  columns: ['rok'],
+  columns: ['kolejnosc', 'rok'],
   schema: {
     nazwa: fields.slug({ name: { label: 'Nazwa robocza' } }),
     tytul: localizedText('Tytuł'),
     opis: localizedText('Opis', { multiline: true }),
+    podpis: localizedText('Krótki podpis na kafelku (technologia, branża)', { optional: true }),
     kategoria: fields.select({
       label: 'Kategoria',
       options: [
@@ -127,5 +128,6 @@ export const realizacje = collection({
       },
     ),
     wyroznione: fields.checkbox({ label: 'Pokaż na stronie głównej', defaultValue: false }),
+    kolejnosc: orderField,
   },
 });

@@ -47,10 +47,12 @@ export function portfolioSchema({ image }: SchemaContext) {
     nazwa: z.string(),
     tytul: localizedText,
     opis: localizedText,
+    podpis: localizedText,
     kategoria: z.enum(['instrukcje', 'cmr', 'opakowania', 'inne']),
     rok: z.number().nullish(),
     specyfikacja: specRows,
     zdjecia: z.array(z.object({ zdjecie: image(), alt: localizedText })).min(1),
     wyroznione: z.boolean().default(false),
+    kolejnosc: order,
   });
 }

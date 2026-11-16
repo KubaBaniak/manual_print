@@ -7,6 +7,10 @@ opis:
   pl: Zadruk CMYK. Opakowania dla branży elektronicznej i producenta suplementów.
   en: CMYK print. Packaging for electronics and dietary supplements.
   de: CMYK-Druck. Verpackungen für Elektronik und Nahrungsergänzungsmittel.
+podpis:
+  pl: CMYK · elektronika i suplementy
+  en: CMYK · electronics and supplements
+  de: CMYK · Elektronik und Nahrungsergänzung
 kategoria: opakowania
 specyfikacja: []
 zdjecia:
@@ -16,3 +20,4 @@ zdjecia:
       en: Folding cartons for motion sensors and a dietary supplement
       de: Faltschachteln für Bewegungsmelder und ein Nahrungsergänzungsmittel
 wyroznione: true
+kolejnosc: 1

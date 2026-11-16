@@ -1,0 +1,60 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+
+import SectionHead from '@/components/ui/SectionHead.astro';
+import type { Lang } from '@/i18n/routes';
+import { localize } from '@/i18n/ui';
+
+interface Props {
+  section: CollectionEntry<'home'>['data']['realizacje'];
+  items: CollectionEntry<'realizacje'>[];
+  lang: Lang;
+}
+
+const { section, items, lang } = Astro.props;
+
+// Szerokie i wąskie kafelki na przemian (7+5, 5+7) jak w makiecie.
+const WIDE_SIZES = '(max-width: 760px) 100vw, (max-width: 1240px) 58vw, 720px';
+const NARROW_SIZES = '(max-width: 760px) 100vw, (max-width: 1240px) 42vw, 520px';
+function isWide(index: number): boolean {
+  return index % 4 === 0 || index % 4 === 3;
+}
+---
+
+{items.length > 0 && (
+  <section class="sec works on-dark" id="realizacje" aria-labelledby="realizacje-t">
+    <div class="wrap">
+      <SectionHead
+        eyebrow={section.nadtytul}
+        dot="yellow"
+        title={section.naglowek}
+        titleId="realizacje-t"
+        lead={section.lead}
+      />
+      <div class="works-grid" data-a="stagger">
+        {items.map((item, index) => {
+          const [cover] = item.data.zdjecia;
+          const caption = localize(item.data.podpis, lang);
+          return (
+            cover && (
+              <figure class:list={['work', isWide(index) ? 'wide' : 'narrow']}>
+                <Image
+                  src={cover.zdjecie}
+                  alt={localize(cover.alt, lang)}
+                  widths={[480, 720, 960, 1280]}
+                  sizes={isWide(index) ? WIDE_SIZES : NARROW_SIZES}
+                  loading="lazy"
+                />
+                <figcaption>
+                  <b>{localize(item.data.tytul, lang)}</b>
+                  {caption && <span>{caption}</span>}
+                </figcaption>
+              </figure>
+            )
+          );
+        })}
+      </div>
+    </div>
+  </section>
+)}

@@ -7,6 +7,10 @@ opis:
   pl: Zadruk dwustronny. Zawieszka do przysmaków dla psów, branża zoologiczna.
   en: Printed on both sides. Hang tag for dog treats, pet supply industry.
   de: Beidseitig bedruckt. Anhänger für Hundeleckerlis, Heimtierbranche.
+podpis:
+  pl: zadruk dwustronny · branża zoologiczna
+  en: double-sided print · pet industry
+  de: beidseitiger Druck · Heimtierbranche
 kategoria: opakowania
 specyfikacja: []
 zdjecia:
@@ -16,3 +20,4 @@ zdjecia:
       en: Double-sided hang tag for dog treats
       de: Beidseitig bedruckter Anhänger für Hundeleckerlis
 wyroznione: true
+kolejnosc: 4

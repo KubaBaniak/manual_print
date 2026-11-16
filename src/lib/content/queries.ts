@@ -57,5 +57,5 @@ export async function getHistory(): Promise<CollectionEntry<'historia'>[]> {
 export async function getPortfolio(
   filter?: (entry: CollectionEntry<'realizacje'>) => boolean,
 ): Promise<CollectionEntry<'realizacje'>[]> {
-  return getCollection('realizacje', filter);
+  return (await getCollection('realizacje', filter)).sort(byOrder);
 }
