@@ -46,7 +46,6 @@ const { features } = Astro.props;
           function show() {
             el.classList.add('is-in');
           }
-          setTimeout(show, 6000);
           const io = new IntersectionObserver(
             (entries) => {
               if (entries.some((entry) => entry.isIntersecting)) {
@@ -54,7 +53,7 @@ const { features } = Astro.props;
                 io.disconnect();
               }
             },
-            { threshold: 0.3 },
+            { threshold: 0.1 },
           );
           io.observe(el);
         })();

@@ -25,7 +25,7 @@
     }
     &[data-tone='yellow'] {
       --a: var(--color-yellow);
-      --ac: #e5d800; /* żółć ptaszka ciemniejsza, żeby była widoczna na bieli */
+      --ac: var(--color-yellow-deep); /* żółć ptaszka ciemniejsza, żeby była widoczna na bieli */
     }
     &[data-tone='ink'] {
       --a: var(--color-ink);
