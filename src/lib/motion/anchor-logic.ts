@@ -21,7 +21,7 @@ export interface LinkInfo {
   download: boolean;
 }
 
-export interface Location {
+export interface PageLocation {
   origin: string;
   pathname: string;
   search: string;
@@ -37,7 +37,7 @@ function isSkippedLink(link: LinkInfo): boolean {
 }
 
 /** Zwraca id celu (bez #) dla linku do tej samej strony albo null, gdy link nie kwalifikuje się. */
-export function resolveAnchorId(link: LinkInfo, current: Location): string | null {
+export function resolveAnchorId(link: LinkInfo, current: PageLocation): string | null {
   if (isSkippedLink(link)) return null;
   let url: URL;
   try {

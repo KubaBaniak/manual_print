@@ -46,7 +46,13 @@ async function scrollToTarget(target: HTMLElement, hash: string): Promise<void> 
     applyScrollPadding();
     target.scrollIntoView();
   } else {
-    await animateTo(target, headerOffset());
+    try {
+      await animateTo(target, headerOffset());
+    } catch {
+      // GSAP się nie załadował (offline, nieaktualny deploy): zwykły skok zamiast martwego kliknięcia
+      applyScrollPadding();
+      target.scrollIntoView();
+    }
   }
   finish(target, hash);
 }
