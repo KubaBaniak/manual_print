@@ -1,6 +1,11 @@
 /* Lupa z rastrem CMYK na zdjęciu w hero (HeroPhoto.astro, src/lib/hero/lens.ts). Klasy stanu ustawia skrypt:
    .lens-ready (lupa działa), .lens-on (widoczna), .lens-used (podpowiedź już niepotrzebna). */
 @layer components {
+  /* Długie przytrzymanie palca nie ma otwierać systemowego menu obrazka. */
+  .photo-press {
+    -webkit-touch-callout: none;
+    user-select: none;
+  }
   .photo-press picture {
     display: block;
   }

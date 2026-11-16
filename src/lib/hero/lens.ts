@@ -78,6 +78,13 @@ function hide(lens: Lens, delay = 0): void {
   else lens.hideTimer = window.setTimeout(() => hideNow(lens), delay);
 }
 
+/** Przy każdym wejściu mierzymy od nowa, żeby przesunięcie układu strony nie rozjechało lupy. */
+function onEnter(lens: Lens, event: PointerEvent): void {
+  lens.rect = null;
+  lens.view = null;
+  show(lens, event);
+}
+
 function onMove(lens: Lens, event: PointerEvent): void {
   // Palec bez nacisku nie wysyła ruchów, ale pióro nad ekranem tak; mysz działa bez przycisku.
   if (event.pointerType !== 'touch' || event.buttons !== 0) show(lens, event);
@@ -95,7 +102,7 @@ function onLeave(lens: Lens, event: PointerEvent): void {
 function bindPointer(lens: Lens): void {
   const { stage } = lens;
   const passive = { passive: true };
-  stage.addEventListener('pointerenter', (event) => show(lens, event), passive);
+  stage.addEventListener('pointerenter', (event) => onEnter(lens, event), passive);
   stage.addEventListener('pointerdown', (event) => show(lens, event), passive);
   stage.addEventListener('pointermove', (event) => onMove(lens, event), passive);
   stage.addEventListener('pointerup', (event) => onUp(lens, event), passive);
@@ -106,8 +113,10 @@ function bindPointer(lens: Lens): void {
 /** Przewijanie i zmiana okna tylko unieważniają pomiar; słuchamy ich, dopóki zdjęcie jest na ekranie. */
 function watchLayout(lens: Lens): void {
   const passive = { passive: true };
+  // Przy przewijaniu pod nieruchomym wskaźnikiem lupa ma podążać za zdjęciem, więc planujemy ponowne rysowanie.
   function invalidateRect(): void {
     lens.rect = null;
+    if (lens.active && lens.frame === 0) lens.frame = requestAnimationFrame(() => render(lens));
   }
   function invalidateView(): void {
     lens.rect = null;
