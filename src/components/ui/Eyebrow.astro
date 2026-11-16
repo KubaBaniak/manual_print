@@ -1,0 +1,27 @@
+---
+import Icon from '@/components/ui/Icon.astro';
+import type { IconName } from '@/components/ui/icons';
+
+interface Props {
+  /** Kolorowa kropka (dekoracyjna); ignorowana, gdy podano `icon` */
+  dot?: 'cyan' | 'magenta' | 'yellow' | 'ink';
+  /** Ikona zamiast kropki */
+  icon?: IconName;
+  class?: string;
+}
+
+const { dot, icon, class: className } = Astro.props;
+
+// Pełne nazwy klas, żeby Tailwind je wykrył
+const DOT_CLASS = {
+  cyan: 'bg-cyan',
+  magenta: 'bg-magenta',
+  yellow: 'bg-yellow',
+  ink: 'bg-ink',
+};
+---
+
+<p class:list={['eyebrow', className]}>
+  {icon ? <Icon name={icon} size="sm" /> : dot && <i class={DOT_CLASS[dot]} aria-hidden="true" />}
+  <slot />
+</p>

@@ -1,0 +1,35 @@
+---
+import Eyebrow from '@/components/ui/Eyebrow.astro';
+import type { IconName } from '@/components/ui/icons';
+
+interface Props {
+  eyebrow: string;
+  dot?: 'cyan' | 'magenta' | 'yellow' | 'ink';
+  icon?: IconName;
+  title: string;
+  /** id nagłówka; sekcja wskazuje go przez aria-labelledby */
+  titleId: string;
+  lead?: string;
+  /** Animacja linii nagłówka (data-a="lines") */
+  animate?: boolean;
+  level?: 2 | 3;
+  class?: string;
+}
+
+const { eyebrow, dot, icon, title, titleId, lead, animate = true, level = 2, class: className } = Astro.props;
+const Heading = `h${level}` as 'h2' | 'h3';
+---
+
+<div class:list={['sec-head', className]}>
+  <Eyebrow dot={dot} icon={icon}>
+    {eyebrow}
+  </Eyebrow>
+  <Heading id={titleId} data-a={animate ? 'lines' : undefined}>
+    <slot name="title">{title}</slot>
+  </Heading>
+  {(lead || Astro.slots.has('lead')) && (
+    <p class="lead">
+      <slot name="lead">{lead}</slot>
+    </p>
+  )}
+</div>

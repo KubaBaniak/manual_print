@@ -9,6 +9,7 @@ import PortfolioGrid from '@/components/sections/PortfolioGrid.astro';
 import ProcessSteps from '@/components/sections/ProcessSteps.astro';
 import ServiceGrid from '@/components/sections/ServiceGrid.astro';
 import VideoTeaser from '@/components/sections/VideoTeaser.astro';
+import SectionHead from '@/components/ui/SectionHead.astro';
 import { url, type Lang } from '@/i18n/routes';
 import { getUi } from '@/i18n/ui';
 import BaseLayout from '@/layouts/BaseLayout.astro';
@@ -56,9 +57,14 @@ const company = await getCompany();
     </section>
   )}
 
-  <section class="mt-16">
-    <h2 class="text-2xl font-bold">{data?.papieryNaglowek || ui.papers}</h2>
-    {data?.papieryLead && <p class="mt-2 mb-6 max-w-3xl">{data.papieryLead}</p>}
+  <section class="wrap mt-16" aria-labelledby="papiery-t">
+    <SectionHead
+      eyebrow={ui.papers}
+      icon="ink"
+      title={data?.papieryNaglowek || ui.papers}
+      titleId="papiery-t"
+      lead={data?.papieryLead}
+    />
     <PaperList lang={lang} />
   </section>
 

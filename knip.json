@@ -2,7 +2,6 @@
   "$schema": "https://unpkg.com/knip@6/schema.json",
   "entry": ["src/pages/**/*.astro", "keystatic.config.ts"],
   "ignore": [
-    "src/components/ui/Icon.astro",
     "src/components/ui/Button.astro",
     "src/components/ui/LinkArrow.astro",
     "src/components/ui/ColorBar.astro",
