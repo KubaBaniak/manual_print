@@ -1,39 +1,114 @@
 hero:
-  naglowek: Drukujemy każdy kolor. Najchętniej czarny.
-  podtytul: Instrukcje obsługi, druki CMR i opakowania. Offset i druk cyfrowy, papiery od 50 do 450 g/m², własna introligatornia i studio DTP. Od projektu po gotowy nakład.
-  ctaTekst: Zapytaj o wycenę
-  ctaLink: /kontakt/
+  nadtytul: 'Drukarnia offsetowa i cyfrowa · Jarocin · od 1902'
+  naglowek: Drukarnia, która
+  naglowekLinia2: dotrzymuje terminów.
+  lead: 'Drukujemy instrukcje obsługi, druki CMR i opakowania dla producentów, dystrybutorów i firm transportowych. Studio DTP, druk i introligatornia pod jednym dachem: cały proces w jednych rękach, od pliku po gotowy nakład.'
+  przyciskKontakt: Szybki kontakt
+  przyciskWycena: Dokładna wycena
   zdjecie: ../../../assets/images/home/hero-instrukcje.png
-liczby:
-  - wartosc: '1902'
-    opis: tradycja drukarska rodziny Czechak
-  - wartosc: '4'
-    opis: pokolenia drukarzy
-  - wartosc: ISO 9001:2015
-    opis: certyfikowany system zarządzania jakością
-  - wartosc: Heidelberg · Horizon
-    opis: oprawa zeszytowa i klejona na miejscu
-papieryNaglowek: Dotknij papieru
-papieryLead: Każde podłoże inaczej przyjmuje farbę. Wybierz próbnik i zobacz pod lupą, jak zachowuje się punkt rastra, a na osi poniżej, gdzie leży jego gramatura.
+  zdjecieAlt: Stos złożonych instrukcji obsługi wydrukowanych w Manual Print
+  podpowiedzLupa: 'Najedź na zdjęcie: lupa pokaże raster CMYK'
+  plakietkaIso: 'Certyfikowany system jakości ISO 9001:2015'
+cechy:
+  nadtytul: Współpraca z Manual Print
+  naglowek: Na tym możesz polegać
+  lead: 'Cztery rzeczy, które zapewniamy każdemu klientowi: od pierwszego zapytania po kolejne wznowienia nakładu.'
+  karty:
+    - tytul: Bezpieczeństwo i ciągłość dostaw
+      opis: Dostarczymy nakład w uzgodnionym terminie, także przy zamówieniach powtarzalnych, żeby Twojej produkcji nie zabrakło druków.
+      dowod: Surowce na stanie
+      ikona: tarcza
+      kolor: cyan
+    - tytul: Stabilna, przewidywalna współpraca
+      opis: Jasna wycena i potwierdzony termin przed startem. Przy każdym zamówieniu wiesz, czego się spodziewać.
+      dowod: Rodzinna firma od 1902
+      ikona: kalendarz
+      kolor: magenta
+    - tytul: Odpowiedzialność za powierzony proces
+      opis: Sprawdzimy plik, wydrukujemy, oprawimy i wyślemy. Za każdy etap odpowiadamy my.
+      dowod: 'DTP · druk · introligatornia na miejscu'
+      ikona: proces
+      kolor: yellow
+    - tytul: Jakość i standaryzacja
+      opis: 'Kontrola według procedur ISO 9001:2015. Pierwszy i ostatni egzemplarz wyglądają tak samo.'
+      dowod: 'Certyfikat URS · akredytacja UKAS'
+      ikona: arkusze
+      kolor: ink
+oferta:
+  nadtytul: Oferta
+  naglowek: Druk instrukcji obsługi, druków CMR i opakowań
+  lead: Drukujemy dla działów produkcji, zakupów i logistyki. Każde zapytanie wyceniamy indywidualnie, a niskie nakłady drukujemy cyfrowo, czarno-biało i w kolorze.
+realizacje:
+  nadtytul: Realizacje
+  naglowek: Wydrukowane w Jarocinie
+  lead: Instrukcje, opakowania i zawieszki, które trafiły do klientów z elektroniki, suplementów i branży zoologicznej.
+papiery:
+  nadtytul: Wzornik podłoży
+  naglowek: Dotknij papieru
+  lead: Każde podłoże inaczej przyjmuje farbę. Wybierz próbnik i zobacz pod lupą, jak zachowuje się punkt rastra, a na osi poniżej, gdzie leży jego gramatura.
+pliki:
+  nadtytul: Przygotowanie plików
+  naglowek: Cztery rzeczy, które sprawdzamy w każdym pliku
+  lead: Przygotuj PDF od razu w docelowym formacie, bo nie skalujemy prac.
+  leadDesktop: Włącz podgląd i zobacz, gdzie kończy się strona, a gdzie zaczyna spad.
 proces:
+  nadtytul: Park maszynowy
   naglowek: Od pliku do paczki, pod jednym dachem
-  lead: Każde zlecenie przechodzi przez pięć stanowisk w naszej hali w Jarocinie. Na każdym wiesz, co się dzieje i na jakiej maszynie.
+  lead: Odpowiadamy za cały powierzony proces. Każde zlecenie przechodzi przez pięć stanowisk w naszej hali w Jarocinie, a na każdym wiesz, co się dzieje i na jakiej maszynie.
   etapy:
     - nazwa: Plik i projekt
-      opis: Studio DTP. Skład, kontrola pliku, przygotowanie do druku. Jeśli trzeba, projektujemy od zera.
+      miejsce: Studio DTP
+      opis: Skład, kontrola pliku, przygotowanie do druku. Jeśli trzeba, projektujemy od zera.
     - nazwa: Druk
-      opis: Maszyny offsetowe i cyfrowe. Offset w czerni i CMYK, Pantone i kolory metalizowane. Niskie nakłady drukujemy cyfrowo.
+      miejsce: 'Maszyny offsetowe · cyfra'
+      opis: Offset w czerni i CMYK, Pantone i kolory metalizowane. Niskie nakłady drukujemy cyfrowo.
     - nazwa: Cięcie i falcowanie
-      opis: Introligatornia. Krajarka tnie arkusze do formatu, falcerka łamie instrukcje do wymaganego wymiaru.
+      miejsce: Introligatornia
+      opis: Krajarka tnie arkusze do formatu, falcerka łamie instrukcje do wymaganego wymiaru.
     - nazwa: Oprawa
+      miejsce: 'Heidelberg · Horizon'
       opis: Szycie drutem na Heidelbergu, oprawa klejona na linii Horizon, a także oprawa spiralna.
     - nazwa: Kontrola i wysyłka
-      opis: Kontrola jakości według procedur ISO 9001:2015, pakowanie i wysyłka albo odbiór osobisty.
+      miejsce: 'ISO 9001:2015'
+      opis: Kontrola jakości według procedur ISO, pakowanie i wysyłka albo odbiór osobisty.
       zdjecie: ../../../assets/images/home/proces/kontrola-koloru.png
 film:
+  nadtytul: Film
   naglowek: Drukujemy od pokoleń
+  lead: Zobacz halę, maszyny i ludzi, którzy drukują Twoje instrukcje. Kilka minut z życia drukarni w Jarocinie.
+  linkTekst: Obejrzyj na YouTube
   tytul: ManualPrint.pl – drukujemy od pokoleń
   youtubeId: RZDFp_R8w24
+iso:
+  nadtytul: Jakość i standaryzacja
+  naglowek: Ten sam efekt w pierwszym i w ostatnim
+  lead: 'Od grudnia 2024 roku pracujemy w certyfikowanym systemie ISO 9001:2015. Powtarzalna jakość przy każdym nakładzie, a dla działów zakupów jeden dokument mniej do sprawdzania u dostawcy.'
+  naglowekAkcent: egzemplarzu
+  punkty:
+    - 'Zakres: druk instrukcji obsługi, broszur, książek i ulotek'
+    - Kontrola jakości na etapie druku i introligatorni
+    - Certyfikat wydany przez URS, akredytacja UKAS
+historia:
+  nadtytul: 'Rodzina Czechak · od 1902'
+  naglowek: Cztery pokolenia przy maszynach drukarskich
+  lead: 'Stabilność, na której można oprzeć współpracę: od operatora maszyn w Berlinie, przez zecera i stemplarnię w Jarocinie, po certyfikowaną drukarnię instrukcji. Zdjęcia pochodzą z rodzinnego archiwum.'
+  ciekawostka: Czcionka ołowiana jest lustrzana. Najedź, żeby zrobić odbitkę.
+wlasciciel:
+  imie: Maciej Czechak
+  opis: Prezes zarządu. Drukarnię w Jarocinie prowadzi dziś czwarte pokolenie rodziny Czechak.
+  zdjecie: ../../../assets/images/home/wlasciciel.webp
+  zdjecieAlt: Maciej Czechak, prezes zarządu Manual Print
+kariera:
+  nadtytul: 'Kariera · Jarocin'
+  naglowek: Szukamy ludzi do hali
+  lead: Praca jednozmianowa od poniedziałku do piątku, w rodzinnej firmie z nowoczesnym parkiem maszynowym. Oferty publikujemy na Pracuj.pl.
+  przyciskPracuj: Oferty na Pracuj.pl
+  linkKariera: Kariera w Manual Print
+wycena:
+  nadtytul: Wycena
+  naglowek: Masz już specyfikację? Wyślij ją od razu.
+  lead: 'Trzy krótkie kroki: produkt, specyfikacja, kontakt. Karta zlecenia obok buduje się na bieżąco, a pasek postępu nakłada kolejne płyty CMYK.'
+  bezSpecyfikacji: Nie masz jeszcze specyfikacji?
 seo:
   title: Manual Print, drukarnia w Jarocinie | instrukcje, CMR, opakowania
   description: Rodzinna drukarnia z tradycją od 1902 roku. Drukujemy instrukcje obsługi, druki CMR i opakowania. Offset i druk cyfrowy, ISO 9001:2015.

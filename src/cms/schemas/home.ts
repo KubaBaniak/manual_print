@@ -1,0 +1,93 @@
+// Odczyt (zod) pól strony głównej. Odpowiednik do zapisu: src/cms/keystatic/home.ts.
+import type { SchemaContext } from 'astro:content';
+
+import { z } from 'astro/zod';
+
+import { optionalText, seo } from './fields';
+
+const head = { nadtytul: optionalText, naglowek: z.string(), lead: optionalText };
+
+/** Sekcja bez pól dodatkowych (domyślnie pusta, żeby brak wpisu nie psuł budowania). */
+const plainSection = z.object(head).default({ nadtytul: '', naglowek: '', lead: '' });
+
+const featureIcon = z.enum(['tarcza', 'kalendarz', 'proces', 'arkusze']);
+const featureColor = z.enum(['cyan', 'magenta', 'yellow', 'ink']);
+
+export function homeSchema({ image }: SchemaContext) {
+  return z.object({
+    hero: z.object({
+      ...head,
+      naglowekLinia2: optionalText,
+      przyciskKontakt: optionalText,
+      przyciskWycena: optionalText,
+      zdjecie: image().nullish(),
+      zdjecieAlt: optionalText,
+      podpowiedzLupa: optionalText,
+      plakietkaIso: optionalText,
+    }),
+    cechy: z
+      .object({
+        ...head,
+        karty: z
+          .array(
+            z.object({
+              tytul: z.string(),
+              opis: optionalText,
+              dowod: optionalText,
+              ikona: featureIcon.default('tarcza'),
+              kolor: featureColor.default('cyan'),
+            }),
+          )
+          .default([]),
+      })
+      .default({ nadtytul: '', naglowek: '', lead: '', karty: [] }),
+    oferta: plainSection,
+    realizacje: plainSection,
+    papiery: plainSection,
+    pliki: z.object({ ...head, leadDesktop: optionalText }).default({
+      nadtytul: '',
+      naglowek: '',
+      lead: '',
+      leadDesktop: '',
+    }),
+    proces: z
+      .object({
+        ...head,
+        etapy: z
+          .array(
+            z.object({
+              nazwa: z.string(),
+              miejsce: optionalText,
+              opis: optionalText,
+              zdjecie: image().nullish(),
+            }),
+          )
+          .default([]),
+      })
+      .default({ nadtytul: '', naglowek: '', lead: '', etapy: [] }),
+    film: z
+      .object({ ...head, tytul: optionalText, youtubeId: optionalText, linkTekst: optionalText })
+      .default({ nadtytul: '', naglowek: '', lead: '', tytul: '', youtubeId: '', linkTekst: '' }),
+    iso: z
+      .object({ ...head, naglowekAkcent: optionalText, punkty: z.array(z.string()).default([]) })
+      .default({ nadtytul: '', naglowek: '', lead: '', naglowekAkcent: '', punkty: [] }),
+    historia: z
+      .object({ ...head, ciekawostka: optionalText })
+      .default({ nadtytul: '', naglowek: '', lead: '', ciekawostka: '' }),
+    wlasciciel: z
+      .object({
+        imie: optionalText,
+        opis: optionalText,
+        zdjecie: image().nullish(),
+        zdjecieAlt: optionalText,
+      })
+      .default({ imie: '', opis: '', zdjecieAlt: '' }),
+    kariera: z
+      .object({ ...head, przyciskPracuj: optionalText, linkKariera: optionalText })
+      .default({ nadtytul: '', naglowek: '', lead: '', przyciskPracuj: '', linkKariera: '' }),
+    wycena: z
+      .object({ ...head, bezSpecyfikacji: optionalText })
+      .default({ nadtytul: '', naglowek: '', lead: '', bezSpecyfikacji: '' }),
+    seo,
+  });
+}

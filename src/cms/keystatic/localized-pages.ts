@@ -2,7 +2,8 @@
 // Ścieżka: src/content/strony/<lang>/<nazwa>.(yaml|mdoc) → 3 katalogi do src/.
 import { fields, singleton, type ComponentSchema } from '@keystatic/core';
 
-import { imageField, perLanguage, richTextField, seoFields, stringList } from './fields';
+import { perLanguage, richTextField, seoFields, stringList } from './fields';
+import { homeFields } from './home';
 
 const DEPTH = 3;
 
@@ -31,66 +32,7 @@ function page<N extends string>({ name, label, schema, withBody = false }: PageO
 
 const lead = fields.text({ label: 'Wstęp', multiline: true });
 
-const hero = fields.object(
-  {
-    naglowek: fields.text({ label: 'Nagłówek', validation: { isRequired: true } }),
-    podtytul: fields.text({ label: 'Podtytuł', multiline: true }),
-    ctaTekst: fields.text({ label: 'Przycisk — tekst', defaultValue: 'Zapytaj o wycenę' }),
-    ctaLink: fields.text({ label: 'Przycisk — link', defaultValue: '/kontakt/' }),
-    zdjecie: imageField({ label: 'Zdjęcie / wideo-poster', dir: 'home', depth: DEPTH }),
-  },
-  { label: 'Hero' },
-);
-
-const keyFacts = fields.array(
-  fields.object({
-    wartosc: fields.text({ label: 'Wartość (np. „1902”, „ISO 9001”)' }),
-    opis: fields.text({ label: 'Opis' }),
-  }),
-  {
-    label: 'Liczby / fakty',
-    itemLabel: (item) => item.fields.wartosc.value,
-    validation: { length: { max: 4 } },
-  },
-);
-
-const processSection = fields.object(
-  {
-    naglowek: fields.text({ label: 'Nagłówek' }),
-    lead: fields.text({ label: 'Opis', multiline: true }),
-    etapy: fields.array(
-      fields.object({
-        nazwa: fields.text({ label: 'Stanowisko' }),
-        opis: fields.text({ label: 'Opis', multiline: true }),
-        zdjecie: imageField({ label: 'Zdjęcie', dir: 'home/proces', depth: DEPTH }),
-      }),
-      { label: 'Etapy', itemLabel: (item) => item.fields.nazwa.value },
-    ),
-  },
-  { label: 'Sekcja „Od pliku do paczki”' },
-);
-
-const videoSection = fields.object(
-  {
-    naglowek: fields.text({ label: 'Nagłówek' }),
-    tytul: fields.text({ label: 'Tytuł filmu' }),
-    youtubeId: fields.text({ label: 'ID filmu YouTube (np. RZDFp_R8w24)' }),
-  },
-  { label: 'Film' },
-);
-
-export const home = page({
-  name: 'home',
-  label: 'Strona główna',
-  schema: {
-    hero,
-    liczby: keyFacts,
-    papieryNaglowek: fields.text({ label: 'Sekcja „Dotknij papieru” — nagłówek' }),
-    papieryLead: fields.text({ label: 'Sekcja „Dotknij papieru” — opis', multiline: true }),
-    proces: processSection,
-    film: videoSection,
-  },
-});
+export const home = page({ name: 'home', label: 'Strona główna', schema: homeFields });
 
 export const oferta = page({
   name: 'oferta',

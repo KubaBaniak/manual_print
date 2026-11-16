@@ -1,39 +1,114 @@
 hero:
-  naglowek: Wir drucken jede Farbe. Am liebsten Schwarz.
-  podtytul: Bedienungsanleitungen, CMR-Frachtbriefe und Verpackungen. Offset- und Digitaldruck, Papiere von 50 bis 450 g/m², eigene Buchbinderei und eigenes DTP-Studio. Von der Gestaltung bis zur fertigen Auflage.
-  ctaTekst: Angebot anfragen
-  ctaLink: /de/kontakt/
+  nadtytul: 'Offset- und Digitaldruckerei · Jarocin · seit 1902'
+  naglowek: Eine Druckerei, die
+  naglowekLinia2: Termine einhält.
+  lead: 'Wir drucken Bedienungsanleitungen, CMR-Frachtbriefe und Verpackungen für Hersteller, Händler und Transportunternehmen. DTP-Studio, Druck und Buchbinderei unter einem Dach: der gesamte Prozess in einer Hand, von der Datei bis zur fertigen Auflage.'
+  przyciskKontakt: Schnellkontakt
+  przyciskWycena: Genaues Angebot
   zdjecie: ../../../assets/images/home/hero-instrukcje.png
-liczby:
-  - wartosc: '1902'
-    opis: Drucktradition der Familie Czechak
-  - wartosc: '4'
-    opis: Generationen von Druckern
-  - wartosc: ISO 9001:2015
-    opis: zertifiziertes Qualitätsmanagementsystem
-  - wartosc: Heidelberg · Horizon
-    opis: Rückstichheftung und Klebebindung im Haus
-papieryNaglowek: Papier zum Anfassen
-papieryLead: Jedes Material nimmt die Farbe anders an. Wählen Sie ein Muster und sehen Sie unter der Lupe, wie sich der Rasterpunkt verhält, und auf der Skala darunter, wo sein Flächengewicht liegt.
+  zdjecieAlt: Ein Stapel gefalteter Bedienungsanleitungen, gedruckt bei Manual Print
+  podpowiedzLupa: 'Fahren Sie über das Foto: Die Lupe zeigt den CMYK-Raster'
+  plakietkaIso: 'Zertifiziertes Qualitätssystem ISO 9001:2015'
+cechy:
+  nadtytul: Zusammenarbeit mit Manual Print
+  naglowek: Darauf können Sie sich verlassen
+  lead: 'Vier Dinge, die wir jedem Kunden zusichern: von der ersten Anfrage bis zu jedem Nachdruck der Auflage.'
+  karty:
+    - tytul: Sicherheit und Lieferkontinuität
+      opis: Wir liefern die Auflage zum vereinbarten Termin, auch bei Folgeaufträgen, damit Ihrer Produktion die Drucksachen nicht ausgehen.
+      dowod: Material auf Lager
+      ikona: tarcza
+      kolor: cyan
+    - tytul: Stabile, planbare Zusammenarbeit
+      opis: Ein klares Angebot und ein bestätigter Termin vor dem Start. Bei jedem Auftrag wissen Sie, was Sie erwartet.
+      dowod: Familienunternehmen seit 1902
+      ikona: kalendarz
+      kolor: magenta
+    - tytul: Verantwortung für den anvertrauten Prozess
+      opis: Wir prüfen die Datei, drucken, binden und versenden. Für jede Stufe sind wir verantwortlich.
+      dowod: 'DTP · Druck · Buchbinderei vor Ort'
+      ikona: proces
+      kolor: yellow
+    - tytul: Qualität und Standardisierung
+      opis: 'Kontrolle nach den Verfahren der ISO 9001:2015. Das erste und das letzte Exemplar sehen gleich aus.'
+      dowod: 'URS-Zertifikat · UKAS-Akkreditierung'
+      ikona: arkusze
+      kolor: ink
+oferta:
+  nadtytul: Angebot
+  naglowek: Druck von Bedienungsanleitungen, CMR-Frachtbriefen und Verpackungen
+  lead: Wir drucken für Produktions-, Einkaufs- und Logistikabteilungen. Jede Anfrage kalkulieren wir individuell, kleine Auflagen drucken wir digital, schwarz-weiß und in Farbe.
+realizacje:
+  nadtytul: Referenzen
+  naglowek: Gedruckt in Jarocin
+  lead: Anleitungen, Verpackungen und Anhänger, die zu Kunden aus der Elektronik, der Nahrungsergänzung und der Tierbranche gingen.
+papiery:
+  nadtytul: Materialmuster
+  naglowek: Papier zum Anfassen
+  lead: Jedes Material nimmt Farbe anders an. Wählen Sie ein Muster und sehen Sie unter der Lupe, wie sich der Rasterpunkt verhält, und auf der Skala darunter, wo sein Gewicht liegt.
+pliki:
+  nadtytul: Dateivorbereitung
+  naglowek: Vier Dinge, die wir in jeder Datei prüfen
+  lead: Bereiten Sie das PDF gleich im Endformat vor, denn wir skalieren keine Arbeiten.
+  leadDesktop: Schalten Sie die Vorschau ein und sehen Sie, wo die Seite endet und die Beschnittzugabe beginnt.
 proces:
-  naglowek: Von der Datei bis zum Paket, alles unter einem Dach
-  lead: Jeder Auftrag durchläuft fünf Stationen in unserer Halle in Jarocin. An jeder wissen Sie, was passiert und auf welcher Maschine.
+  nadtytul: Maschinenpark
+  naglowek: Von der Datei bis zum Paket, unter einem Dach
+  lead: Wir sind für den gesamten anvertrauten Prozess verantwortlich. Jeder Auftrag durchläuft fünf Stationen in unserer Halle in Jarocin, und an jeder wissen Sie, was geschieht und auf welcher Maschine.
   etapy:
-    - nazwa: Daten und Gestaltung
-      opis: DTP-Studio. Satz, Datenprüfung, Druckvorstufe. Bei Bedarf gestalten wir von Grund auf.
+    - nazwa: Datei und Gestaltung
+      miejsce: DTP-Studio
+      opis: Satz, Dateiprüfung, Druckvorbereitung. Falls nötig, gestalten wir von Grund auf neu.
     - nazwa: Druck
-      opis: Offset- und Digitalmaschinen. Offset in Schwarz und CMYK, Pantone und Metallicfarben. Kleinauflagen drucken wir digital.
+      miejsce: 'Offsetmaschinen · Digital'
+      opis: Offset in Schwarz und CMYK, Pantone und Metallicfarben. Kleine Auflagen drucken wir digital.
     - nazwa: Schneiden und Falzen
-      opis: Buchbinderei. Die Schneidemaschine schneidet die Bogen auf Format, die Falzmaschine falzt Anleitungen auf das gewünschte Maß.
+      miejsce: Buchbinderei
+      opis: Der Schneider schneidet die Bogen auf Format, die Falzmaschine falzt die Anleitungen auf das geforderte Maß.
     - nazwa: Bindung
-      opis: Drahtheftung auf Heidelberg, Klebebindung auf der Horizon-Linie sowie Spiralbindung.
+      miejsce: 'Heidelberg · Horizon'
+      opis: Drahtheftung auf der Heidelberg, Klebebindung auf der Horizon-Linie sowie Spiralbindung.
     - nazwa: Kontrolle und Versand
-      opis: Qualitätskontrolle nach ISO-9001:2015-Verfahren, Verpackung und Versand oder Selbstabholung.
+      miejsce: 'ISO 9001:2015'
+      opis: Qualitätskontrolle nach den ISO-Verfahren, Verpackung und Versand oder persönliche Abholung.
       zdjecie: ../../../assets/images/home/proces/kontrola-koloru.png
 film:
+  nadtytul: Film
   naglowek: Wir drucken seit Generationen
+  lead: Sehen Sie die Halle, die Maschinen und die Menschen, die Ihre Anleitungen drucken. Einige Minuten aus dem Leben der Druckerei in Jarocin.
+  linkTekst: Auf YouTube ansehen
   tytul: ManualPrint.pl – drukujemy od pokoleń
   youtubeId: RZDFp_R8w24
+iso:
+  nadtytul: Qualität und Standardisierung
+  naglowek: Dasselbe Ergebnis im ersten und im letzten
+  lead: 'Seit Dezember 2024 arbeiten wir in einem zertifizierten System nach ISO 9001:2015. Wiederholbare Qualität bei jeder Auflage, und für Einkaufsabteilungen ein Dokument weniger, das beim Lieferanten zu prüfen ist.'
+  naglowekAkcent: Exemplar
+  punkty:
+    - 'Geltungsbereich: Druck von Bedienungsanleitungen, Broschüren, Büchern und Flyern'
+    - Qualitätskontrolle in Druck und Buchbinderei
+    - Zertifikat ausgestellt von URS, UKAS-Akkreditierung
+historia:
+  nadtytul: 'Familie Czechak · seit 1902'
+  naglowek: Vier Generationen an den Druckmaschinen
+  lead: 'Stabilität, auf der sich eine Zusammenarbeit aufbauen lässt: vom Maschinenführer in Berlin über den Schriftsetzer und die Stempelei in Jarocin bis zur zertifizierten Druckerei für Anleitungen. Die Fotos stammen aus dem Familienarchiv.'
+  ciekawostka: Die Bleischrift ist spiegelverkehrt. Fahren Sie darüber, um einen Abzug zu machen.
+wlasciciel:
+  imie: Maciej Czechak
+  opis: Vorstandsvorsitzender. Die Druckerei in Jarocin wird heute von der vierten Generation der Familie Czechak geführt.
+  zdjecie: ../../../assets/images/home/wlasciciel.webp
+  zdjecieAlt: Maciej Czechak, Vorstandsvorsitzender von Manual Print
+kariera:
+  nadtytul: 'Karriere · Jarocin'
+  naglowek: Wir suchen Leute für die Halle
+  lead: Einschichtige Arbeit von Montag bis Freitag, in einem Familienunternehmen mit modernem Maschinenpark. Stellenangebote veröffentlichen wir auf Pracuj.pl.
+  przyciskPracuj: Angebote auf Pracuj.pl
+  linkKariera: Karriere bei Manual Print
+wycena:
+  nadtytul: Angebot anfragen
+  naglowek: Sie haben schon eine Spezifikation? Senden Sie sie gleich.
+  lead: 'Drei kurze Schritte: Produkt, Spezifikation, Kontakt. Die Auftragskarte daneben baut sich laufend auf, und der Fortschrittsbalken legt nacheinander die CMYK-Platten auf.'
+  bezSpecyfikacji: Sie haben noch keine Spezifikation?
 seo:
   title: Manual Print | Druckerei für Anleitungen, CMR und Verpackungen
   description: Familiendruckerei in Polen mit Tradition seit 1902. Bedienungsanleitungen, CMR-Frachtbriefe und Verpackungen. Offset- und Digitaldruck, ISO 9001:2015.

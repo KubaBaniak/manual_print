@@ -4,12 +4,12 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 
 import { certificateSchema, companySchema, jobOfferSchema } from './cms/schemas/company';
+import { homeSchema } from './cms/schemas/home';
 import {
   articleSchema,
   careersSchema,
   contactSchema,
   filePrepSchema,
-  homeSchema,
   leadPageSchema,
   privacySchema,
   serviceSchema,

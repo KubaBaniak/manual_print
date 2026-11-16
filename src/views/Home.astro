@@ -3,7 +3,6 @@ import { getEntry } from 'astro:content';
 
 import CertificateNote from '@/components/sections/CertificateNote.astro';
 import HomeHero from '@/components/sections/HomeHero.astro';
-import KeyFacts from '@/components/sections/KeyFacts.astro';
 import PaperList from '@/components/sections/PaperList.astro';
 import PortfolioGrid from '@/components/sections/PortfolioGrid.astro';
 import ProcessSteps from '@/components/sections/ProcessSteps.astro';
@@ -35,13 +34,12 @@ const company = await getCompany();
   lang={lang}
   alternates={alternates}
   title={data?.seo.title || data?.hero.naglowek || 'Manual Print'}
-  description={data?.seo.description || data?.hero.podtytul}
+  description={data?.seo.description || data?.hero.lead}
   ogImage={data?.hero.zdjecie}
   noindex={data?.seo.noindex}
   jsonLd={company && localBusiness(company)}
 >
   {data && <HomeHero hero={data.hero} lang={lang} />}
-  {data && <KeyFacts facts={data.liczby} />}
 
   <section class="mt-16">
     <h2 class="mb-6 text-2xl font-bold">{ui.nav.offer}</h2>
@@ -59,11 +57,11 @@ const company = await getCompany();
 
   <section class="mt-16" aria-labelledby="papiery-t">
     <SectionHead
-      eyebrow={ui.papers}
+      eyebrow={data?.papiery.nadtytul || ui.papers}
       icon="ink"
-      title={data?.papieryNaglowek || ui.papers}
+      title={data?.papiery.naglowek || ui.papers}
       titleId="papiery-t"
-      lead={data?.papieryLead}
+      lead={data?.papiery.lead}
     />
     <PaperList lang={lang} />
   </section>

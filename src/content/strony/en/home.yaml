@@ -1,39 +1,114 @@
 hero:
-  naglowek: We print every colour. Preferably black.
-  podtytul: Operating manuals, CMR forms and packaging. Offset and digital printing, papers from 50 to 450 g/m², our own bindery and DTP studio. From artwork to finished print run.
-  ctaTekst: Request a quote
-  ctaLink: /en/contact/
+  nadtytul: 'Offset and digital printing · Jarocin · since 1902'
+  naglowek: A printer that
+  naglowekLinia2: keeps its deadlines.
+  lead: 'We print operating manuals, CMR forms and packaging for manufacturers, distributors and transport companies. DTP studio, printing and bindery under one roof: the whole process in one pair of hands, from file to finished print run.'
+  przyciskKontakt: Quick contact
+  przyciskWycena: Detailed quote
   zdjecie: ../../../assets/images/home/hero-instrukcje.png
-liczby:
-  - wartosc: '1902'
-    opis: the Czechak family's printing tradition
-  - wartosc: '4'
-    opis: generations of printers
-  - wartosc: ISO 9001:2015
-    opis: certified quality management system
-  - wartosc: Heidelberg · Horizon
-    opis: saddle stitching and perfect binding in-house
-papieryNaglowek: Touch the paper
-papieryLead: Every stock takes ink differently. Pick a sample and see under the loupe how the halftone dot behaves, and on the scale below where its weight sits.
+  zdjecieAlt: A stack of folded operating manuals printed at Manual Print
+  podpowiedzLupa: 'Hover over the photo: the loupe will show the CMYK halftone'
+  plakietkaIso: 'ISO 9001:2015 certified quality system'
+cechy:
+  nadtytul: Working with Manual Print
+  naglowek: What you can rely on
+  lead: 'Four things we guarantee every client: from the first enquiry to every reprint of the run.'
+  karty:
+    - tytul: Security and continuity of supply
+      opis: We deliver the run on the agreed date, also for repeat orders, so your production never runs out of printed materials.
+      dowod: Materials in stock
+      ikona: tarcza
+      kolor: cyan
+    - tytul: Stable, predictable cooperation
+      opis: A clear quote and a confirmed deadline before we start. With every order you know what to expect.
+      dowod: Family company since 1902
+      ikona: kalendarz
+      kolor: magenta
+    - tytul: Responsibility for the entrusted process
+      opis: We check the file, print, bind and ship. We are responsible for every stage.
+      dowod: 'DTP · printing · bindery on site'
+      ikona: proces
+      kolor: yellow
+    - tytul: Quality and standardisation
+      opis: 'Control according to ISO 9001:2015 procedures. The first and the last copy look the same.'
+      dowod: 'URS certificate · UKAS accreditation'
+      ikona: arkusze
+      kolor: ink
+oferta:
+  nadtytul: Offer
+  naglowek: Printing of operating manuals, CMR forms and packaging
+  lead: We print for production, purchasing and logistics departments. Every enquiry is quoted individually, and short runs are printed digitally, in black and white and in colour.
+realizacje:
+  nadtytul: Projects
+  naglowek: Printed in Jarocin
+  lead: Manuals, packaging and hang tags that went to clients from electronics, dietary supplements and the pet industry.
+papiery:
+  nadtytul: Substrate swatches
+  naglowek: Touch the paper
+  lead: Every stock takes ink differently. Pick a sample and see under the loupe how the halftone dot behaves, and on the scale below where its weight sits.
+pliki:
+  nadtytul: File preparation
+  naglowek: Four things we check in every file
+  lead: Prepare the PDF in its final format right away, because we do not scale artwork.
+  leadDesktop: Turn on the preview and see where the page ends and the bleed begins.
 proces:
+  nadtytul: Machine park
   naglowek: From file to parcel, under one roof
-  lead: Every job passes through five stations in our production hall in Jarocin. At each one you know what is happening and on which machine.
+  lead: We are responsible for the entire process entrusted to us. Every job passes through five stations in our production hall in Jarocin, and at each one you know what is happening and on which machine.
   etapy:
     - nazwa: File and artwork
-      opis: DTP studio. Typesetting, file checks and prepress. If needed, we design from scratch.
+      miejsce: DTP studio
+      opis: Typesetting, file checks and prepress. If needed, we design from scratch.
     - nazwa: Printing
-      opis: Offset and digital presses. Offset in black and CMYK, Pantone and metallic inks. Short runs are printed digitally.
+      miejsce: 'Offset presses · digital'
+      opis: Offset in black and CMYK, Pantone and metallic inks. Short runs are printed digitally.
     - nazwa: Cutting and folding
-      opis: Bindery. The guillotine cuts sheets to size, the folding machine folds manuals to the required format.
+      miejsce: Bindery
+      opis: The guillotine cuts sheets to size, the folding machine folds manuals to the required format.
     - nazwa: Binding
+      miejsce: 'Heidelberg · Horizon'
       opis: Saddle stitching on Heidelberg, perfect binding on the Horizon line, and spiral binding.
     - nazwa: Inspection and dispatch
-      opis: Quality control under ISO 9001:2015 procedures, packing and shipping, or pickup in person.
+      miejsce: 'ISO 9001:2015'
+      opis: Quality control under ISO procedures, packing and shipping, or pickup in person.
       zdjecie: ../../../assets/images/home/proces/kontrola-koloru.png
 film:
+  nadtytul: Film
   naglowek: Printing for generations
+  lead: See the hall, the machines and the people who print your manuals. A few minutes from the life of the print shop in Jarocin.
+  linkTekst: Watch on YouTube
   tytul: ManualPrint.pl – drukujemy od pokoleń
   youtubeId: RZDFp_R8w24
+iso:
+  nadtytul: Quality and standardisation
+  naglowek: The same result in the first and in the last
+  lead: 'Since December 2024 we have worked in a certified ISO 9001:2015 system. Repeatable quality in every run, and for purchasing departments one document less to check at a supplier.'
+  naglowekAkcent: copy
+  punkty:
+    - 'Scope: printing of operating manuals, brochures, books and leaflets'
+    - Quality control at the printing and bindery stages
+    - Certificate issued by URS, UKAS accreditation
+historia:
+  nadtytul: 'The Czechak family · since 1902'
+  naglowek: Four generations at the printing presses
+  lead: 'Stability you can build cooperation on: from a machine operator in Berlin, through a typesetter and a stamp workshop in Jarocin, to a certified manual printer. The photos come from the family archive.'
+  ciekawostka: Lead type is mirrored. Hover to make a print.
+wlasciciel:
+  imie: Maciej Czechak
+  opis: Chairman of the board. The print shop in Jarocin is run today by the fourth generation of the Czechak family.
+  zdjecie: ../../../assets/images/home/wlasciciel.webp
+  zdjecieAlt: Maciej Czechak, chairman of the board of Manual Print
+kariera:
+  nadtytul: 'Careers · Jarocin'
+  naglowek: We are looking for people for the shop floor
+  lead: Single-shift work from Monday to Friday, in a family company with a modern machine park. We publish job offers on Pracuj.pl.
+  przyciskPracuj: Offers on Pracuj.pl
+  linkKariera: Careers at Manual Print
+wycena:
+  nadtytul: Quote
+  naglowek: Already have a specification? Send it right away.
+  lead: 'Three short steps: product, specification, contact. The job card next to it builds up as you go, and the progress bar lays down the CMYK plates one by one.'
+  bezSpecyfikacji: Do not have a specification yet?
 seo:
   title: Manual Print | Printer of manuals, CMR forms and packaging
   description: Family-run printing house in Poland with a tradition dating back to 1902. Operating manuals, CMR forms and packaging. Offset and digital, ISO 9001:2015.

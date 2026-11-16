@@ -32,34 +32,6 @@ export function articleSchema({ image }: SchemaContext) {
   });
 }
 
-export function homeSchema({ image }: SchemaContext) {
-  return z.object({
-    hero: z.object({
-      naglowek: z.string(),
-      podtytul: optionalText,
-      ctaTekst: optionalText,
-      ctaLink: optionalText,
-      zdjecie: image().nullish(),
-    }),
-    liczby: z.array(z.object({ wartosc: z.string(), opis: z.string() })).default([]),
-    papieryNaglowek: optionalText,
-    papieryLead: optionalText,
-    proces: z
-      .object({
-        naglowek: optionalText,
-        lead: optionalText,
-        etapy: z
-          .array(z.object({ nazwa: z.string(), opis: optionalText, zdjecie: image().nullish() }))
-          .default([]),
-      })
-      .default({ naglowek: '', lead: '', etapy: [] }),
-    film: z
-      .object({ naglowek: optionalText, tytul: optionalText, youtubeId: optionalText })
-      .default({ naglowek: '', tytul: '', youtubeId: '' }),
-    seo,
-  });
-}
-
 const lead = { lead: optionalText };
 
 export const leadPageSchema = z.object({ ...lead, seo });
