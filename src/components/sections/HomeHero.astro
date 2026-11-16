@@ -20,8 +20,9 @@ interface Props {
 const { hero, lang } = Astro.props;
 const ui = getUi(lang);
 
-// Kolejność jak w makiecie: czerń pierwsza (jedyna dla czytników ekranu), potem płyty kolorowe jako dekoracja.
-const plates = ['k', 'c', 'm', 'y'] as const;
+// Kolejność jak w makiecie: czerń pierwsza (jedyna z prawdziwym tekstem), potem płyty kolorowe jako dekoracja.
+// Tekst kolorowych płyt rysuje CSS (::before z data-text), więc w DOM nagłówek występuje raz.
+const colorPlates = ['c', 'm', 'y'] as const;
 const angles = [
   { ink: 'cyan', label: 'C 15°' },
   { ink: 'magenta', label: 'M 75°' },
@@ -40,18 +41,17 @@ const DOT_CLASS = { cyan: 'bg-cyan', magenta: 'bg-magenta', yellow: 'bg-yellow',
         </Eyebrow>
       )}
       <h1 class="sep" id="hero-title">
-        {plates.map((plate) => (
-          <span class={`plate ${plate}`} data-plate={plate} aria-hidden={plate === 'k' ? undefined : 'true'}>
-            {hero.naglowek}
-            {hero.naglowekLinia2 && <span class="l2"> {hero.naglowekLinia2}</span>}
+        <span class="plate k" data-plate="k">
+          {hero.naglowek}
+          {hero.naglowekLinia2 && <span class="l2"> {hero.naglowekLinia2}</span>}
+        </span>
+        {colorPlates.map((plate) => (
+          <span class={`plate ${plate}`} data-plate={plate} data-text={hero.naglowek} aria-hidden="true">
+            {hero.naglowekLinia2 && <span class="l2" data-text={hero.naglowekLinia2} />}
           </span>
         ))}
       </h1>
-      {hero.lead && (
-        <p class="lead" data-a="fade">
-          {hero.lead}
-        </p>
-      )}
+      {hero.lead && <p class="lead">{hero.lead}</p>}
       <div class="hero-actions" data-a="fade">
         <Button href={url(lang, 'contact')} arrow="→" data-quick>
           {hero.przyciskKontakt || ui.quickContact}
@@ -73,15 +73,15 @@ const DOT_CLASS = { cyan: 'bg-cyan', magenta: 'bg-magenta', yellow: 'bg-yellow',
             src={hero.zdjecie}
             alt={hero.zdjecieAlt}
             widths={[480, 720, 960]}
-            sizes="(min-width: 1240px) 500px, (min-width: 861px) 40vw, 100vw"
+            sizes="(min-width: 1240px) 470px, (min-width: 861px) calc(43vw - 61px), 100vw"
             loading="eager"
             fetchpriority="high"
             decoding="async"
           />
         </div>
-        <figcaption class="press-meta mono" aria-hidden="true">
+        <figcaption class="press-meta mono">
           {angles.map(({ ink, label }) => (
-            <span>
+            <span aria-hidden="true">
               <b class={DOT_CLASS[ink]} />
               {label}
             </span>

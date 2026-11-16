@@ -8,5 +8,12 @@
     .js-motion [data-a='stagger'] > * {
       opacity: 0;
     }
+    /* wipe: GSAP ustawia scaleX inline (domyślny środek elementu, jak tu); lines: widoczność przywraca init po splicie. */
+    .js-motion [data-a='wipe'] {
+      transform: scaleX(0);
+    }
+    .js-motion [data-a='lines'] {
+      visibility: hidden;
+    }
   }
 }

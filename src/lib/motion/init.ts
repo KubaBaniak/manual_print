@@ -22,7 +22,11 @@ function animateLines(el: Element, preset: Preset): void {
     mask: 'lines',
     linesClass: 'split-line',
     autoSplit: true,
-    onSplit: (self) => tweenScroll(self.lines as Element[], el, preset),
+    onSplit: (self) => {
+      // Nagłówek jest ukryty przez motion.css do chwili splitu (bez migotania pełnego tekstu).
+      gsap.set(el, { visibility: 'visible' });
+      return tweenScroll(self.lines as Element[], el, preset);
+    },
   });
 }
 

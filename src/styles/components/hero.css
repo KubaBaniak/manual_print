@@ -97,6 +97,11 @@
       display: block;
     }
   }
+  /* Tekst płyt kolorowych z data-text (jedna kopia w DOM). Druga linia zajmuje miejsce, ale jest niewidoczna. */
+  .plate:not(.k)::before,
+  .plate:not(.k) .l2::before {
+    content: attr(data-text);
+  }
   .plate:not(.k) .l2 {
     visibility: hidden;
   }
