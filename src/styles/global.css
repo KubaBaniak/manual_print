@@ -206,9 +206,8 @@
   }
 }
 
-/* Maska linii nagłówka dla data-a="lines" (src/lib/motion). */
-.split-line {
-  overflow: hidden;
+/* Maska linii nagłówka dla data-a="lines" (SplitText mask, src/lib/motion); overflow ustawia GSAP. */
+.split-line-mask {
   padding-bottom: 0.06em;
   margin-bottom: -0.06em;
 }

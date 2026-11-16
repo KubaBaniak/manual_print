@@ -4,29 +4,27 @@ import { SplitText } from 'gsap/SplitText';
 
 import { getPreset, type Preset } from '@/lib/motion/presets';
 
-/** Owija każdą linię w maskę .split-line (CSS w global.css), zwraca linie do animacji. */
-function splitLines(heading: Element): Element[] {
-  const split = new SplitText(heading, { type: 'lines', linesClass: 'split-line-inner' });
-  for (const line of split.lines as HTMLElement[]) {
-    const mask = document.createElement('div');
-    mask.className = 'split-line';
-    line.parentNode?.insertBefore(mask, line);
-    mask.appendChild(line);
-  }
-  return split.lines as Element[];
+function tweenScroll(targets: Element[], el: Element, preset: Preset): gsap.core.Tween {
+  return gsap.from(targets, { ...preset.from, scrollTrigger: { trigger: el, start: preset.start } });
 }
 
-function resolveTargets(el: Element, preset: Preset): Element[] {
-  if (preset.target === 'children') return Array.from(el.children);
-  if (preset.target === 'lines') return splitLines(el);
-  return [el];
+/**
+ * Linie w maskach (.split-line-mask w global.css). autoSplit dzieli ponownie po załadowaniu fontów
+ * i zmianie szerokości, a zwrócona animacja jest sprzątana przed kolejnym splitem.
+ */
+function animateLines(el: Element, preset: Preset): void {
+  SplitText.create(el, {
+    type: 'lines',
+    mask: 'lines',
+    linesClass: 'split-line',
+    autoSplit: true,
+    onSplit: (self) => tweenScroll(self.lines as Element[], el, preset),
+  });
 }
 
 function animateScrollPreset(el: Element, preset: Preset): void {
-  gsap.from(resolveTargets(el, preset), {
-    ...preset.from,
-    scrollTrigger: { trigger: el, start: preset.start },
-  });
+  if (preset.target === 'lines') return animateLines(el, preset);
+  tweenScroll(preset.target === 'children' ? Array.from(el.children) : [el], el, preset);
 }
 
 /** Presety bez triggera (fade) animujemy razem, w kolejności DOM, ze staggerem. */
@@ -34,7 +32,7 @@ function animateOnLoad(elements: Element[], preset: Preset): void {
   gsap.from(elements, preset.from);
 }
 
-/** Rejestruje wtyczki i podpina presety pod elementy [data-a]. Przy reduced-motion nic nie robi. */
+/** Rejestruje wtyczki i podpina presety pod elementy [data-a] Przy reduced-motion nic nie robi. */
 export function initMotion(): void {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const elements = Array.from(document.querySelectorAll('[data-a]'));
