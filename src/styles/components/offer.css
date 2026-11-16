@@ -14,6 +14,9 @@
     gap: 1.05rem;
     min-width: 0;
     position: relative;
+    /* Długie słowa (DE, powiększona czcionka) zawijają się zamiast rozpychać kartę. */
+    overflow-wrap: break-word;
+    hyphens: auto;
     transition:
       border-color 0.25s,
       box-shadow 0.25s;
@@ -68,6 +71,7 @@
     align-items: center;
     gap: 0.8rem;
     justify-content: space-between;
+    flex-wrap: wrap;
   }
   .offer-actions {
     display: flex;
@@ -80,6 +84,10 @@
   }
   .offer-actions .link-arrow {
     align-self: flex-start;
+  }
+  .offer-actions .btn {
+    max-width: 100%;
+    white-space: normal;
   }
   .offer-card .spec {
     display: grid;
@@ -95,6 +103,7 @@
       border-bottom: 1px solid var(--color-rule);
     }
     & dt {
+      overflow-wrap: anywhere;
       font-family: var(--font-mono);
       font-size: 0.72rem;
       letter-spacing: 0.06em;
@@ -175,6 +184,7 @@
       display: flex;
       align-items: flex-end;
       padding: 0.3rem;
+      overflow-wrap: anywhere;
       color: var(--color-ink);
       background: var(--ncr, var(--color-white));
     }

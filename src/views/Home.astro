@@ -68,9 +68,7 @@ const filePrepPage = (await getEntry('przygotowanie', `${lang}/przygotowanie-pli
 
   {data && <ProcessSection process={data.proces} lang={lang} />}
 
-  <div class="mx-auto w-full max-w-6xl px-4 py-10">
-    {data && <VideoSection video={data.film} lang={lang} />}
-  </div>
+  {data && <VideoSection video={data.film} lang={lang} />}
 
   {data && <IsoSection iso={data.iso} certificate={certificate} lang={lang} />}
   {data && <CareersSection careers={data.kariera} offers={jobOffers} lang={lang} />}

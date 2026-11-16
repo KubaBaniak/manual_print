@@ -4,9 +4,6 @@
     background: var(--color-yellow);
     position: relative;
     overflow: hidden;
-    /* Pełna szerokość okna także wtedy, gdy sekcja leży w wąskim kontenerze strony głównej. */
-    width: 100vw;
-    margin-inline: calc(50% - 50vw);
 
     &::before {
       content: '';
