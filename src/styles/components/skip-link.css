@@ -1,0 +1,24 @@
+/* Link „przejdź do treści”: pierwszy element fokusowalny, widoczny dopiero po fokusie, nad nagłówkiem (z-index 40). */
+@layer components {
+  .skip-link {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    padding: 0.8rem 1.2rem;
+    background: var(--color-ink);
+    color: var(--color-paper);
+    font-weight: 600;
+    text-decoration: none;
+    transform: translateY(-100%);
+  }
+  .skip-link:focus {
+    transform: none;
+    outline: 3px solid var(--color-yellow);
+    outline-offset: -3px;
+  }
+  /* Cel linku dostaje fokus programowo; obwódka wokół całej treści tylko przeszkadza. */
+  #tresc:focus {
+    outline: none;
+  }
+}

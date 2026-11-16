@@ -31,11 +31,11 @@ const { lang, alternates } = Astro.props;
     </script>
   </head>
   <body class="flex min-h-dvh flex-col">
-    <a href="#tresc" class="focus:bg-yellow sr-only focus:not-sr-only focus:absolute focus:p-2">
+    <a href="#tresc" class="skip-link" data-no-scroll>
       {getUi(lang).skip}
     </a>
     <SiteHeader lang={lang} alternates={alternates} />
-    <main id="tresc" class="mx-auto w-full max-w-6xl flex-1 px-4 py-10">
+    <main id="tresc" tabindex="-1" class="mx-auto w-full max-w-6xl flex-1 px-4 py-10">
       <slot />
     </main>
     <SiteFooter lang={lang} />
