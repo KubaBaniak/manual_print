@@ -1,4 +1,10 @@
-import { FALLBACK_OFFSET, isPlainClick, resolveAnchorId, scrollDuration } from '@/lib/motion/anchor-logic';
+import {
+  createLatestTracker,
+  FALLBACK_OFFSET,
+  isPlainClick,
+  resolveAnchorId,
+  scrollDuration,
+} from '@/lib/motion/anchor-logic';
 
 /** Wysokość przyklejonego nagłówka; nagłówek niesticky nie zasłania celu, więc daje 0. */
 function headerOffset(): number {
@@ -19,42 +25,55 @@ function focusTarget(target: HTMLElement): void {
   target.focus({ preventScroll: true });
 }
 
-function finish(target: HTMLElement, hash: string): void {
+const scrolls = createLatestTracker();
+
+function finish(target: HTMLElement, hash: string, userTookOver: boolean): void {
   if (location.hash !== hash) history.pushState(null, '', hash);
-  focusTarget(target);
+  // Gdy użytkownik sam przejął przewijanie (kółko/dotyk), hash się aktualizuje, ale fokus zostaje tam, gdzie jest.
+  if (!userTookOver) focusTarget(target);
 }
 
-async function animateTo(target: HTMLElement, offset: number): Promise<void> {
+/** Zwraca true, gdy animację przerwał użytkownik (autoKill), false po normalnym dojściu do celu. */
+async function animateTo(target: HTMLElement, offset: number): Promise<boolean> {
   const [{ gsap }, { ScrollToPlugin }] = await Promise.all([import('gsap'), import('gsap/ScrollToPlugin')]);
   gsap.registerPlugin(ScrollToPlugin);
   const distance = target.getBoundingClientRect().top - offset;
-  await new Promise<void>((resolve) => {
+  return new Promise<boolean>((resolve) => {
     gsap.to(window, {
       scrollTo: { y: target, offsetY: offset, autoKill: true },
       duration: scrollDuration(distance),
       ease: 'power3.inOut',
       overwrite: true,
-      onComplete: resolve,
-      onInterrupt: resolve,
+      onComplete: () => resolve(false),
+      onInterrupt: () => resolve(true),
     });
   });
 }
 
-async function scrollToTarget(target: HTMLElement, hash: string): Promise<void> {
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduced) {
-    applyScrollPadding();
-    target.scrollIntoView();
-  } else {
-    try {
-      await animateTo(target, headerOffset());
-    } catch {
-      // GSAP się nie załadował (offline, nieaktualny deploy): zwykły skok zamiast martwego kliknięcia
-      applyScrollPadding();
-      target.scrollIntoView();
-    }
+function jumpTo(target: HTMLElement): void {
+  applyScrollPadding();
+  target.scrollIntoView();
+}
+
+/** Animuje przewinięcie; zwraca true, gdy przejął je użytkownik. Przy błędzie GSAP-a robi zwykły skok. */
+async function scrollAnimated(target: HTMLElement, token: number): Promise<boolean> {
+  try {
+    return await animateTo(target, headerOffset());
+  } catch {
+    // GSAP się nie załadował (offline, nieaktualny deploy): zwykły skok zamiast martwego kliknięcia
+    if (scrolls.isLatest(token)) jumpTo(target);
+    return false;
   }
-  finish(target, hash);
+}
+
+async function scrollToTarget(target: HTMLElement, hash: string): Promise<void> {
+  const token = scrolls.begin();
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let userTookOver = false;
+  if (reduced) jumpTo(target);
+  else userTookOver = await scrollAnimated(target, token);
+  // Starsze przewinięcie (przerwane kolejnym kliknięciem) nie może zmieniać hasha ani fokusa.
+  if (scrolls.isLatest(token)) finish(target, hash, userTookOver);
 }
 
 function onClick(event: MouseEvent): void {
@@ -70,10 +89,11 @@ function onClick(event: MouseEvent): void {
     },
     location,
   );
-  const target = id === null ? null : document.getElementById(id);
+  if (id === null) return;
+  const target = document.getElementById(id);
   if (!target) return;
   event.preventDefault();
-  void scrollToTarget(target, `#${encodeURIComponent(id ?? '')}`);
+  void scrollToTarget(target, anchor.hash);
 }
 
 /** Płynne przewijanie do #kotwic. GSAP ładuje się dopiero przy pierwszym kwalifikującym się kliknięciu. */

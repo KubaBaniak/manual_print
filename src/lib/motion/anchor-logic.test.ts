@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import {
+  createLatestTracker,
   isPlainClick,
   resolveAnchorId,
   scrollDuration,
@@ -58,5 +59,16 @@ describe('scrollDuration', () => {
     expect(scrollDuration(0)).toBe(1);
     expect(scrollDuration(-1500)).toBeCloseTo(1.3);
     expect(scrollDuration(100000)).toBe(1.6);
+  });
+});
+
+describe('createLatestTracker', () => {
+  it('treats only the most recently begun scroll as latest', () => {
+    const tracker = createLatestTracker();
+    const first = tracker.begin();
+    expect(tracker.isLatest(first)).toBe(true);
+    const second = tracker.begin();
+    expect(tracker.isLatest(first)).toBe(false);
+    expect(tracker.isLatest(second)).toBe(true);
   });
 });

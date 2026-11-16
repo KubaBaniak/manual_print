@@ -59,3 +59,19 @@ export function scrollDuration(distance: number): number {
   const ratio = Math.min(Math.abs(distance) / FULL_DURATION_DISTANCE, 1);
   return MIN_DURATION + (MAX_DURATION - MIN_DURATION) * ratio;
 }
+
+export interface LatestTracker {
+  /** Rejestruje nowe przewinięcie i zwraca jego token. */
+  begin: () => number;
+  /** Czy token należy do ostatnio rozpoczętego przewinięcia. */
+  isLatest: (token: number) => boolean;
+}
+
+/** Licznik pokoleń: tylko ostatnie przewinięcie może zakończyć się zmianą hasha i fokusa. */
+export function createLatestTracker(): LatestTracker {
+  let current = 0;
+  return {
+    begin: () => ++current,
+    isLatest: (token) => token === current,
+  };
+}
