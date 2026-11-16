@@ -7,6 +7,7 @@ export const pl = {
   langName: 'Polski',
   skip: 'Przejdź do treści',
   menu: 'Menu',
+  menuClose: 'Zamknij',
   nav: {
     home: 'Start',
     offer: 'Oferta',

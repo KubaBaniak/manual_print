@@ -41,7 +41,18 @@ const switcher = LANGS.map((target) => ({
       <Image src={logo} alt="" width={30} height={30} loading="eager" />
       manual_print
     </a>
-    <nav class="nav" aria-label={ui.menu}>
+    <button
+      class="menu-btn"
+      type="button"
+      id="menu-btn"
+      aria-expanded="false"
+      aria-controls="nav"
+      data-label-open={ui.menu}
+      data-label-close={ui.menuClose}
+    >
+      {ui.menu}
+    </button>
+    <nav class="nav" id="nav" aria-label={ui.menu}>
       {nav.map((item) => (
         <a
           href={item.href}
@@ -73,3 +84,9 @@ const switcher = LANGS.map((target) => ({
     </nav>
   </div>
 </header>
+
+<script>
+  import { initMobileMenu } from '@/lib/ui/mobile-menu';
+
+  initMobileMenu();
+</script>

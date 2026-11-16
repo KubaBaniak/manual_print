@@ -25,6 +25,10 @@ const { lang, alternates } = Astro.props;
   <head>
     <SeoHead {...Astro.props} />
     <FontPreload lang={lang} />
+    <!-- Menu mobilne chowa nawigację tylko z JS; klasa ustawiana przed renderem, żeby nie było migotania. -->
+    <script is:inline>
+      document.documentElement.classList.add('js');
+    </script>
   </head>
   <body class="flex min-h-dvh flex-col">
     <a href="#tresc" class="focus:bg-yellow sr-only focus:not-sr-only focus:absolute focus:p-2">
