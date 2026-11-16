@@ -1,5 +1,10 @@
 /* Nagłówek z makiety wariantu 6 (.site-head, .logo, .nav, .jobs, .lang). Znaczniki: SiteHeader.astro. */
 @layer components {
+  /* Wysokość nagłówka. Stała, bo .wrap ma min-height z tej zmiennej (nagłówek = --header-h + 0).
+     Używa jej scroll-padding-top (global.css) i przewijanie do kotwic. */
+  :root {
+    --header-h: 64px;
+  }
   .site-head {
     position: sticky;
     top: env(safe-area-inset-top, 0px);
@@ -9,6 +14,15 @@
     border-bottom: 1px solid var(--color-rule);
     /* Znaczniki spadu przycisku wystają poza nagłówek i dawały przewijanie poziome (bez clip: +11px). */
     overflow-x: clip;
+    transition: box-shadow 0.3s;
+  }
+  .site-head.scrolled {
+    box-shadow: 0 10px 30px -24px rgb(52 46 55 / 0.5);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .site-head {
+      transition: none;
+    }
   }
   .site-head .wrap {
     /* Znaczniki po najechaniu sięgają 19px za przycisk; domyślny gutter (16px) ucinał ostatnie 3px. */
@@ -17,6 +31,8 @@
     align-items: center;
     gap: 1.5rem;
     padding-block: 0.8rem;
+    /* Border-box; border-bottom nagłówka (1px) dolicza się do --header-h. */
+    min-height: calc(var(--header-h) - 1px);
   }
   .logo {
     display: flex;
@@ -109,6 +125,12 @@
   /* Menu mobilne z makiety. Chowamy je tylko, gdy działa JS (klasa .js na <html>, ustawiana w <head>):
      bez skryptu nawigacja zostaje widoczna i zawija się pod logo. */
   @media (max-width: 1060px) {
+    :root {
+      --header-h: 72px;
+    }
+    html:not(.js) {
+      --header-h: 170px;
+    }
     .js .nav {
       display: none;
     }
@@ -129,7 +151,7 @@
       padding: 1rem var(--gutter-r) 1.6rem var(--gutter-l);
       gap: 1rem;
       margin-left: 0;
-      max-height: calc(100dvh - 4.5rem);
+      max-height: calc(100dvh - var(--header-h));
       overflow-y: auto;
     }
     html:not(.js) .site-head .wrap {

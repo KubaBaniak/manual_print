@@ -1,6 +1,6 @@
 /** Czysta logika przewijania do kotwic (bez DOM-u poza typami), testowana osobno. */
 
-export const FALLBACK_OFFSET = 70;
+export const FALLBACK_OFFSET = 0;
 const MIN_DURATION = 1;
 const MAX_DURATION = 1.6;
 const FULL_DURATION_DISTANCE = 3000;

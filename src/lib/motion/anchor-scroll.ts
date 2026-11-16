@@ -8,14 +8,10 @@ import {
 
 /** Wysokość przyklejonego nagłówka; nagłówek niesticky nie zasłania celu, więc daje 0. */
 function headerOffset(): number {
-  const header = document.querySelector<HTMLElement>('.site-head, header');
+  const header = document.querySelector<HTMLElement>('[data-site-header]');
   if (!header) return FALLBACK_OFFSET;
   const position = getComputedStyle(header).position;
   return position === 'sticky' || position === 'fixed' ? Math.round(header.offsetHeight) : 0;
-}
-
-function applyScrollPadding(): void {
-  document.documentElement.style.scrollPaddingTop = `${headerOffset()}px`;
 }
 
 function focusTarget(target: HTMLElement): void {
@@ -51,7 +47,6 @@ async function animateTo(target: HTMLElement, offset: number): Promise<boolean> 
 }
 
 function jumpTo(target: HTMLElement): void {
-  applyScrollPadding();
   target.scrollIntoView();
 }
 
@@ -98,7 +93,5 @@ function onClick(event: MouseEvent): void {
 
 /** Płynne przewijanie do #kotwic. GSAP ładuje się dopiero przy pierwszym kwalifikującym się kliknięciu. */
 export function initAnchorScroll(): void {
-  applyScrollPadding();
-  window.addEventListener('resize', applyScrollPadding);
   document.addEventListener('click', onClick);
 }

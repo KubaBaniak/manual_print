@@ -55,6 +55,8 @@
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
+    /* Przyklejony nagłówek nie zasłania celu kotwic ani fokusu (--header-h w header.css). */
+    scroll-padding-top: var(--header-h, 0px);
   }
   body {
     margin: 0;
