@@ -17,18 +17,15 @@ const NAV_KEYS: PageKey[] = ['offer', 'filePrep', 'portfolio', 'about', 'careers
 
 const { lang, alternates } = Astro.props;
 const ui = getUi(lang);
-const current = Astro.url.pathname;
+// Dev ma trailingSlash 'ignore', więc ścieżka bywa bez końcowego „/”.
+const current = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
 const nav = NAV_KEYS.filter((key) => hasPage(lang, key)).map((key) => ({
   key,
   href: url(lang, key),
   label: ui.nav[key],
 }));
 const jobsCount = hasPage(lang, 'careers') ? (await getJobOffers()).length : 0;
-const category = new Intl.PluralRules(lang).select(jobsCount);
-const jobsWord =
-  category === 'one' || category === 'few' || category === 'many'
-    ? ui.jobsCount[category]
-    : ui.jobsCount.other;
+const jobsWord = ui.jobsCount[new Intl.PluralRules(lang).select(jobsCount)] ?? ui.jobsCount.other;
 const jobsLabel = `${jobsCount} ${jobsWord}`;
 // When a page has no version in a language, the switcher leads to that language's home page.
 const switcher = LANGS.map((target) => ({
@@ -40,7 +37,7 @@ const switcher = LANGS.map((target) => ({
 
 <header class="site-head" data-site-header>
   <div class="wrap">
-    <a class="logo" href={url(lang, 'home')}>
+    <a class="logo" href={url(lang, 'home')} aria-label={ui.homeLabel}>
       <Image src={logo} alt="" width={30} height={30} loading="eager" />
       manual_print
     </a>

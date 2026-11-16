@@ -7,10 +7,12 @@
     background: color-mix(in srgb, var(--color-paper) 92%, transparent);
     backdrop-filter: blur(8px);
     border-bottom: 1px solid var(--color-rule);
-    /* Znaczniki spadu przycisku wystają poza nagłówek i dawały przewijanie poziome. */
+    /* Znaczniki spadu przycisku wystają poza nagłówek i dawały przewijanie poziome (bez clip: +11px). */
     overflow-x: clip;
   }
   .site-head .wrap {
+    /* Znaczniki po najechaniu sięgają 19px za przycisk; domyślny gutter (16px) ucinał ostatnie 3px. */
+    padding-right: max(19px, env(safe-area-inset-right, 0px));
     display: flex;
     align-items: center;
     gap: 1.5rem;
@@ -65,7 +67,8 @@
   }
   .nav .jobs b {
     font: 600 0.62rem/1 var(--font-mono);
-    background: var(--color-magenta);
+    /* Własne tło zamiast --color-magenta: biały tekst 0.62rem na magencie ma 4.25:1 (< AA 4.5), na #d6007f 5.04:1. */
+    background: #d6007f;
     color: var(--color-white);
     padding: 0.22rem 0.38rem;
   }

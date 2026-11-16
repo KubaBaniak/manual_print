@@ -1,5 +1,8 @@
 import type { PageKey } from '@/i18n/routes';
 
+// Formy liczby mnogiej wg Intl.PluralRules; brakujące kategorie przechodzą na `other`.
+export type PluralForms = Partial<Record<Intl.LDMLPluralRule, string>> & { other: string };
+
 export const pl = {
   langName: 'Polski',
   skip: 'Przejdź do treści',
@@ -16,7 +19,8 @@ export const pl = {
     privacy: 'Polityka prywatności',
   } satisfies Record<PageKey, string>,
   quickContact: 'Szybki kontakt',
-  jobsCount: { one: 'oferta', few: 'oferty', many: 'ofert', other: 'oferty' },
+  jobsCount: { one: 'oferta', few: 'oferty', many: 'ofert', other: 'oferty' } as PluralForms,
+  homeLabel: 'Manual Print, strona główna',
   cta: 'Zapytaj o wycenę',
   more: 'Więcej',
   spec: 'Specyfikacja',
