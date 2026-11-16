@@ -18,6 +18,7 @@ const { data } = entry;
 const card = data.karta;
 const ui = getUi(lang).offer;
 const isFlag = Boolean(card.znacznik);
+const description = card.opis || data.lead;
 const splitSpecs = card.specyfikacje.length > 1;
 ---
 
@@ -26,19 +27,19 @@ const splitSpecs = card.specyfikacje.length > 1;
     {isFlag ? (
       <span class="offer-tag">{card.znacznik}</span>
     ) : (
-      <span class="offer-label">{card.etykieta}</span>
+      card.etykieta && <span class="offer-label">{card.etykieta}</span>
     )}
     <Icon name={data.ikona} size="lg" />
   </div>
   <h3>
     <a href={url(lang, 'offer', slugOf(entry.id))}>{data.tytul}</a>
   </h3>
-  {card.opis && <p>{card.opis}</p>}
+  {description && <p>{description}</p>}
 
   {card.kopie.length > 0 && (
     <div class="ncr" aria-label={ui.copiesLabel}>
-      {card.kopie.map((color, index) => (
-        <div data-copy={color}>{index === 0 ? ui.original : ui.copy}</div>
+      {card.kopie.map((color) => (
+        <div data-copy={color}>{color === 'bialy' ? ui.original : ui.copy}</div>
       ))}
     </div>
   )}

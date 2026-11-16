@@ -30,7 +30,11 @@ export const offerCardField = fields.object(
       description: 'Niepusta: karta jest szeroka i ma układ flagowy. Zwykle tylko jedna usługa.',
     }),
     etykieta: fields.text({ label: 'Etykieta nad nagłówkiem (np. „Branża transportowa”)' }),
-    opis: fields.text({ label: 'Opis na karcie', multiline: true }),
+    opis: fields.text({
+      label: 'Opis na karcie',
+      description: 'Puste = krótki opis usługi.',
+      multiline: true,
+    }),
     przyciski: fields.array(
       fields.object({
         produkt: fields.text({

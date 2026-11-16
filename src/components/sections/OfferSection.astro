@@ -14,9 +14,13 @@ interface Props {
 
 const { offer, services, lang } = Astro.props;
 const ui = getUi(lang);
+// Usługa bez wypełnionej karty nie dostaje pustej karty bocznej.
+const cards = services.filter((service) =>
+  Object.values(service.data.karta).some((v) => (Array.isArray(v) ? v.length > 0 : Boolean(v))),
+);
 ---
 
-{services.length > 0 && (
+{cards.length > 0 && (
   <section class="sec" id="oferta" aria-labelledby="oferta-t">
     <div class="wrap">
       <SectionHead
@@ -27,7 +31,7 @@ const ui = getUi(lang);
         lead={offer?.lead}
       />
       <div class="offer" data-a="stagger">
-        {services.map((service) => (
+        {cards.map((service) => (
           <OfferCard entry={service} lang={lang} />
         ))}
         {offer && offer.notki.length > 0 && (

@@ -1,15 +1,17 @@
 ---
-interface Props {
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends HTMLAttributes<'a'> {
   href: string;
   external?: boolean;
-  class?: string;
 }
 
-const { href, external = false, class: className } = Astro.props;
+const { href, external = false, class: className, ...rest } = Astro.props;
 ---
 
 <!-- Komponent, nie sama klasa: wymusza spójny markup, a strzałkę rysuje ::after (dekoracyjna) -->
 <a
+  {...rest}
   href={href}
   class:list={['link-arrow', className]}
   target={external ? '_blank' : undefined}
