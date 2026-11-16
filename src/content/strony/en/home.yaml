@@ -7,6 +7,7 @@ hero:
   przyciskWycena: Detailed quote
   zdjecie: ../../../assets/images/home/hero-instrukcje.png
   zdjecieAlt: A stack of folded operating manuals printed at Manual Print
+  zdjeciePodpis: 'Project: operating manuals'
   podpowiedzLupa: 'Hover over the photo: the loupe will show the CMYK halftone'
   plakietkaIso: 'ISO 9001:2015 certified quality system'
 cechy:
@@ -71,7 +72,7 @@ proces:
     - nazwa: Inspection and dispatch
       miejsce: 'ISO 9001:2015'
       opis: Quality control under ISO procedures, packing and shipping, or pickup in person.
-      zdjecie: ../../../assets/images/home/proces/kontrola-koloru.png
+      zdjecie: ../../../assets/images/home/proces/kontrola-koloru.webp
 film:
   nadtytul: Film
   naglowek: Printing for generations

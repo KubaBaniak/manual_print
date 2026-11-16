@@ -34,7 +34,11 @@ const company = await getCompany();
   bleed
   lang={lang}
   alternates={alternates}
-  title={data?.seo.title || data?.hero.naglowek || 'Manual Print'}
+  title={
+    data?.seo.title ||
+    [data?.hero.naglowek, data?.hero.naglowekLinia2].filter(Boolean).join(' ') ||
+    'Manual Print'
+  }
   description={data?.seo.description || data?.hero.lead}
   ogImage={data?.hero.zdjecie}
   noindex={data?.seo.noindex}

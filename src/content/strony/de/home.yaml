@@ -7,6 +7,7 @@ hero:
   przyciskWycena: Genaues Angebot
   zdjecie: ../../../assets/images/home/hero-instrukcje.png
   zdjecieAlt: Ein Stapel gefalteter Bedienungsanleitungen, gedruckt bei Manual Print
+  zdjeciePodpis: 'Referenz: Bedienungsanleitungen'
   podpowiedzLupa: 'Fahren Sie über das Foto: Die Lupe zeigt den CMYK-Raster'
   plakietkaIso: 'Zertifiziertes Qualitätssystem ISO 9001:2015'
 cechy:
@@ -71,7 +72,7 @@ proces:
     - nazwa: Kontrolle und Versand
       miejsce: 'ISO 9001:2015'
       opis: Qualitätskontrolle nach den ISO-Verfahren, Verpackung und Versand oder persönliche Abholung.
-      zdjecie: ../../../assets/images/home/proces/kontrola-koloru.png
+      zdjecie: ../../../assets/images/home/proces/kontrola-koloru.webp
 film:
   nadtytul: Film
   naglowek: Wir drucken seit Generationen
@@ -95,9 +96,9 @@ historia:
   ciekawostka: Die Bleischrift ist spiegelverkehrt. Fahren Sie darüber, um einen Abzug zu machen.
 wlasciciel:
   imie: Maciej Czechak
-  opis: Vorstandsvorsitzender. Die Druckerei in Jarocin wird heute von der vierten Generation der Familie Czechak geführt.
+  opis: Geschäftsführer. Die Druckerei in Jarocin wird heute von der vierten Generation der Familie Czechak geführt.
   zdjecie: ../../../assets/images/home/wlasciciel.webp
-  zdjecieAlt: Maciej Czechak, Vorstandsvorsitzender von Manual Print
+  zdjecieAlt: Maciej Czechak, Geschäftsführer von Manual Print
 kariera:
   nadtytul: 'Karriere · Jarocin'
   naglowek: Wir suchen Leute für die Halle

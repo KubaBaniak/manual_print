@@ -22,6 +22,7 @@ export function homeSchema({ image }: SchemaContext) {
       przyciskWycena: optionalText,
       zdjecie: image().nullish(),
       zdjecieAlt: optionalText,
+      zdjeciePodpis: optionalText,
       podpowiedzLupa: optionalText,
       plakietkaIso: optionalText,
     }),
@@ -38,6 +39,7 @@ export function homeSchema({ image }: SchemaContext) {
               kolor: featureColor.default('cyan'),
             }),
           )
+          .max(4)
           .default([]),
       })
       .default({ nadtytul: '', naglowek: '', lead: '', karty: [] }),

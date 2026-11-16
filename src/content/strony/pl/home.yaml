@@ -7,6 +7,7 @@ hero:
   przyciskWycena: Dokładna wycena
   zdjecie: ../../../assets/images/home/hero-instrukcje.png
   zdjecieAlt: Stos złożonych instrukcji obsługi wydrukowanych w Manual Print
+  zdjeciePodpis: 'Realizacja: instrukcje obsługi'
   podpowiedzLupa: 'Najedź na zdjęcie: lupa pokaże raster CMYK'
   plakietkaIso: 'Certyfikowany system jakości ISO 9001:2015'
 cechy:
@@ -71,7 +72,7 @@ proces:
     - nazwa: Kontrola i wysyłka
       miejsce: 'ISO 9001:2015'
       opis: Kontrola jakości według procedur ISO, pakowanie i wysyłka albo odbiór osobisty.
-      zdjecie: ../../../assets/images/home/proces/kontrola-koloru.png
+      zdjecie: ../../../assets/images/home/proces/kontrola-koloru.webp
 film:
   nadtytul: Film
   naglowek: Drukujemy od pokoleń

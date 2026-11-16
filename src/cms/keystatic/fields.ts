@@ -32,12 +32,14 @@ interface ImageOptions {
   /** Number of folders between the content file and src/ (the stored path is relative). */
   depth: number;
   required?: boolean;
+  description?: string;
 }
 
 /** Image optimised by Astro (src/assets). */
-export function imageField({ label, dir, depth, required = false }: ImageOptions) {
+export function imageField({ label, dir, depth, required = false, description }: ImageOptions) {
   return fields.image({
     label,
+    description,
     directory: `src/assets/images/${dir}`,
     publicPath: `${'../'.repeat(depth)}assets/images/${dir}/`,
     validation: { isRequired: required },

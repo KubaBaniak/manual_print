@@ -5,8 +5,8 @@ import { imageField, stringList } from './fields';
 
 const DEPTH = 3;
 
-function text(label: string, multiline = false) {
-  return fields.text({ label, multiline });
+function text(label: string, multiline = false, description?: string) {
+  return fields.text({ label, multiline, description });
 }
 
 /** Nadtytuł, nagłówek i wstęp sekcji, plus pola specyficzne dla sekcji. */
@@ -23,13 +23,28 @@ function section(label: string, extra: Parameters<typeof fields.object>[0] = {})
 }
 
 const hero = section('Hero (góra strony)', {
-  naglowekLinia2: text('Nagłówek — druga linia (osobny wiersz)'),
+  naglowekLinia2: text(
+    'Nagłówek — druga linia (osobny wiersz)',
+    false,
+    'Druga linia nagłówka, wyświetlana w osobnym wierszu. Nagłówek H1 = pierwsza linia + druga linia.',
+  ),
   przyciskKontakt: text('Przycisk „szybki kontakt” — tekst'),
   przyciskWycena: text('Przycisk „wycena” — tekst'),
-  zdjecie: imageField({ label: 'Zdjęcie', dir: 'home', depth: DEPTH }),
+  zdjecie: imageField({
+    label: 'Zdjęcie',
+    dir: 'home',
+    depth: DEPTH,
+    description:
+      'Zdjęcie obok nagłówka. Wspólne dla wszystkich języków (EN i DE mogą wskazywać ten sam plik).',
+  }),
   zdjecieAlt: text('Zdjęcie — opis dla niewidomych (alt)'),
+  zdjeciePodpis: text('Zdjęcie — podpis pod zdjęciem (np. „Realizacja: instrukcje obsługi”)'),
   podpowiedzLupa: text('Podpowiedź przy zdjęciu (lupa rastra)'),
-  plakietkaIso: text('Plakietka ISO — tekst główny'),
+  plakietkaIso: text(
+    'Plakietka ISO — tekst główny',
+    false,
+    'Tylko tekst główny. Linia z wystawcą i datą ważności pochodzi z kolekcji Certyfikaty.',
+  ),
 });
 
 const FEATURE_ICONS = [
@@ -52,15 +67,29 @@ const features = section('Sekcja „Na tym możesz polegać”', {
       tytul: fields.text({ label: 'Tytuł', validation: { isRequired: true } }),
       opis: text('Opis', true),
       dowod: text('Krótki dowód (linia na dole karty)'),
-      ikona: fields.select({ label: 'Ikona', options: [...FEATURE_ICONS], defaultValue: 'tarcza' }),
-      kolor: fields.select({ label: 'Kolor akcentu', options: [...FEATURE_COLORS], defaultValue: 'cyan' }),
+      ikona: fields.select({
+        label: 'Ikona',
+        description: 'Ikona na karcie. Wybierz jedną z czterech dostępnych.',
+        options: [...FEATURE_ICONS],
+        defaultValue: 'tarcza',
+      }),
+      kolor: fields.select({
+        label: 'Kolor akcentu',
+        description: 'Kolor ikony i paska karty (kolory farb CMYK).',
+        options: [...FEATURE_COLORS],
+        defaultValue: 'cyan',
+      }),
     }),
     { label: 'Karty', itemLabel: (item) => item.fields.tytul.value, validation: { length: { max: 4 } } },
   ),
 });
 
 const filePrep = section('Sekcja „Przygotowanie plików”', {
-  leadDesktop: text('Dodatkowe zdanie wstępu (tylko komputer)'),
+  leadDesktop: text(
+    'Dodatkowe zdanie wstępu (tylko komputer)',
+    false,
+    'Dodatkowe zdanie po wstępie. Ukryte na telefonach.',
+  ),
 });
 
 const process = section('Sekcja „Od pliku do paczki”', {
@@ -69,7 +98,12 @@ const process = section('Sekcja „Od pliku do paczki”', {
       nazwa: text('Etap'),
       miejsce: text('Stanowisko / maszyny (mała linia nad etapem)'),
       opis: text('Opis', true),
-      zdjecie: imageField({ label: 'Zdjęcie', dir: 'home/proces', depth: DEPTH }),
+      zdjecie: imageField({
+        label: 'Zdjęcie',
+        dir: 'home/proces',
+        depth: DEPTH,
+        description: 'Opcjonalne zdjęcie etapu. Wspólne dla wszystkich języków.',
+      }),
     }),
     { label: 'Etapy', itemLabel: (item) => item.fields.nazwa.value },
   ),
@@ -82,7 +116,11 @@ const video = section('Sekcja „Film”', {
 });
 
 const iso = section('Sekcja ISO', {
-  naglowekAkcent: text('Nagłówek — wyróżnione słowo na końcu'),
+  naglowekAkcent: text(
+    'Nagłówek — wyróżnione słowo na końcu',
+    false,
+    'Wyróżnione ostatnie słowo nagłówka. Nie powtarzaj go w polu Nagłówek. Np. Nagłówek „Ten sam efekt w pierwszym i w ostatnim”, wyróżnione „egzemplarzu”.',
+  ),
   punkty: stringList('Punkty', 'Punkt'),
 });
 
@@ -94,7 +132,12 @@ const owner = fields.object(
   {
     imie: text('Imię i nazwisko'),
     opis: text('Stanowisko i opis', true),
-    zdjecie: imageField({ label: 'Zdjęcie', dir: 'home', depth: DEPTH }),
+    zdjecie: imageField({
+      label: 'Zdjęcie',
+      dir: 'home',
+      depth: DEPTH,
+      description: 'Portret przy historii. Wspólny dla wszystkich języków.',
+    }),
     zdjecieAlt: text('Zdjęcie — opis dla niewidomych (alt)'),
   },
   { label: 'Właściciel (przy historii)' },
