@@ -9,7 +9,7 @@ const { facts } = Astro.props;
 {facts.length > 0 && (
   <dl class="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-4">
     {facts.map((fact) => (
-      <div class="border-c border-t-4 pt-2">
+      <div class="border-cyan border-t-4 pt-2">
         <dt class="text-2xl font-bold">{fact.wartosc}</dt>
         <dd>{fact.opis}</dd>
       </div>

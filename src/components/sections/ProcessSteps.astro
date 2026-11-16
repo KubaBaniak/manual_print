@@ -15,7 +15,7 @@ const { process } = Astro.props;
     {process.lead && <p class="mt-2 max-w-3xl">{process.lead}</p>}
     <ol class="mt-6 grid gap-4 md:grid-cols-5">
       {process.etapy.map((step, index) => (
-        <li class="border-m border-t-4 pt-2">
+        <li class="border-magenta border-t-4 pt-2">
           <span class="text-ink/60 text-sm">{String(index + 1).padStart(2, '0')}</span>
           <h3 class="font-bold">{step.nazwa}</h3>
           {step.zdjecie && <Image src={step.zdjecie} alt="" width={400} class="my-2 h-auto w-full" />}

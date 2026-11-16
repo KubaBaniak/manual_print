@@ -24,7 +24,7 @@ const { lang, alternates } = Astro.props;
     <SeoHead {...Astro.props} />
   </head>
   <body class="flex min-h-dvh flex-col">
-    <a href="#tresc" class="focus:bg-y sr-only focus:not-sr-only focus:absolute focus:p-2">
+    <a href="#tresc" class="focus:bg-yellow sr-only focus:not-sr-only focus:absolute focus:p-2">
       {getUi(lang).skip}
     </a>
     <SiteHeader lang={lang} alternates={alternates} />

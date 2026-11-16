@@ -1,6 +1,6 @@
 @import 'tailwindcss';
 
-/* Tokeny z makiety wariantu 6 (design/makiety/wariant-6.html, :root). Nazwy klas: bg-paper, text-ink-soft, border-rule, bg-c, font-display… */
+/* Tokeny z makiety wariantu 6 (design/makiety/wariant-6.html, :root). Nazwy klas: bg-paper, text-ink-soft, border-rule, bg-cyan, font-display… */
 @theme {
   /* Papier i atrament */
   --color-paper: #fafffd;
@@ -11,13 +11,13 @@
   --color-rule: #e1e5e4;
   --color-rule-strong: #c9cecd;
 
-  /* Farby CMYK: c = cyan, m = magenta, y = yellow, k = key (czerń) */
-  --color-c: #00aeef;
-  --color-c-ink: #0083b5;
-  --color-c-tint: #e3f5fd;
-  --color-m: #ec008c;
-  --color-y: #fff200;
-  --color-k: #342e37;
+  /* Farby CMYK: pełne nazwy, bo jednoliterowe kolidują z narzędziami Tailwinda (np. border-y).
+     Makietowe --c/--m/--y/--k to cyan/magenta/yellow/ink (czerń = ink). */
+  --color-cyan: #00aeef;
+  --color-cyan-ink: #0083b5;
+  --color-cyan-tint: #e3f5fd;
+  --color-magenta: #ec008c;
+  --color-yellow: #fff200;
 
   /* Ciemne pasma */
   --color-on-dark: #fafffd;
@@ -31,14 +31,12 @@
 
   /* Szerokość treści (klasa max-w-page) */
   --container-page: 1240px;
-
-  --bleed: 3mm;
 }
 
 /* Wartości spoza przestrzeni nazw Tailwinda: zmienne CSS dla stylów komponentów. */
 :root {
   color-scheme: light;
-  --max: 1240px;
+  --max: var(--container-page);
   --gutter-l: max(16px, env(safe-area-inset-left, 0px));
   --gutter-r: max(16px, env(safe-area-inset-right, 0px));
 
