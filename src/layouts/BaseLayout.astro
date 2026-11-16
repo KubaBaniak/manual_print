@@ -25,9 +25,16 @@ const { lang, alternates } = Astro.props;
   <head>
     <SeoHead {...Astro.props} />
     <FontPreload lang={lang} />
-    <!-- Menu mobilne chowa nawigację tylko z JS; klasa ustawiana przed renderem, żeby nie było migotania. -->
+    <!-- Menu mobilne chowa nawigację tylko z JS; klasa ustawiana przed renderem, żeby nie było migotania.
+         Gdy moduł menu się nie załaduje (zablokowany chunk, stara przeglądarka), po 3 s klasa znika i nawigacja wraca. -->
     <script is:inline>
-      document.documentElement.classList.add('js');
+      (() => {
+        const root = document.documentElement;
+        root.classList.add('js');
+        setTimeout(() => {
+          if (!root.classList.contains('menu-ready')) root.classList.remove('js');
+        }, 3000);
+      })();
     </script>
   </head>
   <body class="flex min-h-dvh flex-col">

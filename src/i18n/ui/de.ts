@@ -5,6 +5,7 @@ export const de: Dictionary = {
   skip: 'Zum Inhalt springen',
   menu: 'Menü',
   menuClose: 'Schließen',
+  mainNav: 'Hauptnavigation',
   nav: {
     home: 'Start',
     offer: 'Angebot',

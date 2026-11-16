@@ -8,6 +8,7 @@ export const pl = {
   skip: 'Przejdź do treści',
   menu: 'Menu',
   menuClose: 'Zamknij',
+  mainNav: 'Główna',
   nav: {
     home: 'Start',
     offer: 'Oferta',

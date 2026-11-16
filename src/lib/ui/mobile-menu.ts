@@ -40,7 +40,17 @@ export function initMobileMenu(): void {
     setOpen(parts, false);
     button.focus();
   });
+  // Zamknięcie, gdy fokus lub klik opuszcza nagłówek.
+  header.addEventListener('focusout', (event) => {
+    if (isOpen() && event.relatedTarget instanceof Node && !header.contains(event.relatedTarget))
+      setOpen(parts, false);
+  });
+  document.addEventListener('click', (event) => {
+    if (isOpen() && event.target instanceof Node && !header.contains(event.target)) setOpen(parts, false);
+  });
   window.matchMedia(BREAKPOINT).addEventListener('change', (event) => {
     if (!event.matches) setOpen(parts, false);
   });
+  // Sygnał dla skryptu w <head>: nawigacja zostaje schowana za przyciskiem tylko, gdy menu działa.
+  document.documentElement.classList.add('menu-ready');
 }
