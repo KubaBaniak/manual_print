@@ -1,0 +1,48 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+type Binding = CollectionEntry<'uslugi'>['data']['karta']['oprawy'][number];
+
+interface Props {
+  bindings: Binding[];
+}
+
+const { bindings } = Astro.props;
+---
+
+<!-- Rysunki oprawy z makiety wariantu 6; cyjan tylko w rysunku, nigdy w tekście. -->
+<ul class="binds">
+  {bindings.map((binding) => (
+    <li class="bind">
+      <svg viewBox="0 0 120 44" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        {binding.typ === 'zeszytowa' && (
+          <>
+            <path d="M60 4v36" />
+            <path d="M60 4 18 10v30h42M60 4l42 6v30H60" />
+            <path d="M57 14h6M57 30h6" stroke="var(--color-cyan)" stroke-width="2.5" />
+          </>
+        )}
+        {binding.typ === 'klejona' && (
+          <>
+            <rect x="24" y="6" width="72" height="34" />
+            <rect x="24" y="6" width="8" height="34" fill="var(--color-cyan)" stroke="none" />
+            <path d="M40 14h46M40 20h46M40 26h30" />
+          </>
+        )}
+        {binding.typ === 'spiralna' && (
+          <>
+            <rect x="30" y="6" width="66" height="34" />
+            <g stroke="var(--color-cyan)">
+              <circle cx="30" cy="11" r="3" />
+              <circle cx="30" cy="19" r="3" />
+              <circle cx="30" cy="27" r="3" />
+              <circle cx="30" cy="35" r="3" />
+            </g>
+          </>
+        )}
+      </svg>
+      <b>{binding.nazwa}</b>
+      {binding.opis && <span>{binding.opis}</span>}
+    </li>
+  ))}
+</ul>

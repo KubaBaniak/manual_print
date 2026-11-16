@@ -39,6 +39,13 @@ oferta:
   nadtytul: Offer
   naglowek: Printing of operating manuals, CMR forms and packaging
   lead: We print for production, purchasing and logistics departments. Every enquiry is quoted individually, and short runs are printed digitally, in black and white and in colour.
+  notki:
+    - naglowek: 'DTP studio:'
+      tekst: we prepare the design from scratch.
+    - naglowek: 'Digital printing:'
+      tekst: for short runs.
+    - naglowek: 'Bindery:'
+      tekst: on site in Jarocin.
 realizacje:
   nadtytul: Projects
   naglowek: Printed in Jarocin

@@ -43,7 +43,12 @@ export function homeSchema({ image }: SchemaContext) {
           .default([]),
       })
       .default({ nadtytul: '', naglowek: '', lead: '', karty: [] }),
-    oferta: plainSection,
+    oferta: z
+      .object({
+        ...head,
+        notki: z.array(z.object({ naglowek: z.string(), tekst: optionalText })).default([]),
+      })
+      .default({ nadtytul: '', naglowek: '', lead: '', notki: [] }),
     realizacje: plainSection,
     papiery: plainSection,
     pliki: z.object({ ...head, leadDesktop: optionalText }).default({

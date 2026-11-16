@@ -3,16 +3,20 @@ import type { SchemaContext } from 'astro:content';
 
 import { z } from 'astro/zod';
 
+import { SERVICE_ICONS } from '@/cms/offer-options';
+
 import { optionalText, order, seo, specRows } from './fields';
+import { offerCardSchema } from './offer-card';
 
 export function serviceSchema({ image }: SchemaContext) {
   return z.object({
     tytul: z.string(),
     klucz: z.string(),
-    ikona: z.string().default('lupa'),
+    ikona: z.enum(SERVICE_ICONS).default('magnifier'),
     lead: optionalText,
     zdjecie: image().nullish(),
     specyfikacja: specRows,
+    karta: offerCardSchema,
     faq: z.array(z.object({ pytanie: z.string(), odpowiedz: z.string() })).default([]),
     wyrozniona: z.boolean().default(true),
     kolejnosc: order,

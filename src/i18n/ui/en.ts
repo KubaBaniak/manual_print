@@ -75,6 +75,12 @@ export const en: Dictionary = {
     followsTilt:
       'Registration: ±{mm} mm. The plates are out of register and follow the movement of your phone.',
   },
+  offer: {
+    copiesLabel: 'Copy colours: white original, red, blue, yellow, green',
+    original: 'orig.',
+    copy: 'copy',
+    finishesLabel: 'Finishes',
+  },
   footer: {
     company: 'Company',
     sheet: 'Sheet',

@@ -39,6 +39,13 @@ oferta:
   nadtytul: Oferta
   naglowek: Druk instrukcji obsługi, druków CMR i opakowań
   lead: Drukujemy dla działów produkcji, zakupów i logistyki. Każde zapytanie wyceniamy indywidualnie, a niskie nakłady drukujemy cyfrowo, czarno-biało i w kolorze.
+  notki:
+    - naglowek: 'Studio DTP:'
+      tekst: przygotujemy projekt od zera.
+    - naglowek: 'Druk cyfrowy:'
+      tekst: dla niskich nakładów.
+    - naglowek: 'Introligatornia:'
+      tekst: na miejscu, w Jarocinie.
 realizacje:
   nadtytul: Realizacje
   naglowek: Wydrukowane w Jarocinie

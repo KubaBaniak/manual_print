@@ -78,6 +78,12 @@ export const pl = {
     followsFinger: 'Pasowanie: ±{mm} mm. Płyty są rozpasowane i przesuwają się za palcem.',
     followsTilt: 'Pasowanie: ±{mm} mm. Płyty są rozpasowane i przesuwają się za ruchem telefonu.',
   },
+  offer: {
+    copiesLabel: 'Kolory kopii: biały oryginał, czerwony, niebieski, żółty, zielony',
+    original: 'oryg.',
+    copy: 'kopia',
+    finishesLabel: 'Uszlachetnienia',
+  },
   footer: {
     company: 'Firma',
     sheet: 'Arkusz',

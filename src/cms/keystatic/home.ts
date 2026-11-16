@@ -47,6 +47,19 @@ const hero = section('Hero (góra strony)', {
   ),
 });
 
+const offer = section('Sekcja „Oferta”', {
+  notki: fields.array(
+    fields.object({
+      naglowek: fields.text({
+        label: 'Wytłuszczony początek (np. „Studio DTP:”)',
+        validation: { isRequired: true },
+      }),
+      tekst: fields.text({ label: 'Reszta zdania' }),
+    }),
+    { label: 'Pasek pod kartami (krótkie notki)', itemLabel: (item) => item.fields.naglowek.value },
+  ),
+});
+
 const FEATURE_ICONS = [
   { label: 'Tarcza z ptaszkiem', value: 'tarcza' },
   { label: 'Kalendarz', value: 'kalendarz' },
@@ -155,7 +168,7 @@ const quote = section('Sekcja „Wycena”', {
 export const homeFields = {
   hero,
   cechy: features,
-  oferta: section('Sekcja „Oferta”'),
+  oferta: offer,
   realizacje: section('Sekcja „Realizacje”'),
   papiery: section('Sekcja „Dotknij papieru”'),
   pliki: filePrep,

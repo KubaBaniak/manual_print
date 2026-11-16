@@ -1,6 +1,7 @@
 // Wspólne pola panelu Keystatic. Etykiety są po polsku, bo widzi je klient.
 import { fields } from '@keystatic/core';
 
+import { SERVICE_ICONS } from '@/cms/offer-options';
 import { LANGS, type Lang } from '@/i18n/routes';
 
 /** Creates three config entries: `${key}_pl`, `${key}_en`, `${key}_de`. */
@@ -78,14 +79,21 @@ export const translationKeyField = fields.text({
 
 export const orderField = fields.integer({ label: 'Kolejność', defaultValue: 100 });
 
-export const ICONS = [
-  { label: 'Lupa poligraficzna', value: 'lupa' },
-  { label: 'Wzornik Pantone', value: 'pantone' },
-  { label: 'Gilotyna', value: 'gilotyna' },
-  { label: 'Wałki farbowe', value: 'walki' },
-  { label: 'Farba', value: 'farba' },
-  { label: 'Densytometr', value: 'densytometr' },
-] as const;
+const SERVICE_ICON_LABELS: Record<(typeof SERVICE_ICONS)[number], string> = {
+  magnifier: 'Lupa poligraficzna',
+  cmr: 'Dokument CMR',
+  box: 'Pudełko',
+  pantone: 'Wzornik Pantone',
+  guillotine: 'Gilotyna',
+  rollers: 'Wałki farbowe',
+  ink: 'Farba',
+  densitometer: 'Densytometr',
+};
+
+export const SERVICE_ICON_OPTIONS = SERVICE_ICONS.map((value) => ({
+  label: SERVICE_ICON_LABELS[value],
+  value,
+}));
 
 export function specRowsField(label = 'Specyfikacja techniczna') {
   return fields.array(

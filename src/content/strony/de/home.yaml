@@ -39,6 +39,13 @@ oferta:
   nadtytul: Angebot
   naglowek: Druck von Bedienungsanleitungen, CMR-Frachtbriefen und Verpackungen
   lead: Wir drucken für Produktions-, Einkaufs- und Logistikabteilungen. Jede Anfrage kalkulieren wir individuell, kleine Auflagen drucken wir digital, schwarz-weiß und in Farbe.
+  notki:
+    - naglowek: 'DTP-Studio:'
+      tekst: wir erstellen das Layout von Grund auf.
+    - naglowek: 'Digitaldruck:'
+      tekst: für kleine Auflagen.
+    - naglowek: 'Buchbinderei:'
+      tekst: vor Ort in Jarocin.
 realizacje:
   nadtytul: Referenzen
   naglowek: Gedruckt in Jarocin

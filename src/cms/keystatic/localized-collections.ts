@@ -3,7 +3,7 @@
 import { collection, fields } from '@keystatic/core';
 
 import {
-  ICONS,
+  SERVICE_ICON_OPTIONS,
   imageField,
   orderField,
   perLanguage,
@@ -12,6 +12,7 @@ import {
   specRowsField,
   translationKeyField,
 } from './fields';
+import { offerCardField } from './offer-card';
 
 const DEPTH = 3;
 
@@ -25,7 +26,7 @@ export const uslugi = perLanguage('uslugi', (lang) =>
     schema: {
       tytul: fields.slug({ name: { label: 'Nazwa usługi', validation: { isRequired: true } } }),
       klucz: translationKeyField,
-      ikona: fields.select({ label: 'Ikona', options: ICONS, defaultValue: 'lupa' }),
+      ikona: fields.select({ label: 'Ikona', options: SERVICE_ICON_OPTIONS, defaultValue: 'magnifier' }),
       lead: fields.text({
         label: 'Krótki opis (karta, nagłówek)',
         multiline: true,
@@ -33,6 +34,7 @@ export const uslugi = perLanguage('uslugi', (lang) =>
       }),
       zdjecie: imageField({ label: 'Zdjęcie główne', dir: 'uslugi', depth: DEPTH }),
       specyfikacja: specRowsField(),
+      karta: offerCardField,
       faq: fields.array(
         fields.object({
           pytanie: fields.text({ label: 'Pytanie' }),

@@ -1,0 +1,76 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+import OfferActions from '@/components/cards/OfferActions.astro';
+import OfferBindings from '@/components/cards/OfferBindings.astro';
+import Icon from '@/components/ui/Icon.astro';
+import { url, type Lang } from '@/i18n/routes';
+import { getUi } from '@/i18n/ui';
+import { slugOf } from '@/lib/content/ids';
+
+interface Props {
+  entry: CollectionEntry<'uslugi'>;
+  lang: Lang;
+}
+
+const { entry, lang } = Astro.props;
+const { data } = entry;
+const card = data.karta;
+const ui = getUi(lang).offer;
+const isFlag = Boolean(card.znacznik);
+const splitSpecs = card.specyfikacje.length > 1;
+---
+
+<article class:list={['offer-card', isFlag ? 'is-flag' : 'is-side']}>
+  <div class="offer-top">
+    {isFlag ? (
+      <span class="offer-tag">{card.znacznik}</span>
+    ) : (
+      <span class="offer-label">{card.etykieta}</span>
+    )}
+    <Icon name={data.ikona} size="lg" />
+  </div>
+  <h3>
+    <a href={url(lang, 'offer', slugOf(entry.id))}>{data.tytul}</a>
+  </h3>
+  {card.opis && <p>{card.opis}</p>}
+
+  {card.kopie.length > 0 && (
+    <div class="ncr" aria-label={ui.copiesLabel}>
+      {card.kopie.map((color, index) => (
+        <div data-copy={color}>{index === 0 ? ui.original : ui.copy}</div>
+      ))}
+    </div>
+  )}
+
+  {card.uszlachetnienia.length > 0 && (
+    <ul class="chips-list" aria-label={ui.finishesLabel}>
+      {card.uszlachetnienia.map((finish) => (
+        <li>{finish}</li>
+      ))}
+    </ul>
+  )}
+
+  {isFlag && <OfferActions actions={card.przyciski} primary />}
+
+  {card.specyfikacje.length > 0 && (
+    <div class:list={[splitSpecs && 'spec-split']}>
+      {card.specyfikacje.map((group) => (
+        <div>
+          {group.tytul && <span class="offer-label">{group.tytul}</span>}
+          <dl class="spec">
+            {group.wiersze.map((row) => (
+              <>
+                <dt>{row.parametr}</dt>
+                <dd>{row.wartosc}</dd>
+              </>
+            ))}
+          </dl>
+        </div>
+      ))}
+    </div>
+  )}
+
+  {card.oprawy.length > 0 && <OfferBindings bindings={card.oprawy} />}
+  {!isFlag && <OfferActions actions={card.przyciski} />}
+</article>

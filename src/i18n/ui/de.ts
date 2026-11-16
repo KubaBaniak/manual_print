@@ -74,6 +74,12 @@ export const de: Dictionary = {
     followsFinger: 'Passer: ±{mm} mm. Die Platten sind verschoben und folgen dem Finger.',
     followsTilt: 'Passer: ±{mm} mm. Die Platten sind verschoben und folgen der Bewegung des Handys.',
   },
+  offer: {
+    copiesLabel: 'Farben der Durchschriften: weißes Original, rot, blau, gelb, grün',
+    original: 'Orig.',
+    copy: 'Kopie',
+    finishesLabel: 'Veredelungen',
+  },
   footer: {
     company: 'Unternehmen',
     sheet: 'Bogen',

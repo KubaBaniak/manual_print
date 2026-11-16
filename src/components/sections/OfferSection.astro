@@ -1,0 +1,45 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+import OfferCard from '@/components/cards/OfferCard.astro';
+import SectionHead from '@/components/ui/SectionHead.astro';
+import type { Lang } from '@/i18n/routes';
+import { getUi } from '@/i18n/ui';
+
+interface Props {
+  offer?: CollectionEntry<'home'>['data']['oferta'];
+  services: CollectionEntry<'uslugi'>[];
+  lang: Lang;
+}
+
+const { offer, services, lang } = Astro.props;
+const ui = getUi(lang);
+---
+
+{services.length > 0 && (
+  <section class="sec" id="oferta" aria-labelledby="oferta-t">
+    <div class="wrap">
+      <SectionHead
+        eyebrow={offer?.nadtytul || ui.nav.offer}
+        dot="magenta"
+        title={offer?.naglowek || ui.nav.offer}
+        titleId="oferta-t"
+        lead={offer?.lead}
+      />
+      <div class="offer" data-a="stagger">
+        {services.map((service) => (
+          <OfferCard entry={service} lang={lang} />
+        ))}
+        {offer && offer.notki.length > 0 && (
+          <p class="offer-note">
+            {offer.notki.map((note) => (
+              <span>
+                <strong>{note.naglowek}</strong> {note.tekst}
+              </span>
+            ))}
+          </p>
+        )}
+      </div>
+    </div>
+  </section>
+)}
