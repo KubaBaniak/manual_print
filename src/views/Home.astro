@@ -7,7 +7,7 @@ import HomeHero from '@/components/sections/HomeHero.astro';
 import OfferSection from '@/components/sections/OfferSection.astro';
 import PaperList from '@/components/sections/PaperList.astro';
 import PortfolioShowcase from '@/components/sections/PortfolioShowcase.astro';
-import ProcessSteps from '@/components/sections/ProcessSteps.astro';
+import ProcessSection from '@/components/sections/ProcessSection.astro';
 import VideoSection from '@/components/sections/VideoSection.astro';
 import ColorBar from '@/components/ui/ColorBar.astro';
 import SectionHead from '@/components/ui/SectionHead.astro';
@@ -65,8 +65,11 @@ const company = await getCompany();
       />
       <PaperList lang={lang} />
     </section>
+  </div>
 
-    {data && <ProcessSteps process={data.proces} />}
+  {data && <ProcessSection process={data.proces} lang={lang} />}
+
+  <div class="mx-auto w-full max-w-6xl px-4 py-10">
     {data && <VideoSection video={data.film} lang={lang} />}
     {certificate && (
       <section class="mt-16">

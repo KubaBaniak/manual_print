@@ -65,21 +65,29 @@ proces:
   lead: Wir sind für den gesamten anvertrauten Prozess verantwortlich. Jeder Auftrag durchläuft fünf Stationen in unserer Halle in Jarocin, und an jeder wissen Sie, was geschieht und auf welcher Maschine.
   etapy:
     - nazwa: Datei und Gestaltung
+      ikona: magnifier
       miejsce: DTP-Studio
       opis: Satz, Dateiprüfung, Druckvorbereitung. Falls nötig, gestalten wir von Grund auf neu.
     - nazwa: Druck
+      ikona: rollers
       miejsce: 'Offsetmaschinen · Digital'
       opis: Offset in Schwarz und CMYK, Pantone und Metallicfarben. Kleine Auflagen drucken wir digital.
     - nazwa: Schneiden und Falzen
+      ikona: guillotine
       miejsce: Buchbinderei
       opis: Der Schneider schneidet die Bogen auf Format, die Falzmaschine falzt die Anleitungen auf das geforderte Maß.
     - nazwa: Bindung
+      ikona: pantone
       miejsce: 'Heidelberg · Horizon'
       opis: Drahtheftung auf der Heidelberg, Klebebindung auf der Horizon-Linie sowie Spiralbindung.
+      zdjecie: ../../../assets/images/home/proces/instrukcje-katalogi.webp
+      zdjecieAlt: Fertige Kataloge nach der Bindung
     - nazwa: Kontrolle und Versand
+      ikona: densitometer
       miejsce: 'ISO 9001:2015'
       opis: Qualitätskontrolle nach den ISO-Verfahren, Verpackung und Versand oder persönliche Abholung.
       zdjecie: ../../../assets/images/home/proces/kontrola-koloru.webp
+      zdjecieAlt: Farbmessung mit dem Spektralphotometer
 film:
   nadtytul: Film
   naglowek: Wir drucken seit Generationen

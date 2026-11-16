@@ -27,6 +27,7 @@ export const pl = {
   spec: 'Specyfikacja',
   faq: 'Najczęstsze pytania',
   papers: 'Papiery',
+  photoPlaceholder: 'Zdjęcie',
   gsm: 'Gramatura',
   absorbency: 'Chłonność farby',
   absorbencyLevels: { niska: 'niska', srednia: 'średnia', wysoka: 'wysoka' },

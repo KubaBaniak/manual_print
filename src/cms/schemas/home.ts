@@ -11,6 +11,7 @@ const head = { nadtytul: optionalText, naglowek: z.string(), lead: optionalText 
 const plainSection = z.object(head).default({ nadtytul: '', naglowek: '', lead: '' });
 
 const featureIcon = z.enum(['tarcza', 'kalendarz', 'proces', 'arkusze']);
+const processIcon = z.enum(['magnifier', 'rollers', 'guillotine', 'pantone', 'densitometer', 'ink', 'box']);
 const featureColor = z.enum(['cyan', 'magenta', 'yellow', 'ink']);
 
 export function homeSchema({ image }: SchemaContext) {
@@ -64,9 +65,11 @@ export function homeSchema({ image }: SchemaContext) {
           .array(
             z.object({
               nazwa: z.string(),
+              ikona: processIcon.default('magnifier'),
               miejsce: optionalText,
               opis: optionalText,
               zdjecie: image().nullish(),
+              zdjecieAlt: optionalText,
             }),
           )
           .default([]),

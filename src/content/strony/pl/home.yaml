@@ -65,21 +65,29 @@ proces:
   lead: Odpowiadamy za cały powierzony proces. Każde zlecenie przechodzi przez pięć stanowisk w naszej hali w Jarocinie, a na każdym wiesz, co się dzieje i na jakiej maszynie.
   etapy:
     - nazwa: Plik i projekt
+      ikona: magnifier
       miejsce: Studio DTP
       opis: Skład, kontrola pliku, przygotowanie do druku. Jeśli trzeba, projektujemy od zera.
     - nazwa: Druk
+      ikona: rollers
       miejsce: 'Maszyny offsetowe · cyfra'
       opis: Offset w czerni i CMYK, Pantone i kolory metalizowane. Niskie nakłady drukujemy cyfrowo.
     - nazwa: Cięcie i falcowanie
+      ikona: guillotine
       miejsce: Introligatornia
       opis: Krajarka tnie arkusze do formatu, falcerka łamie instrukcje do wymaganego wymiaru.
     - nazwa: Oprawa
+      ikona: pantone
       miejsce: 'Heidelberg · Horizon'
       opis: Szycie drutem na Heidelbergu, oprawa klejona na linii Horizon, a także oprawa spiralna.
+      zdjecie: ../../../assets/images/home/proces/instrukcje-katalogi.webp
+      zdjecieAlt: Gotowe katalogi po oprawie
     - nazwa: Kontrola i wysyłka
+      ikona: densitometer
       miejsce: 'ISO 9001:2015'
       opis: Kontrola jakości według procedur ISO, pakowanie i wysyłka albo odbiór osobisty.
       zdjecie: ../../../assets/images/home/proces/kontrola-koloru.webp
+      zdjecieAlt: Pomiar koloru spektrofotometrem
 film:
   nadtytul: Film
   naglowek: Drukujemy od pokoleń

@@ -1,0 +1,133 @@
+/* Sekcja „Od pliku do paczki” z makiety wariantu 6 (ProcessSection.astro, process-flow.ts). */
+@layer components {
+  .flow {
+    position: relative;
+  }
+  .flow-line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 27px;
+    height: 3px;
+    background: var(--color-rule);
+
+    & i {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        90deg,
+        var(--color-cyan),
+        var(--color-magenta),
+        var(--color-yellow),
+        var(--color-ink)
+      );
+      transform-origin: 0 50%;
+      transform: scaleX(var(--p, 1));
+    }
+  }
+  .stations {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1.1rem;
+    position: relative;
+  }
+  .st {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    min-width: 0;
+
+    & .node {
+      width: 56px;
+      height: 56px;
+      border: 1.5px solid var(--color-cyan-ink);
+      background: var(--color-cyan-tint);
+      display: grid;
+      place-items: center;
+      position: relative;
+      transition:
+        background 0.3s,
+        border-color 0.3s;
+
+      & svg {
+        width: 30px;
+        height: 30px;
+      }
+      & em {
+        position: absolute;
+        top: -9px;
+        right: -9px;
+        font: 600 0.62rem/1 var(--font-mono);
+        font-style: normal;
+        background: var(--color-ink);
+        color: var(--color-paper);
+        padding: 0.2rem 0.3rem;
+      }
+    }
+    & h3 {
+      font-size: 1rem;
+    }
+    & .where {
+      font: 600 0.68rem var(--font-mono);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-cyan-ink);
+      overflow-wrap: anywhere;
+    }
+    & p {
+      font-size: 0.9rem;
+      color: var(--color-ink-soft);
+      line-height: 1.5;
+    }
+    & .shot {
+      aspect-ratio: 4 / 3;
+      margin: auto 0 0;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      padding: 0.5rem;
+      background:
+        repeating-linear-gradient(135deg, transparent 0 10px, rgb(52 46 55 / 0.05) 10px 11px),
+        var(--color-cyan-tint);
+
+      & img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      & span,
+      & figcaption {
+        position: relative;
+        font: 400 0.62rem var(--font-mono);
+        background: var(--color-paper);
+        padding: 0.2rem 0.35rem;
+        border: 1px solid var(--color-rule-strong);
+      }
+    }
+  }
+  /* Ruch (JS, bez reduced motion): stanowisko włącza się, gdy dochodzi do niego wstęga. */
+  .is-flowing .st:not(.on) .node {
+    background: var(--color-paper);
+    border-color: var(--color-ink);
+  }
+  @media (max-width: 1060px) {
+    .stations {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      row-gap: 2rem;
+    }
+    .flow-line {
+      display: none;
+    }
+  }
+  @media (max-width: 640px) {
+    .stations {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}

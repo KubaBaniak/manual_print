@@ -12,6 +12,7 @@
 @import './components/skip-link.css';
 @import './components/works.css';
 @import './components/offer.css';
+@import './components/process.css';
 
 /* Tokeny z makiety wariantu 6 (design/makiety/wariant-6.html, :root). Nazwy klas: bg-paper, text-ink-soft, border-rule, bg-cyan, font-display… */
 @theme {

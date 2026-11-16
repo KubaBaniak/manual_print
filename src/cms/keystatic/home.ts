@@ -105,10 +105,26 @@ const filePrep = section('Sekcja „Przygotowanie plików”', {
   ),
 });
 
+const PROCESS_ICONS = [
+  { label: 'Lupa (kontrola pliku)', value: 'magnifier' },
+  { label: 'Wałki (druk)', value: 'rollers' },
+  { label: 'Gilotyna (cięcie)', value: 'guillotine' },
+  { label: 'Wzornik Pantone (oprawa)', value: 'pantone' },
+  { label: 'Densytometr (kontrola)', value: 'densitometer' },
+  { label: 'Kropla farby', value: 'ink' },
+  { label: 'Paczka', value: 'box' },
+] as const;
+
 const process = section('Sekcja „Od pliku do paczki”', {
   etapy: fields.array(
     fields.object({
       nazwa: text('Etap'),
+      ikona: fields.select({
+        label: 'Ikona',
+        description: 'Ikona na początku etapu.',
+        options: [...PROCESS_ICONS],
+        defaultValue: 'magnifier',
+      }),
       miejsce: text('Stanowisko / maszyny (mała linia nad etapem)'),
       opis: text('Opis', true),
       zdjecie: imageField({
@@ -117,6 +133,11 @@ const process = section('Sekcja „Od pliku do paczki”', {
         depth: DEPTH,
         description: 'Opcjonalne zdjęcie etapu. Wspólne dla wszystkich języków.',
       }),
+      zdjecieAlt: text(
+        'Opis zdjęcia (alt i podpis)',
+        false,
+        'Krótko, co widać na zdjęciu. Gdy puste, użyjemy nazwy etapu.',
+      ),
     }),
     { label: 'Etapy', itemLabel: (item) => item.fields.nazwa.value },
   ),

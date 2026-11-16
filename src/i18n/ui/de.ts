@@ -24,6 +24,7 @@ export const de: Dictionary = {
   spec: 'Spezifikation',
   faq: 'Häufige Fragen',
   papers: 'Papiere',
+  photoPlaceholder: 'Foto',
   gsm: 'Grammatur',
   absorbency: 'Farbaufnahme',
   absorbencyLevels: { niska: 'niedrig', srednia: 'mittel', wysoka: 'hoch' },

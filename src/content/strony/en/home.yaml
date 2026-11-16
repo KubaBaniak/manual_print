@@ -65,21 +65,29 @@ proces:
   lead: We are responsible for the entire process entrusted to us. Every job passes through five stations in our production hall in Jarocin, and at each one you know what is happening and on which machine.
   etapy:
     - nazwa: File and artwork
+      ikona: magnifier
       miejsce: DTP studio
       opis: Typesetting, file checks and prepress. If needed, we design from scratch.
     - nazwa: Printing
+      ikona: rollers
       miejsce: 'Offset presses · digital'
       opis: Offset in black and CMYK, Pantone and metallic inks. Short runs are printed digitally.
     - nazwa: Cutting and folding
+      ikona: guillotine
       miejsce: Bindery
       opis: The guillotine cuts sheets to size, the folding machine folds manuals to the required format.
     - nazwa: Binding
+      ikona: pantone
       miejsce: 'Heidelberg · Horizon'
       opis: Saddle stitching on Heidelberg, perfect binding on the Horizon line, and spiral binding.
+      zdjecie: ../../../assets/images/home/proces/instrukcje-katalogi.webp
+      zdjecieAlt: Finished catalogues after binding
     - nazwa: Inspection and dispatch
+      ikona: densitometer
       miejsce: 'ISO 9001:2015'
       opis: Quality control under ISO procedures, packing and shipping, or pickup in person.
       zdjecie: ../../../assets/images/home/proces/kontrola-koloru.webp
+      zdjecieAlt: Colour measurement with a spectrophotometer
 film:
   nadtytul: Film
   naglowek: Printing for generations

@@ -1,0 +1,73 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+
+import Icon from '@/components/ui/Icon.astro';
+import SectionHead from '@/components/ui/SectionHead.astro';
+import type { Lang } from '@/i18n/routes';
+import { getUi } from '@/i18n/ui';
+
+interface Props {
+  process: CollectionEntry<'home'>['data']['proces'];
+  lang: Lang;
+}
+
+const { process, lang } = Astro.props;
+const ui = getUi(lang);
+---
+
+{process.etapy.length > 0 && (
+  <section class="sec" id="proces" aria-labelledby="proces-t" style="padding-top:0">
+    <div class="wrap">
+      <SectionHead
+        eyebrow={process.nadtytul}
+        icon="guillotine"
+        title={process.naglowek}
+        titleId="proces-t"
+        lead={process.lead}
+      />
+      <div class="flow" data-flow>
+        <div class="flow-line" aria-hidden="true">
+          <i></i>
+        </div>
+        <ol class="stations" data-a="stagger">
+          {process.etapy.map((step, index) => (
+            <li class="st" data-flow-step>
+              <div class="node">
+                <Icon name={step.ikona} />
+                <em>{String(index + 1).padStart(2, '0')}</em>
+              </div>
+              {step.miejsce && <span class="where">{step.miejsce}</span>}
+              <h3>{step.nazwa}</h3>
+              {step.opis && <p>{step.opis}</p>}
+              {step.zdjecie ? (
+                <figure class="shot">
+                  <Image
+                    src={step.zdjecie}
+                    alt={step.zdjecieAlt || step.nazwa}
+                    widths={[320, 480, 640]}
+                    sizes="(min-width: 1061px) 20vw, (min-width: 641px) 33vw, 100vw"
+                    loading="lazy"
+                  />
+                  {step.zdjecieAlt && <figcaption>{step.zdjecieAlt}</figcaption>}
+                </figure>
+              ) : (
+                <div class="shot" aria-hidden="true">
+                  <span>
+                    {ui.photoPlaceholder}: {step.miejsce || step.nazwa}
+                  </span>
+                </div>
+              )}
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+)}
+
+<script>
+  import { initProcessFlow } from '@/lib/motion/process-flow';
+
+  initProcessFlow();
+</script>
