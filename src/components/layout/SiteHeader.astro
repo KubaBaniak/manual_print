@@ -41,15 +41,7 @@ const switcher = LANGS.map((target) => ({
       <Image src={logo} alt="" width={30} height={30} loading="eager" />
       manual_print
     </a>
-    <button
-      class="menu-btn"
-      type="button"
-      id="menu-btn"
-      aria-expanded="false"
-      aria-controls="nav"
-      data-label-open={ui.menu}
-      data-label-close={ui.menuClose}
-    >
+    <button class="menu-btn" type="button" id="menu-btn" aria-expanded="false" aria-controls="nav">
       {ui.menu}
     </button>
     <nav class="nav" id="nav" aria-label={ui.mainNav}>

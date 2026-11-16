@@ -4,7 +4,6 @@ export const en: Dictionary = {
   langName: 'English',
   skip: 'Skip to content',
   menu: 'Menu',
-  menuClose: 'Close',
   mainNav: 'Main',
   nav: {
     home: 'Home',

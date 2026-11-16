@@ -18,8 +18,6 @@ function findParts(): MenuParts | null {
 function setOpen({ header, button }: MenuParts, open: boolean): void {
   header.classList.toggle('open', open);
   button.setAttribute('aria-expanded', String(open));
-  const label = open ? button.dataset.labelClose : button.dataset.labelOpen;
-  if (label) button.textContent = label;
 }
 
 export function initMobileMenu(): void {
