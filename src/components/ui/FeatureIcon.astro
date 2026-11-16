@@ -1,0 +1,57 @@
+---
+/**
+ * Animowane ikony 48×48 kart „Na tym możesz polegać” (makieta wariantu 6). Linie z klasą `draw` rysuje CSS
+ * (features.css), `ac` to akcent w kolorze karty (ptaszek), `late` startuje po reszcie.
+ * Kształty są w tablicach, bo tak są krótsze niż osobne SVG.
+ */
+interface Path {
+  d: string;
+  accent?: boolean;
+}
+
+interface Props {
+  name: 'tarcza' | 'kalendarz' | 'proces' | 'arkusze';
+}
+
+const SHAPES: Record<Props['name'], Path[]> = {
+  tarcza: [
+    { d: 'M24 5 9 11v11c0 10 6.5 17.5 15 21 8.5-3.5 15-11 15-21V11L24 5Z' },
+    { d: 'm17 24 5 5 9-10', accent: true },
+  ],
+  kalendarz: [
+    { d: 'M8 12h32v28H8z' },
+    { d: 'M8 19h32M16 7v9M32 7v9' },
+    { d: 'm18 30 4 4 8-8', accent: true },
+  ],
+  proces: [
+    { d: 'M5 9h10l5 5v22H5z' },
+    { d: 'M9 21h7M9 26h7M9 31h5' },
+    { d: 'M23 24h5m0 0-3-3m3 3-3 3' },
+    { d: 'M31 17h13v22H31zM31 23h13' },
+    { d: 'm34 31 3 3 5-5', accent: true },
+  ],
+  arkusze: [
+    { d: 'M14 8h22v28H14z' },
+    { d: 'M10 12v28h22' },
+    { d: 'M6 16v28h22' },
+    { d: 'm19 22 4 4 8-8', accent: true },
+  ],
+};
+
+const { name } = Astro.props;
+---
+
+<svg
+  class="feat-ico"
+  viewBox="0 0 48 48"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+>
+  {SHAPES[name].map((path) => (
+    <path class:list={['draw', path.accent && 'ac late']} pathLength="1" d={path.d} />
+  ))}
+</svg>

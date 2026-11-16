@@ -6,6 +6,8 @@
 @import './components/hero.css';
 @import './components/hero-registration.css';
 @import './components/hero-lens.css';
+@import './components/hero-iso.css';
+@import './components/features.css';
 @import './components/motion.css';
 @import './components/skip-link.css';
 

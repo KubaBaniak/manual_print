@@ -1,0 +1,147 @@
+/* Sekcja „Na tym możesz polegać” z makiety wariantu 6 (FeatureCards.astro): karty, rysowanie ikon, rozpasowanie przy najechaniu. */
+@layer components {
+  .feats {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(1rem, 2vw, 1.6rem);
+    @media (max-width: 1060px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    @media (max-width: 640px) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .feat {
+    --a: var(--color-cyan);
+    --ac: var(--a);
+    position: relative;
+    isolation: isolate;
+
+    &[data-tone='magenta'] {
+      --a: var(--color-magenta);
+    }
+    &[data-tone='yellow'] {
+      --a: var(--color-yellow);
+      --ac: #e5d800; /* żółć ptaszka ciemniejsza, żeby była widoczna na bieli */
+    }
+    &[data-tone='ink'] {
+      --a: var(--color-ink);
+    }
+    /* Druga „płyta” pod kartą, przesuwa się przy najechaniu (rozpasowanie) */
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--a);
+      z-index: -1;
+      transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    &:hover::before {
+      transform: translate(7px, 7px);
+    }
+    &:hover .feat-in {
+      transform: translate(-3px, -3px);
+    }
+    &:hover .feat-ico {
+      animation: ico-nudge 0.5s ease;
+    }
+    & h3 {
+      font-size: clamp(1.05rem, 1.5vw, 1.2rem);
+      line-height: 1.2;
+    }
+    & p {
+      color: var(--color-ink-soft);
+      font-size: 0.95rem;
+      line-height: 1.55;
+    }
+  }
+  .feat-in {
+    height: 100%;
+    background: var(--color-white);
+    border: 1.5px solid var(--color-ink);
+    padding: clamp(1.3rem, 2.2vw, 1.8rem);
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .feat-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+  }
+  .feat-ico {
+    width: 56px;
+    height: 56px;
+    color: var(--color-ink);
+
+    & .ac {
+      stroke: var(--ac);
+    }
+  }
+  .feat-n {
+    font: 600 0.72rem var(--font-mono);
+    color: var(--color-ink-soft);
+    letter-spacing: 0.1em;
+  }
+  .feat-proof {
+    margin-top: auto;
+    padding-top: 0.9rem;
+    border-top: 1px dashed var(--color-rule-strong);
+    font: 400 0.7rem var(--font-mono);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+
+    &::before {
+      content: '';
+      width: 0.55rem;
+      height: 0.55rem;
+      background: var(--a);
+      flex: none;
+      outline: 1px solid var(--color-rule-strong);
+    }
+  }
+
+  /* Rysowanie ikon: stan ukryty tylko, gdy skrypt dodał draw-ready (JS i ruch włączony), inaczej ikony są kompletne. */
+  .feats.draw-ready .draw {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 1s cubic-bezier(0.6, 0, 0.2, 1);
+  }
+  .feats.is-in .draw {
+    stroke-dashoffset: 0;
+  }
+  .feats.is-in .feat:nth-child(2) .draw {
+    transition-delay: 0.15s;
+  }
+  .feats.is-in .feat:nth-child(3) .draw {
+    transition-delay: 0.3s;
+  }
+  .feats.is-in .feat:nth-child(4) .draw {
+    transition-delay: 0.45s;
+  }
+  .feats.is-in .draw.late {
+    transition-delay: 0.6s !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .feat::before,
+    .feat-in {
+      transition: none;
+    }
+    .feat:hover .feat-ico {
+      animation: none;
+    }
+  }
+}
+@keyframes ico-nudge {
+  40% {
+    transform: translate(2px, -2px) rotate(-4deg);
+  }
+}

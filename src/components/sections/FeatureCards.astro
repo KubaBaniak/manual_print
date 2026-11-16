@@ -1,0 +1,64 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+import FeatureIcon from '@/components/ui/FeatureIcon.astro';
+import SectionHead from '@/components/ui/SectionHead.astro';
+
+interface Props {
+  features: CollectionEntry<'home'>['data']['cechy'];
+}
+
+const { features } = Astro.props;
+---
+
+{features.karty.length > 0 && (
+  <section class="sec" id="wspolpraca" aria-labelledby="wspolpraca-t">
+    <div class="wrap">
+      <SectionHead
+        eyebrow={features.nadtytul}
+        dot="magenta"
+        title={features.naglowek}
+        titleId="wspolpraca-t"
+        lead={features.lead}
+      />
+      <ul class="feats" id="feats" data-a="stagger">
+        {features.karty.map((card, index) => (
+          <li class="feat" data-tone={card.kolor}>
+            <div class="feat-in">
+              <div class="feat-top">
+                <FeatureIcon name={card.ikona} />
+                <span class="feat-n">{String(index + 1).padStart(2, '0')}</span>
+              </div>
+              <h3>{card.tytul}</h3>
+              {card.opis && <p>{card.opis}</p>}
+              {card.dowod && <span class="feat-proof">{card.dowod}</span>}
+            </div>
+          </li>
+        ))}
+      </ul>
+      {/* Rysowanie ikon: stan wyjściowy dodajemy od razu po liście (bez migotania), reszta po wejściu w widok. */}
+      <script is:inline>
+        (() => {
+          const el = document.getElementById('feats');
+          if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+          if (!('IntersectionObserver' in window)) return;
+          el.classList.add('draw-ready');
+          function show() {
+            el.classList.add('is-in');
+          }
+          setTimeout(show, 6000);
+          const io = new IntersectionObserver(
+            (entries) => {
+              if (entries.some((entry) => entry.isIntersecting)) {
+                show();
+                io.disconnect();
+              }
+            },
+            { threshold: 0.3 },
+          );
+          io.observe(el);
+        })();
+      </script>
+    </div>
+  </section>
+)}
