@@ -1,7 +1,7 @@
 /* Nagłówek z makiety wariantu 6 (.site-head, .logo, .nav, .jobs, .lang). Znaczniki: SiteHeader.astro. */
 @layer components {
-  /* Wysokość nagłówka. Stała, bo .wrap ma min-height z tej zmiennej (nagłówek = --header-h + 0).
-     Używa jej scroll-padding-top (global.css) i przewijanie do kotwic. */
+  /* Wartość startowa wysokości nagłówka (pierwszy render, bez JS). Z JS mierzy ją header-height.ts.
+     Używa jej scroll-padding-top (global.css). */
   :root {
     --header-h: 64px;
   }
@@ -31,8 +31,8 @@
     align-items: center;
     gap: 1.5rem;
     padding-block: 0.8rem;
-    /* Border-box; border-bottom nagłówka (1px) dolicza się do --header-h. */
-    min-height: calc(var(--header-h) - 1px);
+    /* Stała (nie --header-h, bo ta jest mierzona): wysokość 64px razem z border-bottom nagłówka. */
+    min-height: 63px;
   }
   .logo {
     display: flex;
@@ -129,7 +129,10 @@
       --header-h: 72px;
     }
     html:not(.js) {
-      --header-h: 170px;
+      --header-h: 207px;
+    }
+    .site-head .wrap {
+      min-height: 71px;
     }
     .js .nav {
       display: none;

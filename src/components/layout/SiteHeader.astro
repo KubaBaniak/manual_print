@@ -86,9 +86,11 @@ const switcher = LANGS.map((target) => ({
 </header>
 
 <script>
+  import { initHeaderHeight } from '@/lib/ui/header-height';
   import { initHeaderShadow } from '@/lib/ui/header-shadow';
   import { initMobileMenu } from '@/lib/ui/mobile-menu';
 
   initMobileMenu();
   initHeaderShadow();
+  initHeaderHeight();
 </script>
