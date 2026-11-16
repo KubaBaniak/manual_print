@@ -7,6 +7,7 @@ import {
   misregistrationMm,
   pointerOffset,
   readoutKey,
+  screenTilt,
   tiltOffset,
   ZERO,
 } from '@/lib/hero/misregistration-math';
@@ -88,5 +89,21 @@ describe('fillReadout', () => {
   it('replaces the placeholder', () => {
     expect(fillReadout('Pasowanie: ±{mm} mm.', '0,35')).toBe('Pasowanie: ±0,35 mm.');
     expect(fillReadout('no placeholder', '0,35')).toBe('no placeholder');
+  });
+});
+
+describe('screenTilt', () => {
+  const tilt = { gamma: 10, beta: 30 };
+
+  it('keeps portrait readings and maps the other orientations onto screen axes', () => {
+    expect(screenTilt(tilt, 0)).toEqual(tilt);
+    expect(screenTilt(tilt, 90)).toEqual({ gamma: 30, beta: -10 });
+    expect(screenTilt(tilt, 180)).toEqual({ gamma: -10, beta: -30 });
+    expect(screenTilt(tilt, 270)).toEqual({ gamma: -30, beta: 10 });
+  });
+
+  it('normalises negative and full-turn angles', () => {
+    expect(screenTilt(tilt, -90)).toEqual(screenTilt(tilt, 270));
+    expect(screenTilt(tilt, 360)).toEqual(tilt);
   });
 });

@@ -46,10 +46,14 @@ function onTouchEnd(binding: PointerBinding, event: PointerEvent): void {
   if (event.pointerType === 'touch' && !binding.tiltHasSignal()) binding.onRelease();
 }
 
-/** Wszystkie nasłuchy są pasywne: niczego nie blokują, a przewijanie strony zostaje natywne. */
-export function bindPointer(binding: PointerBinding): void {
+/**
+ * Wszystkie nasłuchy są pasywne: niczego nie blokują, a przewijanie strony zostaje natywne.
+ * Zwraca funkcję odpinającą nasłuchy (ograniczony ruch może się włączyć w trakcie).
+ */
+export function bindPointer(binding: PointerBinding): () => void {
   const { hero, title } = binding;
-  const passive = { passive: true };
+  const controller = new AbortController();
+  const passive = { passive: true, signal: controller.signal };
   hero.addEventListener('pointermove', (event) => onMouseMove(binding, event), passive);
   hero.addEventListener(
     'pointerleave',
@@ -61,4 +65,5 @@ export function bindPointer(binding: PointerBinding): void {
   title.addEventListener('pointermove', (event) => onTouchMove(binding, event), passive);
   title.addEventListener('pointerup', (event) => onTouchEnd(binding, event), passive);
   title.addEventListener('pointercancel', (event) => onTouchEnd(binding, event), passive);
+  return () => controller.abort();
 }

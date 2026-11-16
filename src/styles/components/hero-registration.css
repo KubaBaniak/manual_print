@@ -21,10 +21,8 @@
     display: flex;
     gap: 0.5rem;
     flex-wrap: wrap;
-  }
-  /* Bez JS przyciski nic by nie robiły; legenda i zdanie o pasowaniu zostają. */
-  @media (scripting: none) {
-    .regdemo-controls {
+
+    &[hidden] {
       display: none;
     }
   }

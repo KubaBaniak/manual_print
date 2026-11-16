@@ -1,4 +1,4 @@
-/* Hero strony głównej z makiety wariantu 6 (HomeHero.astro). Zmienne --mis/--mx/--my ustawia rozpasowanie płyt (zadanie 2.3). */
+/* Hero strony głównej z makiety wariantu 6 (HomeHero.astro). Zmienne --mis/--mx/--my ustawia na H1 rozpasowanie płyt (zadanie 2.3). */
 @property --mx {
   syntax: '<number>';
   inherits: true;
@@ -12,9 +12,6 @@
 
 @layer components {
   .hero {
-    --mis: 0;
-    --mx: 0;
-    --my: 0;
     padding-block: clamp(1.8rem, 4vw, 3.2rem) clamp(2.5rem, 5vw, 4rem);
     /* Znaczniki cięcia przycisków (.marks) wystają poza ekran; clip nie tworzy kontenera przewijania. */
     overflow-x: clip;
@@ -51,6 +48,10 @@
 
   /* H1: cztery płyty CMYK jedna na drugiej (multiply). Czarna niesie tekst, kolorowe są dekoracją (aria-hidden). */
   .sep {
+    /* Zmienne rozpasowania żyją na H1, żeby ich zmiana co klatkę nie unieważniała stylów zdjęcia i soczewki. */
+    --mis: 0;
+    --mx: 0;
+    --my: 0;
     display: grid;
     isolation: isolate;
     font-family: var(--font-display);

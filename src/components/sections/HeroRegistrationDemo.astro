@@ -1,6 +1,6 @@
 ---
 // Przykład pasowania pod przyciskami hero (makieta wariantu 6, .regdemo). Logika: src/lib/hero/misregistration.ts,
-// uruchamiana w HomeHero.astro. Bez JS przyciski są ukryte (hero-registration.css), a płyty zostają spasowane.
+// uruchamiana w HomeHero.astro. Bez JS przyciski są ukryte (atrybut hidden, odsłania je skrypt), a płyty zostają spasowane.
 import type { Lang } from '@/i18n/routes';
 import { getUi } from '@/i18n/ui';
 import { fillReadout, formatMm } from '@/lib/hero/misregistration-math';
@@ -14,7 +14,7 @@ const t = getUi(lang).registration;
 ---
 
 <div class="regdemo" data-a="fade">
-  <span class="regdemo-controls">
+  <span class="regdemo-controls" hidden data-reg-controls>
     <button class="pbtn" type="button" aria-pressed="false" data-reg-toggle>
       {t.toggle}
     </button>

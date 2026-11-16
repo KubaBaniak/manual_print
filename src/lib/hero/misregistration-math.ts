@@ -47,6 +47,23 @@ export function pointerOffset(point: Offset, anchor: Box, span: Box): Offset {
   };
 }
 
+/**
+ * Odczyt żyroskopu (gamma/beta liczone względem urządzenia) przeliczony na osie ekranu dla kąta obrotu ekranu
+ * (screen.orientation.angle: 0, 90, 180, 270). Przy 0 nic się nie zmienia.
+ */
+export function screenTilt(tilt: Tilt, angle: number): Tilt {
+  switch ((((Math.round(angle / 90) * 90) % 360) + 360) % 360) {
+    case 90:
+      return { gamma: tilt.beta, beta: -tilt.gamma };
+    case 180:
+      return { gamma: -tilt.gamma, beta: -tilt.beta };
+    case 270:
+      return { gamma: -tilt.beta, beta: tilt.gamma };
+    default:
+      return tilt;
+  }
+}
+
 /** Przechylenie względem pozycji, w której telefon był przy pierwszym odczycie. */
 export function tiltOffset(tilt: Tilt, base: Tilt): Offset {
   return {

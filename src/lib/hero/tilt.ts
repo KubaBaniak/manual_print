@@ -1,5 +1,5 @@
-// Żyroskop dla rozpasowania płyt: nasłuch deviceorientation tylko wtedy, gdy jest zgoda i hero widać na ekranie.
-import { tiltOffset, type Offset, type Tilt } from '@/lib/hero/misregistration-math';
+// Żyroskop dla rozpasowania płyt: nasłuch deviceorientation tylko wtedy, gdy jest zgoda, demo działa i hero widać na ekranie.
+import { screenTilt, tiltOffset, type Offset, type Tilt } from '@/lib/hero/misregistration-math';
 
 export interface TiltState {
   /** Pozycja telefonu przy pierwszym odczycie; od niej liczymy przechylenie. */
@@ -9,8 +9,16 @@ export interface TiltState {
   /** Nasłuch ma sens: przeglądarka nie pyta o zgodę albo jeszcze jej nie odmówiono. */
   allowed: boolean;
   inView: boolean;
+  /** Demo jest włączone, a ruch nie jest ograniczony: tylko wtedy nasłuchujemy. */
+  enabled: boolean;
   listening: boolean;
-  handler: (event: DeviceOrientationEvent) => void;
+  handler: (event: TiltSample) => void;
+}
+
+/** Podzbiór DeviceOrientationEvent, którego używamy (komputery wysyłają null). */
+interface TiltSample {
+  gamma: number | null;
+  beta: number | null;
 }
 
 type PermissionRequest = () => Promise<string>;
@@ -31,16 +39,26 @@ export function tiltNeedsPermission(): boolean {
   return permissionRequest() !== null;
 }
 
-export function createTilt(onOffset: (offset: Offset) => void): TiltState {
+/** Kąt obrotu ekranu: 0, 90, 180 albo 270 (starsze przeglądarki mają tylko window.orientation). */
+function screenAngle(): number {
+  const legacy = (window as Window & { orientation?: number }).orientation;
+  return screen.orientation?.angle ?? legacy ?? 0;
+}
+
+export function createTilt(
+  onOffset: (offset: Offset) => void,
+  getAngle: () => number = screenAngle,
+): TiltState {
   const state: TiltState = {
     base: null,
     hasSignal: false,
     allowed: true,
     inView: false,
+    enabled: false,
     listening: false,
     handler: (event) => {
       if (event.gamma === null || event.beta === null) return;
-      const sample = { gamma: event.gamma, beta: event.beta };
+      const sample = screenTilt({ gamma: event.gamma, beta: event.beta }, getAngle());
       state.hasSignal = true;
       state.base ??= sample;
       onOffset(tiltOffset(sample, state.base));
@@ -49,9 +67,9 @@ export function createTilt(onOffset: (offset: Offset) => void): TiltState {
   return state;
 }
 
-/** Podpina albo odpina nasłuch według stanu (zgoda + widoczność hero). */
+/** Podpina albo odpina nasłuch według stanu (zgoda + widoczność hero + włączone demo). */
 export function syncTilt(state: TiltState): void {
-  const wanted = state.allowed && state.inView;
+  const wanted = state.allowed && state.inView && state.enabled;
   if (wanted === state.listening) return;
   state.listening = wanted;
   if (wanted) window.addEventListener('deviceorientation', state.handler, { passive: true });
