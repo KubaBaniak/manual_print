@@ -10,9 +10,9 @@
       grid-template-columns: minmax(0, 1fr);
     }
   }
-  /* Dodatkowe zdanie wstępu tylko na szerokich ekranach */
+  /* Dodatkowe zdanie wstępu (odsyła do podglądu) tylko na szerokich ekranach, jak podgląd */
   .prep .desk-only {
-    @media (max-width: 640px) {
+    @media (max-width: 860px) {
       display: none;
     }
   }

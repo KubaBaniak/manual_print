@@ -85,6 +85,17 @@ export const de: Dictionary = {
     followsFinger: 'Passer: ±{mm} mm. Die Platten sind verschoben und folgen dem Finger.',
     followsTilt: 'Passer: ±{mm} mm. Die Platten sind verschoben und folgen der Bewegung des Handys.',
   },
+  bleedPreview: {
+    title: 'Vorschau · A5 148 × 210 mm',
+    toggle: 'Beschnitt und Schnittlinien anzeigen',
+    alt: 'Beispielseite einer A5-Anleitung mit Beschnitt, Schnittlinie und Sicherheitsabstand',
+    sampleKicker: 'BEDIENUNGSANLEITUNG · DE',
+    sampleTitle: 'Sicherer Gebrauch',
+    legendBleed: '3 mm Beschnitt',
+    legendTrim: 'Schnittlinie',
+    legendSafe: '3 mm Sicherheitsabstand',
+    legendGrid: 'Grundlinienraster',
+  },
   offer: {
     copiesLabel: 'Farben der Durchschriften: weißes Original, rot, blau, gelb, grün',
     original: 'Orig.',

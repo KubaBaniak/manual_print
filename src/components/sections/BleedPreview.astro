@@ -1,0 +1,89 @@
+---
+// Podgląd strony A5 ze spadem i linią cięcia (makieta wariantu 6, .preview-card). Przełącznik jest ukryty
+// (atrybut hidden), dopóki skrypt go nie odsłoni, więc bez JS widać stan domyślny (bez nakładek).
+import Eyebrow from '@/components/ui/Eyebrow.astro';
+import type { Lang } from '@/i18n/routes';
+import { getUi } from '@/i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = getUi(lang).bleedPreview;
+const legend = [
+  ['l-bleed', t.legendBleed],
+  ['l-trim', t.legendTrim],
+  ['l-safe', t.legendSafe],
+  ['l-grid', t.legendGrid],
+] as const;
+---
+
+<div class="preview-card" data-bleed="off" data-bleed-preview>
+  <div class="preview-top">
+    <Eyebrow dot="magenta">{t.title}</Eyebrow>
+    <button class="switch" type="button" aria-pressed="false" hidden data-bleed-toggle>
+      <span class="track" aria-hidden="true"></span>
+      <span>{t.toggle}</span>
+    </button>
+  </div>
+  <div class="stage">
+    <div class="page-a5" role="img" aria-label={t.alt}>
+      <div class="bleed"></div>
+      <div class="trim">
+        <div class="band"></div>
+        <div class="content">
+          <div class="ps">{t.sampleKicker}</div>
+          <div class="pt">{t.sampleTitle}</div>
+          <div class="lines">
+            <i class="h"></i>
+            <i></i>
+            <i></i>
+            <i></i>
+            <i></i>
+            <i class="h"></i>
+            <i></i>
+            <i></i>
+            <i></i>
+          </div>
+        </div>
+        <div class="folio">— 3 —</div>
+      </div>
+      <div class="ov bleedzone"></div>
+      <div class="ov grid"></div>
+      <div class="ov safe"></div>
+      <div class="ov trimline"></div>
+      <div class="ov marks">
+        <b></b>
+        <b></b>
+        <b></b>
+        <b></b>
+        <b></b>
+        <b></b>
+        <b></b>
+        <b></b>
+      </div>
+    </div>
+  </div>
+  <div class="legend">
+    {legend.map(([cls, label]) => (
+      <span>
+        <i class={cls}></i>
+        {label}
+      </span>
+    ))}
+  </div>
+</div>
+
+<script>
+  for (const card of document.querySelectorAll<HTMLElement>('[data-bleed-preview]')) {
+    const toggle = card.querySelector<HTMLButtonElement>('[data-bleed-toggle]');
+    if (!toggle) continue;
+    toggle.hidden = false;
+    toggle.addEventListener('click', () => {
+      const on = toggle.getAttribute('aria-pressed') !== 'true';
+      toggle.setAttribute('aria-pressed', String(on));
+      card.dataset.bleed = on ? 'on' : 'off';
+    });
+  }
+</script>

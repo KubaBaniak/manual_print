@@ -86,6 +86,17 @@ export const en: Dictionary = {
     followsTilt:
       'Registration: ±{mm} mm. The plates are out of register and follow the movement of your phone.',
   },
+  bleedPreview: {
+    title: 'Preview · A5 148 × 210 mm',
+    toggle: 'Show bleed and trim lines',
+    alt: 'Sample A5 manual page with bleed, trim line and safe zone',
+    sampleKicker: 'USER MANUAL · EN',
+    sampleTitle: 'Safe use',
+    legendBleed: '3 mm bleed',
+    legendTrim: 'trim line',
+    legendSafe: '3 mm safe zone',
+    legendGrid: 'baseline grid',
+  },
   offer: {
     copiesLabel: 'Copy colours: white original, red, blue, yellow, green',
     original: 'orig.',

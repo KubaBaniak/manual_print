@@ -3,6 +3,7 @@
 // powody odrzucenia z treści strony przygotowania plików (jedno źródło), podgląd spadu to BleedPreview.
 import type { CollectionEntry } from 'astro:content';
 
+import BleedPreview from '@/components/sections/BleedPreview.astro';
 import LinkArrow from '@/components/ui/LinkArrow.astro';
 import SectionHead from '@/components/ui/SectionHead.astro';
 import { type Lang, url } from '@/i18n/routes';
@@ -57,6 +58,7 @@ const requirements = section?.wymagania ?? [];
             <LinkArrow href={url(lang, 'filePrep')}>{ui.filePrepFull}</LinkArrow>
           </p>
         </div>
+        <BleedPreview lang={lang} />
       </div>
     </div>
   </section>

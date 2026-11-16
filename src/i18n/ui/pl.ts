@@ -89,6 +89,17 @@ export const pl = {
     followsFinger: 'Pasowanie: ±{mm} mm. Płyty są rozpasowane i przesuwają się za palcem.',
     followsTilt: 'Pasowanie: ±{mm} mm. Płyty są rozpasowane i przesuwają się za ruchem telefonu.',
   },
+  bleedPreview: {
+    title: 'Podgląd · A5 148 × 210 mm',
+    toggle: 'Pokaż spady i linie cięcia',
+    alt: 'Przykładowa strona instrukcji A5 ze spadem, linią cięcia i strefą bezpieczną',
+    sampleKicker: 'INSTRUKCJA OBSŁUGI · PL',
+    sampleTitle: 'Bezpieczne użytkowanie',
+    legendBleed: 'spad 3 mm',
+    legendTrim: 'linia cięcia',
+    legendSafe: 'strefa bezpieczna 3 mm',
+    legendGrid: 'siatka bazowa',
+  },
   offer: {
     copiesLabel: 'Kolory kopii: biały oryginał, czerwony, niebieski, żółty, zielony',
     original: 'oryg.',
