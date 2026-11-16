@@ -27,6 +27,6 @@ const icon = ICONS[name];
   aria-hidden={label ? undefined : 'true'}
   focusable="false"
 >
-  {label && <title>{label}</title>}
+  {/* markup to wyłącznie statyczne dane z icons.ts; nigdy nie wstawiać tu treści od użytkownika */}
   <Fragment set:html={icon.markup} />
 </svg>
