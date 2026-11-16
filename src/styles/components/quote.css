@@ -1,0 +1,109 @@
+/* Sekcja wyceny z makiety wariantu 6 (QuoteSection.astro); formularz dojdzie w fazie 3. */
+@layer components {
+  .alt-route {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.2rem;
+    align-items: center;
+    margin-top: 0.4rem;
+    font-size: 0.95rem;
+    color: var(--color-ink-soft);
+  }
+  .quote-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+    gap: clamp(1.5rem, 4vw, 3rem);
+    align-items: start;
+
+    @media (max-width: 860px) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .qform {
+    border: 1.5px solid var(--color-ink);
+    background: var(--color-white);
+    padding: clamp(1.3rem, 3vw, 2.2rem);
+    display: grid;
+    gap: 1.4rem;
+  }
+  .qform-note {
+    margin: 0;
+    color: var(--color-ink-soft);
+    max-width: 52ch;
+  }
+  .ticket-wrap {
+    position: sticky;
+    top: calc(var(--header-h, 0px) + 24px);
+    padding: 22px;
+
+    @media (max-width: 860px) {
+      position: relative;
+      top: 0;
+    }
+    & .crop {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-color: var(--color-ink);
+    }
+    & .tl {
+      top: 0;
+      left: 0;
+      border-right: 1px solid;
+      border-bottom: 1px solid;
+    }
+    & .tr {
+      top: 0;
+      right: 0;
+      border-left: 1px solid;
+      border-bottom: 1px solid;
+    }
+    & .bl {
+      bottom: 0;
+      left: 0;
+      border-right: 1px solid;
+      border-top: 1px solid;
+    }
+    & .br {
+      bottom: 0;
+      right: 0;
+      border-left: 1px solid;
+      border-top: 1px solid;
+    }
+  }
+  .contact-mini {
+    display: grid;
+    gap: 0.5rem;
+    font-size: 0.95rem;
+    overflow-wrap: anywhere;
+
+    & p,
+    & ul {
+      margin: 0;
+    }
+    & ul {
+      list-style: none;
+      padding: 0;
+    }
+    & .mono {
+      color: var(--color-ink-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-size: 0.64rem;
+      display: block;
+    }
+    & a {
+      font-weight: 600;
+      display: inline-block;
+      padding-block: 0.25rem;
+      text-underline-offset: 0.2em;
+
+      /* Na ekranach dotykowych co najmniej 44 px wysokości (WCAG 2.5.5) */
+      @media (pointer: coarse) {
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+      }
+    }
+  }
+}

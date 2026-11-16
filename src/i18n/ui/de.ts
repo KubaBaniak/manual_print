@@ -64,6 +64,7 @@ export const de: Dictionary = {
   legal: { capital: 'Stammkapital' },
   form: 'Anfrageformular',
   formSoon: 'Hier erscheint das Angebotsformular. Bis dahin schreiben Sie uns oder rufen Sie an.',
+  quoteContactPrompt: 'Lieber schreiben oder anrufen?',
   articles: 'Artikel',
   footerNote: 'Offsetdruckerei in Jarocin, Polen',
   // Etykieta lupy na zdjęciu w hero; ×4 to ZOOM z src/lib/hero/halftone.ts

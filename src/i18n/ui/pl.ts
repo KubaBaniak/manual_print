@@ -67,6 +67,7 @@ export const pl = {
   legal: { capital: 'Kapitał zakładowy' },
   form: 'Formularz zapytania',
   formSoon: 'Formularz wyceny pojawi się tutaj. Do tego czasu napisz lub zadzwoń.',
+  quoteContactPrompt: 'Wolisz napisać lub zadzwonić?',
   articles: 'Artykuły',
   footerNote: 'Drukarnia offsetowa w Jarocinie',
   // Etykieta lupy na zdjęciu w hero; ×4 to ZOOM z src/lib/hero/halftone.ts

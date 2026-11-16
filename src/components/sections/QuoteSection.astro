@@ -1,0 +1,78 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+import Button from '@/components/ui/Button.astro';
+import Eyebrow from '@/components/ui/Eyebrow.astro';
+import { url, type Lang } from '@/i18n/routes';
+import { getUi, localize } from '@/i18n/ui';
+import type { Company } from '@/lib/content/queries';
+import { telHref } from '@/lib/format';
+
+interface Props {
+  quote: CollectionEntry<'home'>['data']['wycena'];
+  company: Company | undefined;
+  lang: Lang;
+}
+
+const { quote, company, lang } = Astro.props;
+const ui = getUi(lang);
+const hours = company ? localize(company.godziny, lang) : '';
+---
+
+<section class="sec" id="wycena" aria-labelledby="wycena-t">
+  <div class="wrap">
+    <div class="sec-head">
+      <Eyebrow dot="cyan">{quote.nadtytul || ui.nav.contact}</Eyebrow>
+      <h2 id="wycena-t" data-a="lines">
+        {quote.naglowek}
+      </h2>
+      <div>
+        {quote.lead && <p class="lead">{quote.lead}</p>}
+        {quote.bezSpecyfikacji && (
+          <p class="alt-route">
+            {quote.bezSpecyfikacji}
+            <Button href={url(lang, 'contact')} size="sm" arrow="→" data-quick>
+              {ui.quickContact}
+            </Button>
+          </p>
+        )}
+      </div>
+    </div>
+    <div class="quote-grid">
+      {/* Miejsce na wieloetapowy formularz (zadanie 3.x): wyspa React zastąpi zawartość.
+          Przyciski oferty niosą data-product do wstępnego wyboru produktu (zadanie 3.11). */}
+      <div class="qform" data-quote-form-slot>
+        <p class="qform-note">{ui.formSoon}</p>
+      </div>
+      {company && (
+        <aside class="ticket-wrap" aria-label={ui.quoteContactPrompt}>
+          <span class="crop tl" aria-hidden="true" />
+          <span class="crop tr" aria-hidden="true" />
+          <span class="crop bl" aria-hidden="true" />
+          <span class="crop br" aria-hidden="true" />
+          <div class="contact-mini">
+            <span class="mono">{ui.quoteContactPrompt}</span>
+            <a href={`mailto:${company.email}`}>{company.email}</a>
+            <ul>
+              {company.telefony.map((phone) => (
+                <li>
+                  <a href={telHref(phone.numer)}>{phone.numer}</a>
+                </li>
+              ))}
+            </ul>
+            {hours && (
+              <p>
+                <span class="mono">{ui.hours}</span>
+                {hours}
+              </p>
+            )}
+            <p>
+              <span class="mono">{ui.address}</span>
+              {company.drukarnia.ulica}, {company.drukarnia.kodMiasto}
+            </p>
+          </div>
+        </aside>
+      )}
+    </div>
+  </div>
+</section>

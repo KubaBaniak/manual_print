@@ -8,6 +8,7 @@ import OfferSection from '@/components/sections/OfferSection.astro';
 import PaperSwatches from '@/components/sections/PaperSwatches.astro';
 import PortfolioShowcase from '@/components/sections/PortfolioShowcase.astro';
 import ProcessSection from '@/components/sections/ProcessSection.astro';
+import QuoteSection from '@/components/sections/QuoteSection.astro';
 import VideoSection from '@/components/sections/VideoSection.astro';
 import ColorBar from '@/components/ui/ColorBar.astro';
 import type { Lang } from '@/i18n/routes';
@@ -63,4 +64,6 @@ const company = await getCompany();
       </section>
     )}
   </div>
+
+  {data && <QuoteSection quote={data.wycena} company={company} lang={lang} />}
 </BaseLayout>

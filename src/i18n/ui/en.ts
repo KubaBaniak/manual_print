@@ -64,6 +64,7 @@ export const en: Dictionary = {
   legal: { capital: 'Share capital' },
   form: 'Enquiry form',
   formSoon: 'The quote form will appear here. Until then, email or call us.',
+  quoteContactPrompt: 'Prefer to write or call?',
   articles: 'Articles',
   footerNote: 'Offset print shop in Jarocin, Poland',
   // Etykieta lupy na zdjęciu w hero; ×4 to ZOOM z src/lib/hero/halftone.ts
