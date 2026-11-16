@@ -29,7 +29,7 @@ export const de: Dictionary = {
   absorbency: 'Farbaufnahme',
   absorbencyLevels: { niska: 'niedrig', srednia: 'mittel', wysoka: 'hoch' },
   uses: 'Einsatz',
-  paperFan: { tablist: 'Papierarten' },
+  paperFan: { tablist: 'Papierarten', loupe: 'Unter der Lupe: Raster K 50 %, Winkel 45°' },
   inkBehaviour: 'Wie sich die Farbe verhält',
   requirements: 'Technische Anforderungen',
   rejectReasons: 'Häufigste Gründe für abgelehnte Druckdaten',

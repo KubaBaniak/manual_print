@@ -25,6 +25,13 @@ const ui = getUi(lang);
     {paper.kind && <span class="kind">{paper.kind}</span>}
     <h3>{paper.name}</h3>
   </div>
+  <div class="loupe-wrap">
+    <div class="loupe" aria-hidden="true">
+      <span class:list={['tex', paper.texture]} />
+      <span class="dots" style={`filter:blur(${paper.blur}px)`} />
+    </div>
+    <p class="loupe-cap">{ui.paperFan.loupe}</p>
+  </div>
   <dl class="paper-spec">
     <dt>{ui.gsm}</dt>
     <dd>{paper.gsmText}</dd>

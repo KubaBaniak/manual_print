@@ -32,7 +32,7 @@ export const pl = {
   absorbency: 'Chłonność farby',
   absorbencyLevels: { niska: 'niska', srednia: 'średnia', wysoka: 'wysoka' },
   uses: 'Zastosowanie',
-  paperFan: { tablist: 'Rodzaje papieru' },
+  paperFan: { tablist: 'Rodzaje papieru', loupe: 'Pod lupą: raster K 50%, kąt 45°' },
   inkBehaviour: 'Jak zachowuje się farba',
   requirements: 'Wymagania techniczne',
   rejectReasons: 'Najczęstsze powody odrzucenia pliku',

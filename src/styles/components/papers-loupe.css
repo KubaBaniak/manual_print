@@ -1,0 +1,45 @@
+/* Raster pod lupą w panelu wzornika: tekstura papieru + siatka punktów K 50% pod kątem 45°, rozmycie zależy od papieru. */
+@layer components {
+  .loupe {
+    width: 132px;
+    height: 132px;
+    border-radius: 50%;
+    border: 6px solid var(--color-ink);
+    position: relative;
+    overflow: hidden;
+    box-shadow:
+      0 0 0 2px var(--color-paper),
+      0 0 0 3px var(--color-ink);
+
+    & .tex {
+      position: absolute;
+      inset: 0;
+      background-size:
+        80px 80px,
+        80px 80px,
+        auto;
+    }
+    & .dots {
+      position: absolute;
+      inset: -6px;
+      background-image: radial-gradient(circle, var(--color-ink) 0 3.3px, transparent 3.6px);
+      background-size: 12px 12px;
+      transform: rotate(45deg);
+      mix-blend-mode: multiply;
+    }
+  }
+  .loupe-cap {
+    font: 400 0.64rem var(--font-mono);
+    color: var(--color-ink-soft);
+    text-align: center;
+    margin: 0.45rem 0 0;
+    max-width: 132px;
+  }
+  .sw-panel .loupe-wrap {
+    @media (max-width: 640px) {
+      display: grid;
+      justify-items: center;
+      width: fit-content;
+    }
+  }
+}
