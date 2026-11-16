@@ -55,8 +55,18 @@
     &:focus-visible .marks::after {
       transform: none;
     }
+    /* Fokus z klawiatury: obrys w kolorze znaczników (tusz na jasnym, papier na ciemnym tle),
+       bo sam spad w cyanie ma za mały kontrast (WCAG 2.4.13). */
     &:focus-visible {
-      outline: none;
+      outline: 2px solid var(--bmark);
+      outline-offset: 10px;
+    }
+    /* Tryb wysokiego kontrastu usuwa tła pseudo-elementów: przycisk dostaje własną ramkę. */
+    @media (forced-colors: active) {
+      border: 1px solid ButtonText;
+      &:focus-visible {
+        outline-color: Highlight;
+      }
     }
     &:hover .arr {
       transform: translateX(3px);
