@@ -38,6 +38,7 @@ export const en: Dictionary = {
   inkBehaviour: 'How the ink behaves',
   requirements: 'Technical requirements',
   rejectReasons: 'Most common reasons a file is rejected',
+  filePrepFull: 'Full file preparation guide',
   downloads: 'Downloads',
   history: 'History',
   certificates: 'Certificates',

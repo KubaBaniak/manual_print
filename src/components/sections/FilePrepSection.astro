@@ -1,0 +1,63 @@
+---
+// Sekcja „Przygotowanie plików” z makiety wariantu 6 (#pliki). Cztery wymagania pochodzą z home.pliki,
+// powody odrzucenia z treści strony przygotowania plików (jedno źródło), podgląd spadu to BleedPreview.
+import type { CollectionEntry } from 'astro:content';
+
+import LinkArrow from '@/components/ui/LinkArrow.astro';
+import SectionHead from '@/components/ui/SectionHead.astro';
+import { type Lang, url } from '@/i18n/routes';
+import { getUi } from '@/i18n/ui';
+
+interface Props {
+  section?: CollectionEntry<'home'>['data']['pliki'];
+  rejectReasons: string[];
+  lang: Lang;
+}
+
+const { section, rejectReasons, lang } = Astro.props;
+const ui = getUi(lang);
+const requirements = section?.wymagania ?? [];
+---
+
+{requirements.length > 0 && (
+  <section class="sec prep" id="pliki" aria-labelledby="pliki-t">
+    <div class="wrap">
+      <SectionHead
+        eyebrow={section?.nadtytul || ui.nav.filePrep}
+        icon="densitometer"
+        title={section?.naglowek || ui.nav.filePrep}
+        titleId="pliki-t"
+      >
+        <Fragment slot="lead">
+          {section?.lead}
+          {section?.leadDesktop && <span class="desk-only"> {section.leadDesktop}</span>}
+        </Fragment>
+      </SectionHead>
+      <div class="prep-grid">
+        <div>
+          <div class="req4" data-a="stagger">
+            {requirements.map((requirement) => (
+              <div>
+                <b>{requirement.wartosc}</b>
+                {requirement.opis && <span>{requirement.opis}</span>}
+              </div>
+            ))}
+          </div>
+          {rejectReasons.length > 0 && (
+            <details class="reject">
+              <summary>{ui.rejectReasons}</summary>
+              <ul>
+                {rejectReasons.map((reason) => (
+                  <li>{reason}</li>
+                ))}
+              </ul>
+            </details>
+          )}
+          <p class="prep-more">
+            <LinkArrow href={url(lang, 'filePrep')}>{ui.filePrepFull}</LinkArrow>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+)}

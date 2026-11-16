@@ -38,6 +38,7 @@ export const de: Dictionary = {
   inkBehaviour: 'Wie sich die Farbe verhält',
   requirements: 'Technische Anforderungen',
   rejectReasons: 'Häufigste Gründe für abgelehnte Druckdaten',
+  filePrepFull: 'Vollständige Anleitung zur Dateivorbereitung',
   downloads: 'Downloads',
   history: 'Geschichte',
   certificates: 'Zertifikate',

@@ -59,6 +59,15 @@ pliki:
   naglowek: Cztery rzeczy, które sprawdzamy w każdym pliku
   lead: Przygotuj PDF od razu w docelowym formacie, bo nie skalujemy prac.
   leadDesktop: Włącz podgląd i zobacz, gdzie kończy się strona, a gdzie zaczyna spad.
+  wymagania:
+    - wartosc: CMYK
+      opis: Bez osadzonych profili. Kolory Pantone opisz w specyfikacji.
+    - wartosc: 300 dpi
+      opis: Zdjęcia w skali 1:1. Wektory i grafika kreskowa 2400 dpi.
+    - wartosc: 3 mm
+      opis: Spad z każdej strony i tyle samo marginesu od tekstu do linii cięcia.
+    - wartosc: Krzywe
+      opis: Fonty zamienione na krzywe, strony po kolei, bez składek, w PDF.
 proces:
   nadtytul: Park maszynowy
   naglowek: Od pliku do paczki, pod jednym dachem

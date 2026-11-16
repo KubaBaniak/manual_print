@@ -41,6 +41,7 @@ export const pl = {
   inkBehaviour: 'Jak zachowuje się farba',
   requirements: 'Wymagania techniczne',
   rejectReasons: 'Najczęstsze powody odrzucenia pliku',
+  filePrepFull: 'Pełna instrukcja przygotowania plików',
   downloads: 'Do pobrania',
   history: 'Historia',
   certificates: 'Certyfikaty',

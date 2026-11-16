@@ -4,6 +4,7 @@ import { getEntry } from 'astro:content';
 import CareersSection from '@/components/sections/CareersSection.astro';
 import CertificateNote from '@/components/sections/CertificateNote.astro';
 import FeatureCards from '@/components/sections/FeatureCards.astro';
+import FilePrepSection from '@/components/sections/FilePrepSection.astro';
 import HomeHero from '@/components/sections/HomeHero.astro';
 import OfferSection from '@/components/sections/OfferSection.astro';
 import PaperSwatches from '@/components/sections/PaperSwatches.astro';
@@ -36,6 +37,7 @@ const portfolio = await getPortfolio((item) => item.data.wyroznione);
 const certificate = await getIsoCertificate();
 const company = await getCompany();
 const jobOffers = await getJobOffers();
+const filePrepPage = (await getEntry('przygotowanie', `${lang}/przygotowanie-plikow`))?.data;
 ---
 
 <BaseLayout
@@ -61,6 +63,8 @@ const jobOffers = await getJobOffers();
   {data && <PortfolioShowcase section={data.realizacje} items={portfolio} lang={lang} />}
 
   <PaperSwatches head={data?.papiery} lang={lang} />
+
+  <FilePrepSection section={data?.pliki} rejectReasons={filePrepPage?.powodyOdrzucenia ?? []} lang={lang} />
 
   {data && <ProcessSection process={data.proces} lang={lang} />}
 

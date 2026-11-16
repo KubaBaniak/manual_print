@@ -52,12 +52,17 @@ export function homeSchema({ image }: SchemaContext) {
       .default({ nadtytul: '', naglowek: '', lead: '', notki: [] }),
     realizacje: plainSection,
     papiery: plainSection,
-    pliki: z.object({ ...head, leadDesktop: optionalText }).default({
-      nadtytul: '',
-      naglowek: '',
-      lead: '',
-      leadDesktop: '',
-    }),
+    pliki: z
+      .object({
+        ...head,
+        leadDesktop: optionalText,
+        // Cztery najważniejsze wymagania (skrót); pełna lista i powody odrzucenia są na stronie przygotowania plików.
+        wymagania: z
+          .array(z.object({ wartosc: z.string(), opis: optionalText }))
+          .max(4)
+          .default([]),
+      })
+      .default({ nadtytul: '', naglowek: '', lead: '', leadDesktop: '', wymagania: [] }),
     proces: z
       .object({
         ...head,

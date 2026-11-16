@@ -59,6 +59,15 @@ pliki:
   naglowek: Four things we check in every file
   lead: Prepare the PDF in its final format right away, because we do not scale artwork.
   leadDesktop: Turn on the preview and see where the page ends and the bleed begins.
+  wymagania:
+    - wartosc: CMYK
+      opis: No embedded profiles. Describe Pantone colours in the specification.
+    - wartosc: 300 dpi
+      opis: Photos at 1:1 scale. Vector and line art at 2400 dpi.
+    - wartosc: 3 mm
+      opis: Bleed on every side, and the same margin from text to the trim line.
+    - wartosc: Outlines
+      opis: Fonts converted to outlines, pages in order, no spreads, as a PDF.
 proces:
   nadtytul: Machine park
   naglowek: From file to parcel, under one roof

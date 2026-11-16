@@ -59,6 +59,15 @@ pliki:
   naglowek: Vier Dinge, die wir in jeder Datei prüfen
   lead: Bereiten Sie das PDF gleich im Endformat vor, denn wir skalieren keine Arbeiten.
   leadDesktop: Schalten Sie die Vorschau ein und sehen Sie, wo die Seite endet und die Beschnittzugabe beginnt.
+  wymagania:
+    - wartosc: CMYK
+      opis: Keine eingebetteten Profile. Pantone-Farben in der Spezifikation beschreiben.
+    - wartosc: 300 dpi
+      opis: Fotos im Maßstab 1:1. Vektoren und Strichgrafik mit 2400 dpi.
+    - wartosc: 3 mm
+      opis: Beschnittzugabe an jeder Seite und derselbe Abstand von Text zur Schnittlinie.
+    - wartosc: Pfade
+      opis: Schriften in Pfade umgewandelt, Seiten der Reihe nach, keine Druckbogen, als PDF.
 proces:
   nadtytul: Maschinenpark
   naglowek: Von der Datei bis zum Paket, unter einem Dach

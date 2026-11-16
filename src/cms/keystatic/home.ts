@@ -103,6 +103,18 @@ const filePrep = section('Sekcja „Przygotowanie plików”', {
     false,
     'Dodatkowe zdanie po wstępie. Ukryte na telefonach.',
   ),
+  wymagania: fields.array(
+    fields.object({
+      wartosc: fields.text({ label: 'Wartość (duży napis, np. CMYK)', validation: { isRequired: true } }),
+      opis: text('Opis', true),
+    }),
+    {
+      label: 'Cztery wymagania (skrót)',
+      description: 'Pełna lista wymagań i powody odrzucenia są na stronie „Przygotowanie plików”.',
+      itemLabel: (item) => item.fields.wartosc.value,
+      validation: { length: { max: 4 } },
+    },
+  ),
 });
 
 const PROCESS_ICONS = [
