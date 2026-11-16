@@ -57,6 +57,8 @@ export const de: Dictionary = {
   formSoon: 'Hier erscheint das Angebotsformular. Bis dahin schreiben Sie uns oder rufen Sie an.',
   articles: 'Artikel',
   footerNote: 'Offsetdruckerei in Jarocin, Polen',
+  // Etykieta lupy na zdjęciu w hero; ×4 to ZOOM z src/lib/hero/halftone.ts
+  lensTag: '×4 · CMYK-Raster',
   registration: {
     toggle: 'Passer verstellen',
     tilt: 'Handy neigen',

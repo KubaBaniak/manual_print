@@ -1,16 +1,13 @@
 ---
-// Hero strony głównej (makieta wariantu 6, sekcja #hero). Zdjęcie na razie bez lupy.
-// Zaczepy dla kolejnych zadań: [data-plate] w H1,
-// [data-hero-photo] z kontenerem pod <canvas> lupy (2.4). Plakietka ISO (2.5) w makiecie stoi między leadem a przyciskami.
+// Hero strony głównej (makieta wariantu 6, sekcja #hero). Zdjęcie z lupą rastra: HeroPhoto.astro.
+// Zaczep dla kolejnych zadań: [data-plate] w H1. Plakietka ISO (2.5) w makiecie stoi między leadem a przyciskami.
 // Rozpasowanie płyt (2.3): HeroRegistrationDemo + skrypt na dole, który ustawia --mis/--mx/--my na [data-hero].
-import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 
+import HeroPhoto from '@/components/sections/HeroPhoto.astro';
 import HeroRegistrationDemo from '@/components/sections/HeroRegistrationDemo.astro';
 import Button from '@/components/ui/Button.astro';
-import CropMarks from '@/components/ui/CropMarks.astro';
 import Eyebrow from '@/components/ui/Eyebrow.astro';
-import Icon from '@/components/ui/Icon.astro';
 import { url, type Lang } from '@/i18n/routes';
 import { getUi } from '@/i18n/ui';
 
@@ -25,13 +22,6 @@ const ui = getUi(lang);
 // Kolejność jak w makiecie: czerń pierwsza (jedyna z prawdziwym tekstem), potem płyty kolorowe jako dekoracja.
 // Tekst kolorowych płyt rysuje CSS (::before z data-text), więc w DOM nagłówek występuje raz.
 const colorPlates = ['c', 'm', 'y'] as const;
-const angles = [
-  { ink: 'cyan', label: 'C 15°' },
-  { ink: 'magenta', label: 'M 75°' },
-  { ink: 'yellow', label: 'Y 0°' },
-  { ink: 'ink', label: 'K 45°' },
-] as const;
-const DOT_CLASS = { cyan: 'bg-cyan', magenta: 'bg-magenta', yellow: 'bg-yellow', ink: 'bg-ink' };
 ---
 
 <section class="hero" id="hero" aria-labelledby="hero-title" data-hero>
@@ -65,33 +55,7 @@ const DOT_CLASS = { cyan: 'bg-cyan', magenta: 'bg-magenta', yellow: 'bg-yellow',
       <HeroRegistrationDemo lang={lang} />
     </div>
 
-    {hero.zdjecie && (
-      <figure class="press" data-hero-photo>
-        <CropMarks />
-        <Icon name="registration" class="reg-mark l" />
-        <Icon name="registration" class="reg-mark r" />
-        <div class="photo-press" data-hero-stage>
-          <Image
-            src={hero.zdjecie}
-            alt={hero.zdjecieAlt}
-            widths={[480, 720, 960]}
-            sizes="(min-width: 1240px) 470px, (min-width: 861px) calc(43vw - 61px), 100vw"
-            loading="eager"
-            fetchpriority="high"
-            decoding="async"
-          />
-        </div>
-        <figcaption class="press-meta mono">
-          {angles.map(({ ink, label }) => (
-            <span aria-hidden="true">
-              <b class={DOT_CLASS[ink]} />
-              {label}
-            </span>
-          ))}
-          {hero.zdjeciePodpis && <span>{hero.zdjeciePodpis}</span>}
-        </figcaption>
-      </figure>
-    )}
+    {hero.zdjecie && <HeroPhoto hero={{ ...hero, zdjecie: hero.zdjecie }} lang={lang} />}
   </div>
 </section>
 

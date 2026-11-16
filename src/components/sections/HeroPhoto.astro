@@ -1,0 +1,82 @@
+---
+// Zdjęcie w hero z lupą rastra CMYK (makieta wariantu 6, .press). Logika lupy: src/lib/hero/lens.ts.
+// Zdjęcie jest elementem LCP na desktopie: ładuje się od razu, a lupa czyta jego piksele dopiero przy użyciu.
+// Na telefonie figura jest ukryta (hero.css), więc <source> podstawia pusty GIF i zdjęcie się nie pobiera.
+import { getImage } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+
+import CropMarks from '@/components/ui/CropMarks.astro';
+import Icon from '@/components/ui/Icon.astro';
+import type { Lang } from '@/i18n/routes';
+import { getUi } from '@/i18n/ui';
+
+type Hero = CollectionEntry<'home'>['data']['hero'];
+
+interface Props {
+  hero: Hero & { zdjecie: NonNullable<Hero['zdjecie']> };
+  lang: Lang;
+}
+
+const { hero, lang } = Astro.props;
+const ui = getUi(lang);
+
+// Szerokości na zapas: obecny plik ma 685 px, ostrzejszy oryginał od klienta wypełni większe warianty.
+const photo = await getImage({ src: hero.zdjecie, widths: [480, 720, 960] });
+const HIDDEN_BELOW = '(max-width: 860px)';
+const BLANK_GIF = 'data:image/gif;base64,R0lGODlhAQABAAAAACw=';
+const angles = [
+  { ink: 'cyan', label: 'C 15°' },
+  { ink: 'magenta', label: 'M 75°' },
+  { ink: 'yellow', label: 'Y 0°' },
+  { ink: 'ink', label: 'K 45°' },
+] as const;
+const DOT_CLASS = { cyan: 'bg-cyan', magenta: 'bg-magenta', yellow: 'bg-yellow', ink: 'bg-ink' };
+---
+
+<figure class="press" data-hero-photo>
+  <CropMarks />
+  <Icon name="registration" class="reg-mark l" />
+  <Icon name="registration" class="reg-mark r" />
+  <div class="photo-press" data-hero-stage>
+    <picture>
+      <source media={HIDDEN_BELOW} srcset={BLANK_GIF} />
+      <img
+        src={photo.src}
+        srcset={photo.srcSet.attribute}
+        sizes="(min-width: 1240px) 470px, calc(43vw - 61px)"
+        width={photo.attributes.width}
+        height={photo.attributes.height}
+        alt={hero.zdjecieAlt}
+        loading="eager"
+        fetchpriority="high"
+        decoding="async"
+      />
+    </picture>
+    {/* Lupa jest ozdobą dla wzroku: czytnik ekranu dostaje tylko opis zdjęcia (alt). */}
+    <canvas class="lens" width="180" height="180" aria-hidden="true" data-lens></canvas>
+    <span class="lens-tag" aria-hidden="true" data-lens-tag>
+      {ui.lensTag}
+    </span>
+    {hero.podpowiedzLupa && (
+      <span class="lens-hint" aria-hidden="true">
+        {hero.podpowiedzLupa}
+      </span>
+    )}
+  </div>
+  <figcaption class="press-meta mono">
+    {angles.map(({ ink, label }) => (
+      <span aria-hidden="true">
+        <b class={DOT_CLASS[ink]} />
+        {label}
+      </span>
+    ))}
+    {hero.zdjeciePodpis && <span>{hero.zdjeciePodpis}</span>}
+  </figcaption>
+</figure>
+
+<script>
+  import { initLens } from '@/lib/hero/lens';
+
+  const stage = document.querySelector<HTMLElement>('[data-hero-stage]');
+  if (stage) initLens(stage);
+</script>

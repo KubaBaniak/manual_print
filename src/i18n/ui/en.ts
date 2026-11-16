@@ -57,6 +57,8 @@ export const en: Dictionary = {
   formSoon: 'The quote form will appear here. Until then, email or call us.',
   articles: 'Articles',
   footerNote: 'Offset print shop in Jarocin, Poland',
+  // Etykieta lupy na zdjęciu w hero; ×4 to ZOOM z src/lib/hero/halftone.ts
+  lensTag: '×4 · CMYK halftone',
   registration: {
     toggle: 'Misregister the plates',
     tilt: 'Tilt your phone',

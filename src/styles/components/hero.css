@@ -135,7 +135,7 @@
     box-shadow:
       0 1px 0 var(--color-rule-strong),
       0 24px 50px -30px rgba(52, 46, 55, 0.45);
-    touch-action: pan-y;
+    touch-action: pan-y pinch-zoom;
 
     & img {
       display: block;

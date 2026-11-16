@@ -60,6 +60,8 @@ export const pl = {
   formSoon: 'Formularz wyceny pojawi się tutaj. Do tego czasu napisz lub zadzwoń.',
   articles: 'Artykuły',
   footerNote: 'Drukarnia offsetowa w Jarocinie',
+  // Etykieta lupy na zdjęciu w hero; ×4 to ZOOM z src/lib/hero/halftone.ts
+  lensTag: '×4 · raster CMYK',
   registration: {
     toggle: 'Rozpasuj płyty',
     tilt: 'Przechyl telefon',
