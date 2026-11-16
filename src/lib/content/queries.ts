@@ -2,6 +2,7 @@
 import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
 
 import type { Lang } from '@/i18n/routes';
+import { isExpired } from '@/lib/hero/iso-badge';
 
 import { byOrder, langOf } from './ids';
 
@@ -29,6 +30,15 @@ export async function getJobOffers(): Promise<CollectionEntry<'ofertyPracy'>[]> 
 export async function getValidCertificates(): Promise<CollectionEntry<'certyfikaty'>[]> {
   const now = new Date();
   return getCollection('certyfikaty', (entry) => !entry.data.waznyDo || entry.data.waznyDo >= now);
+}
+
+/** Certyfikat ISO 9001 do plakietki w hero; undefined, gdy brak albo wygasł (data z CMS, bez zgadywania). */
+export async function getIsoCertificate(): Promise<CollectionEntry<'certyfikaty'> | undefined> {
+  const valid = await getValidCertificates();
+  return valid.find(
+    (entry) =>
+      entry.data.nazwa.startsWith('ISO 9001') && entry.data.waznyDo && !isExpired(entry.data.waznyDo),
+  );
 }
 
 export async function getPapers(): Promise<CollectionEntry<'papiery'>[]> {

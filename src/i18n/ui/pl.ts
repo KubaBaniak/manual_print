@@ -37,6 +37,8 @@ export const pl = {
   downloads: 'Do pobrania',
   history: 'Historia',
   certificates: 'Certyfikaty',
+  certificate: 'Certyfikat',
+  accreditation: 'akredytacja',
   validUntil: 'ważny do',
   machines: 'Park maszynowy',
   jobs: 'Oferty pracy',

@@ -34,6 +34,8 @@ export const de: Dictionary = {
   downloads: 'Downloads',
   history: 'Geschichte',
   certificates: 'Zertifikate',
+  certificate: 'Zertifikat',
+  accreditation: 'Akkreditierung',
   validUntil: 'gültig bis',
   machines: 'Maschinenpark',
   jobs: 'Stellenangebote',

@@ -19,6 +19,8 @@ export const certyfikaty = collection({
     nazwa: fields.slug({ name: { label: 'Nazwa (np. „ISO 9001:2015”)' } }),
     numer: fields.text({ label: 'Numer certyfikatu' }),
     jednostka: fields.text({ label: 'Jednostka certyfikująca' }),
+    jednostkaSkrot: fields.text({ label: 'Skrót jednostki (plakietka w hero, np. „URS”)' }),
+    akredytacja: fields.text({ label: 'Akredytacja (plakietka w hero, np. „UKAS”)' }),
     zakres: localizedText('Zakres certyfikacji', { multiline: true }),
     waznyOd: fields.date({ label: 'Ważny od' }),
     waznyDo: fields.date({ label: 'Ważny do' }),

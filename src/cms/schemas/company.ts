@@ -7,6 +7,8 @@ export const certificateSchema = z.object({
   nazwa: z.string(),
   numer: optionalText,
   jednostka: optionalText,
+  jednostkaSkrot: optionalText,
+  akredytacja: optionalText,
   zakres: localizedText,
   waznyOd: z.coerce.date().nullish(),
   waznyDo: z.coerce.date().nullish(),
