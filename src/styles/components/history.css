@@ -1,0 +1,252 @@
+/* Sekcja „Historia” z makiety wariantu 6 (HomeHistory.astro, src/lib/history/history-pin.ts).
+   Domyślnie zwykła lista: jedna kolumna, od 1000px siatka. Przypięta oś pozioma włącza się samym CSS
+   (html.js, szeroki i dość wysoki ekran, ruch dozwolony), więc układ nie przeskakuje po starcie skryptu.
+   Przypięcie to position: sticky, a drogę przewijania daje .hist-spacer; skrypt tylko przesuwa listę. */
+@layer components {
+  .history {
+    background: var(--color-ink);
+    color: var(--color-on-dark);
+    padding-bottom: clamp(3.5rem, 8vw, 6rem);
+
+    & .eyebrow,
+    & .lead {
+      color: var(--color-on-dark-soft);
+    }
+    & .eyebrow .ico {
+      color: var(--color-on-dark);
+    }
+    & :focus-visible {
+      outline-color: var(--color-yellow);
+    }
+  }
+  .hist-head {
+    padding-top: clamp(3.5rem, 8vw, 6.5rem);
+
+    & .sec-head {
+      margin-bottom: clamp(1.6rem, 3vw, 2.4rem);
+    }
+  }
+  .hist-stage {
+    background: var(--color-ink);
+  }
+  .hist-spacer,
+  .hist-progress {
+    display: none;
+  }
+  .hist-track {
+    list-style: none;
+    margin: 0 auto;
+    padding: 0 var(--gutter-r) 0 var(--gutter-l);
+    max-width: var(--max);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(1rem, 2vw, 1.6rem);
+  }
+  .yr-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.8rem;
+    align-content: start;
+    min-width: 0;
+
+    & h3 {
+      display: grid;
+      gap: 0.8rem;
+      font: inherit;
+      letter-spacing: 0;
+    }
+    & .yr {
+      font: 900 clamp(2.6rem, 4vw, 3.6rem) / 0.9 var(--font-display);
+      letter-spacing: -0.04em;
+    }
+    &:last-child .yr {
+      color: var(--color-cyan);
+    }
+    & .who {
+      font: 600 0.7rem var(--font-mono);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-cyan);
+    }
+    & p {
+      color: var(--color-on-dark-soft);
+      font-size: 0.95rem;
+      max-width: 34ch;
+    }
+    & .pic,
+    & .hist-plate {
+      margin: 0;
+      aspect-ratio: 16 / 7;
+      border: 6px solid #edebe6;
+      box-shadow: 0 18px 40px -22px rgb(0 0 0 / 0.8);
+      transform: rotate(var(--r, 0deg));
+      transition: transform 0.4s;
+    }
+    & .pic {
+      position: relative;
+      overflow: hidden;
+
+      & img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      & figcaption {
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        font: 400 0.6rem var(--font-mono);
+        background: rgb(30 26 32 / 0.75);
+        color: #edebe6;
+        padding: 0.25rem 0.45rem;
+      }
+    }
+    &:hover .pic,
+    &:hover .hist-plate {
+      transform: rotate(0deg) scale(1.02);
+    }
+  }
+  .hist-plate {
+    background: var(--color-cyan);
+    color: var(--color-ink);
+    display: grid;
+    place-items: center;
+    text-align: center;
+    padding: 0.5rem;
+    /* Napis skaluje się z szerokością tabliczki, więc mieści się w każdym układzie i przy powiększonym tekście. */
+    container-type: inline-size;
+
+    & b {
+      font: 900 clamp(1rem, 9cqw, 2.4rem) / 1 var(--font-display);
+      letter-spacing: -0.03em;
+      overflow-wrap: anywhere;
+    }
+  }
+  .hist-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+    padding-top: clamp(2.5rem, 5vw, 3.5rem);
+  }
+
+  @media (min-width: 1000px) {
+    .hist-head {
+      padding-top: 2.2rem;
+    }
+    .hist-track {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      row-gap: 2.4rem;
+    }
+    .yr-card .yr {
+      font-size: clamp(2.2rem, 3.2vw, 3rem);
+    }
+  }
+
+  /* Wejście kart w układzie pionowym (makieta: y 40, opacity 0); klasy ustawia history-pin.ts. */
+  @media (max-width: 999px) and (prefers-reduced-motion: no-preference) {
+    .hist-track.is-reveal .yr-card {
+      transition:
+        opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+
+      &:not(.in) {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+    }
+  }
+
+  /* Oś pozioma, przypięta pod nagłówkiem. Ten sam warunek ma PIN_QUERY w history-pin.ts. */
+  @media (min-width: 1000px) and (min-height: 640px) and (prefers-reduced-motion: no-preference) {
+    .js .history:not(.is-unpinned) {
+      --hist-card: clamp(280px, 30vw, 430px);
+      --hist-gap: clamp(1rem, 2vw, 1.6rem);
+      --hist-pad: max(var(--gutter-l), calc((100vw - var(--max)) / 2 + 16px));
+
+      & .hist-stage {
+        position: sticky;
+        top: calc(env(safe-area-inset-top, 0px) + var(--header-h));
+        overflow: hidden;
+      }
+      & .hist-track {
+        display: flex;
+        width: max-content;
+        max-width: none;
+        margin: 0;
+        gap: var(--hist-gap);
+        padding-left: var(--hist-pad);
+        will-change: transform;
+      }
+      & .yr-card {
+        width: var(--hist-card);
+        flex: none;
+      }
+      & .hist-progress {
+        display: block;
+        height: 2px;
+        background: var(--color-dark-rule);
+        margin-top: 2.2rem;
+        position: relative;
+
+        & i {
+          position: absolute;
+          inset: 0;
+          background: var(--color-cyan);
+          transform-origin: 0 50%;
+          transform: scaleX(0);
+        }
+      }
+      /* Droga przewijania = szerokość listy minus okno (+32px oddechu za ostatnią kartą, jak w makiecie). */
+      & .hist-spacer {
+        display: block;
+        height: max(
+          0px,
+          calc(
+            var(--hist-pad) + var(--hist-n) * var(--hist-card) + (var(--hist-n) - 1) * var(--hist-gap) +
+              var(--gutter-r) - 100vw + 32px
+          )
+        );
+      }
+    }
+  }
+
+  /* Niski ekran (laptop): ciaśniejsza scena, żeby cała mieściła się pod nagłówkiem i mogła zostać przypięta. */
+  @media (min-width: 1000px) and (min-height: 640px) and (max-height: 859px) and (prefers-reduced-motion: no-preference) {
+    .js .history:not(.is-unpinned) {
+      --hist-card: clamp(260px, 24vw, 340px);
+
+      & .hist-head {
+        padding-top: 1.2rem;
+      }
+      & .sec-head {
+        margin-bottom: 1.2rem;
+        row-gap: 0.7rem;
+      }
+      & h2 {
+        font-size: clamp(1.5rem, 2.6vw, 2rem);
+      }
+      & .lead {
+        font-size: 1rem;
+      }
+      & .yr-card {
+        gap: 0.6rem;
+      }
+      & .yr-card .yr {
+        font-size: 2rem;
+      }
+      & .hist-progress {
+        margin-top: 1.4rem;
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .yr-card .pic,
+    .yr-card .hist-plate {
+      transition: none;
+    }
+  }
+}

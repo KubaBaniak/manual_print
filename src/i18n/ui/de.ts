@@ -41,6 +41,7 @@ export const de: Dictionary = {
   filePrepFull: 'Vollständige Anleitung zur Dateivorbereitung',
   downloads: 'Downloads',
   history: 'Geschichte',
+  archivePhoto: 'Archivfoto',
   certificates: 'Zertifikate',
   certificate: 'Zertifikat',
   accreditation: 'Akkreditierung',

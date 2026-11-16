@@ -1,0 +1,94 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+
+import SectionHead from '@/components/ui/SectionHead.astro';
+import type { Lang } from '@/i18n/routes';
+import { getUi, localize } from '@/i18n/ui';
+import { getHistory } from '@/lib/content/queries';
+
+interface Props {
+  section: CollectionEntry<'home'>['data']['historia'];
+  lang: Lang;
+}
+
+/** Zdjęcia sprzed tego roku dostają podpis „Zdjęcie archiwalne” (w makiecie: karty do 2001 r.). */
+const ARCHIVE_BEFORE = 2010;
+/** Lekki obrót odbitek, na przemian w lewo i w prawo (makieta: --r od -1.2deg do 1deg). */
+const TILTS = [-1.2, 0.8, -0.8, 1, -1, 0.6, -0.6, 1];
+
+const { section, lang } = Astro.props;
+const ui = getUi(lang);
+const history = await getHistory();
+---
+
+{history.length > 0 && (
+  <section
+    class="history on-dark"
+    id="historia"
+    aria-labelledby="historia-t"
+    style={`--hist-n:${history.length}`}
+    data-history
+  >
+    <div class="hist-pin" data-history-pin>
+      <div class="hist-stage" data-history-stage>
+        <div class="wrap hist-head">
+          <SectionHead
+            eyebrow={section.nadtytul || ui.history}
+            icon="rollers"
+            title={section.naglowek || ui.history}
+            titleId="historia-t"
+            lead={section.lead}
+          />
+        </div>
+        <ol class="hist-track" data-history-track>
+          {history.map(({ data: item }, index) => {
+            const title = localize(item.tytul, lang);
+            return (
+              <li class="yr-card" style={`--r:${TILTS[index % TILTS.length]}deg`}>
+                {item.zdjecie ? (
+                  <figure class="pic">
+                    <Image
+                      src={item.zdjecie}
+                      alt={`${title}, ${item.rok}`}
+                      widths={[360, 480, 720, 960]}
+                      sizes="(min-width: 1000px) min(30vw, 430px), 100vw"
+                      loading="lazy"
+                    />
+                    {item.rok < ARCHIVE_BEFORE && <figcaption>{ui.archivePhoto}</figcaption>}
+                  </figure>
+                ) : (
+                  <div class="hist-plate" aria-hidden="true">
+                    <b>{title}</b>
+                  </div>
+                )}
+                <h3>
+                  <span class="yr">{item.rok}</span>
+                  <span class="who">{title}</span>
+                </h3>
+                <p>{localize(item.opis, lang)}</p>
+              </li>
+            );
+          })}
+        </ol>
+        <div class="wrap">
+          <div class="hist-progress" aria-hidden="true">
+            <i data-history-bar />
+          </div>
+        </div>
+      </div>
+      <div class="hist-spacer" aria-hidden="true" />
+    </div>
+    {Astro.slots.has('default') && (
+      <div class="wrap hist-foot">
+        <slot />
+      </div>
+    )}
+  </section>
+)}
+
+<script>
+  import { initHistoryPin } from '@/lib/history/history-pin';
+
+  initHistoryPin();
+</script>

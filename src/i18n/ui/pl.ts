@@ -44,6 +44,7 @@ export const pl = {
   filePrepFull: 'Pełna instrukcja przygotowania plików',
   downloads: 'Do pobrania',
   history: 'Historia',
+  archivePhoto: 'Zdjęcie archiwalne',
   certificates: 'Certyfikaty',
   certificate: 'Certyfikat',
   accreditation: 'akredytacja',

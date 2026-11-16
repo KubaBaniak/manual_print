@@ -41,6 +41,7 @@ export const en: Dictionary = {
   filePrepFull: 'Full file preparation guide',
   downloads: 'Downloads',
   history: 'History',
+  archivePhoto: 'Archival photo',
   certificates: 'Certificates',
   certificate: 'Certificate',
   accreditation: 'accreditation',

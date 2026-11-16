@@ -5,6 +5,7 @@ import CareersSection from '@/components/sections/CareersSection.astro';
 import FeatureCards from '@/components/sections/FeatureCards.astro';
 import FilePrepSection from '@/components/sections/FilePrepSection.astro';
 import HomeHero from '@/components/sections/HomeHero.astro';
+import HomeHistory from '@/components/sections/HomeHistory.astro';
 import IsoSection from '@/components/sections/IsoSection.astro';
 import OfferSection from '@/components/sections/OfferSection.astro';
 import PaperSwatches from '@/components/sections/PaperSwatches.astro';
@@ -71,6 +72,7 @@ const filePrepPage = (await getEntry('przygotowanie', `${lang}/przygotowanie-pli
   {data && <VideoSection video={data.film} lang={lang} />}
 
   {data && <IsoSection iso={data.iso} certificate={certificate} lang={lang} />}
+  {data && <HomeHistory section={data.historia} lang={lang} />}
   {data && <CareersSection careers={data.kariera} offers={jobOffers} lang={lang} />}
   {data && <QuoteSection quote={data.wycena} company={company} lang={lang} />}
 </BaseLayout>
