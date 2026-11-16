@@ -1,0 +1,78 @@
+import { FALLBACK_OFFSET, isPlainClick, resolveAnchorId, scrollDuration } from '@/lib/motion/anchor-logic';
+
+/** Wysokość przyklejonego nagłówka; nagłówek niesticky nie zasłania celu, więc daje 0. */
+function headerOffset(): number {
+  const header = document.querySelector<HTMLElement>('.site-head, header');
+  if (!header) return FALLBACK_OFFSET;
+  const position = getComputedStyle(header).position;
+  return position === 'sticky' || position === 'fixed' ? Math.round(header.offsetHeight) : 0;
+}
+
+function applyScrollPadding(): void {
+  document.documentElement.style.scrollPaddingTop = `${headerOffset()}px`;
+}
+
+function focusTarget(target: HTMLElement): void {
+  if (!target.hasAttribute('tabindex') && !target.matches('a[href], button, input, select, textarea')) {
+    target.setAttribute('tabindex', '-1');
+  }
+  target.focus({ preventScroll: true });
+}
+
+function finish(target: HTMLElement, hash: string): void {
+  if (location.hash !== hash) history.pushState(null, '', hash);
+  focusTarget(target);
+}
+
+async function animateTo(target: HTMLElement, offset: number): Promise<void> {
+  const [{ gsap }, { ScrollToPlugin }] = await Promise.all([import('gsap'), import('gsap/ScrollToPlugin')]);
+  gsap.registerPlugin(ScrollToPlugin);
+  const distance = target.getBoundingClientRect().top - offset;
+  await new Promise<void>((resolve) => {
+    gsap.to(window, {
+      scrollTo: { y: target, offsetY: offset, autoKill: true },
+      duration: scrollDuration(distance),
+      ease: 'power3.inOut',
+      overwrite: true,
+      onComplete: resolve,
+      onInterrupt: resolve,
+    });
+  });
+}
+
+async function scrollToTarget(target: HTMLElement, hash: string): Promise<void> {
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduced) {
+    applyScrollPadding();
+    target.scrollIntoView();
+  } else {
+    await animateTo(target, headerOffset());
+  }
+  finish(target, hash);
+}
+
+function onClick(event: MouseEvent): void {
+  if (!isPlainClick(event) || !(event.target instanceof Element)) return;
+  const anchor = event.target.closest<HTMLAnchorElement>('a[href]');
+  if (!anchor) return;
+  const id = resolveAnchorId(
+    {
+      href: anchor.href,
+      hasSkipAttribute: anchor.hasAttribute('data-no-scroll') || anchor.hasAttribute('data-quick'),
+      target: anchor.getAttribute('target'),
+      download: anchor.hasAttribute('download'),
+    },
+    location,
+  );
+  const target = id === null ? null : document.getElementById(id);
+  if (!target) return;
+  event.preventDefault();
+  void scrollToTarget(target, `#${encodeURIComponent(id ?? '')}`);
+}
+
+/** Płynne przewijanie do #kotwic. GSAP ładuje się dopiero przy pierwszym kwalifikującym się kliknięciu. */
+export function initAnchorScroll(): void {
+  applyScrollPadding();
+  window.addEventListener('resize', applyScrollPadding);
+  document.addEventListener('click', onClick);
+}

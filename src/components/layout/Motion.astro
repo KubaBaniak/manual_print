@@ -16,4 +16,7 @@
   }
 
   void loadMotion();
+
+  // Kotwice działają na każdej stronie, niezależnie od [data-a]; sam moduł nie importuje GSAP-a.
+  void import('@/lib/motion/anchor-scroll').then(({ initAnchorScroll }) => initAnchorScroll());
 </script>
