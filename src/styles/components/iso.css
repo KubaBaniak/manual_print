@@ -1,0 +1,190 @@
+/* Sekcja ISO z makiety wariantu 6 (IsoSection.astro). */
+@layer components {
+  .iso-band {
+    position: relative;
+    overflow: hidden;
+    background: var(--color-ink);
+    color: var(--color-on-dark);
+
+    & .eyebrow,
+    & .lead {
+      color: var(--color-on-dark-soft);
+    }
+  }
+  .iso-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: center;
+
+    &.iso-solo {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    @media (max-width: 860px) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .iso-copy {
+    display: grid;
+    gap: 1.4rem;
+    min-width: 0;
+
+    & .sec-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.4rem;
+      margin: 0;
+    }
+    & h2 {
+      font-size: clamp(2rem, 4.5vw, 3.6rem);
+      overflow-wrap: anywhere;
+    }
+    & h2 span {
+      color: var(--color-cyan);
+    }
+  }
+  .iso-points {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.7rem;
+
+    & li {
+      display: grid;
+      grid-template-columns: 1.4rem minmax(0, 1fr);
+      gap: 0.6rem;
+      color: var(--color-on-dark);
+    }
+    & li::before {
+      content: '';
+      width: 0.7rem;
+      height: 0.7rem;
+      background: var(--color-cyan);
+      margin-top: 0.45rem;
+    }
+  }
+  .cert {
+    position: relative;
+    padding: 28px;
+    min-width: 0;
+
+    &[hidden] {
+      display: none;
+    }
+    & .crop {
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      border-color: var(--color-on-dark);
+    }
+    & .crop.tl {
+      top: 0;
+      left: 0;
+      border-right: 1px solid;
+      border-bottom: 1px solid;
+    }
+    & .crop.tr {
+      top: 0;
+      right: 0;
+      border-left: 1px solid;
+      border-bottom: 1px solid;
+    }
+    & .crop.bl {
+      bottom: 0;
+      left: 0;
+      border-right: 1px solid;
+      border-top: 1px solid;
+    }
+    & .crop.br {
+      bottom: 0;
+      right: 0;
+      border-left: 1px solid;
+      border-top: 1px solid;
+    }
+    @media (max-width: 640px) {
+      padding: 18px;
+    }
+  }
+  .cert-in {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    padding: clamp(1.4rem, 3vw, 2.2rem);
+    display: grid;
+    gap: 1.1rem;
+    position: relative;
+  }
+  .cert-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    align-items: flex-start;
+
+    & .mono {
+      color: var(--color-ink-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+    @media (max-width: 640px) {
+      flex-wrap: wrap;
+    }
+  }
+  .cert-id {
+    display: grid;
+    gap: 0.6rem;
+    min-width: 0;
+    max-width: 100%;
+
+    & .mono {
+      overflow-wrap: anywhere;
+    }
+  }
+  .seal {
+    width: 96px;
+    height: 96px;
+    flex: none;
+
+    @media (max-width: 640px) {
+      width: 64px;
+      height: 64px;
+    }
+  }
+  .cert-big {
+    font: 900 clamp(2.2rem, 4.5vw, 3.4rem) / 1 var(--font-display);
+    letter-spacing: -0.03em;
+
+    @media (max-width: 640px) {
+      font-size: 1.8rem;
+      overflow-wrap: anywhere;
+    }
+  }
+  .validity {
+    display: grid;
+    gap: 0.4rem;
+
+    & .bar {
+      height: 10px;
+      background: var(--color-rule);
+      position: relative;
+      overflow: hidden;
+    }
+    & .bar i {
+      position: absolute;
+      inset: 0;
+      background: var(--color-cyan);
+      transform-origin: 0 50%;
+      transform: scaleX(var(--v, 0.5));
+    }
+    & .ends {
+      display: flex;
+      justify-content: space-between;
+      font: 400 0.7rem var(--font-mono);
+      color: var(--color-ink-soft);
+
+      @media (max-width: 640px) {
+        flex-wrap: wrap;
+        gap: 0.3rem 1rem;
+      }
+    }
+  }
+}

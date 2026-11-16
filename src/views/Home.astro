@@ -2,10 +2,10 @@
 import { getEntry } from 'astro:content';
 
 import CareersSection from '@/components/sections/CareersSection.astro';
-import CertificateNote from '@/components/sections/CertificateNote.astro';
 import FeatureCards from '@/components/sections/FeatureCards.astro';
 import FilePrepSection from '@/components/sections/FilePrepSection.astro';
 import HomeHero from '@/components/sections/HomeHero.astro';
+import IsoSection from '@/components/sections/IsoSection.astro';
 import OfferSection from '@/components/sections/OfferSection.astro';
 import PaperSwatches from '@/components/sections/PaperSwatches.astro';
 import PortfolioShowcase from '@/components/sections/PortfolioShowcase.astro';
@@ -70,13 +70,9 @@ const filePrepPage = (await getEntry('przygotowanie', `${lang}/przygotowanie-pli
 
   <div class="mx-auto w-full max-w-6xl px-4 py-10">
     {data && <VideoSection video={data.film} lang={lang} />}
-    {certificate && (
-      <section class="mt-16">
-        <CertificateNote certificate={certificate} lang={lang} headingLevel="h2" />
-      </section>
-    )}
   </div>
 
+  {data && <IsoSection iso={data.iso} certificate={certificate} lang={lang} />}
   {data && <CareersSection careers={data.kariera} offers={jobOffers} lang={lang} />}
   {data && <QuoteSection quote={data.wycena} company={company} lang={lang} />}
 </BaseLayout>
