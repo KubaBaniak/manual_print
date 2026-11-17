@@ -93,6 +93,14 @@
       }
     }
   }
+  /* Honeypot (parts/Honeypot.tsx): poza ekranem, niedostępny dla czytników (aria-hidden) i klawiatury. */
+  .form-trap {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
   /* Widżet Turnstile (miejsce zarezerwowane tylko, gdy coś w nim jest). */
   .turnstile-box:not(:empty) {
     margin-top: 0.8rem;

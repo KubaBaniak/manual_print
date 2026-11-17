@@ -57,6 +57,7 @@ export const formsEn: FormsDictionary = {
   },
   quote: {
     progress: 'Form progress',
+    noJs: 'The quote form needs JavaScript. Send your specification by e-mail or give us a call: contact details are in this section.',
     steps: { product: 'Product', spec: 'Specification', contact: 'Contact', sent: 'Sent' },
     stepCount: 'Step {n} of 3',
     remaining: { two: '2 steps left', one: '1 step left', last: 'last step' },
@@ -76,9 +77,7 @@ export const formsEn: FormsDictionary = {
     notes: 'Notes',
     notesPlaceholder: 'E.g. Pantone colours, company imprint, delivery method',
     file: 'File or specification (optional)',
-    fileHint: 'Print-ready PDF or a project file, up to 50 MB',
-    fileTooLarge: 'The file is too large (50 MB maximum).',
-    fileBadType: 'Allowed formats: PDF, ZIP, AI, INDD, JPG, PNG.',
+    fileHint: 'Print-ready PDF or a project file, up to 20 MB',
     consent:
       'I agree to the processing of my data in order to prepare a quote. The data controller is Manual Print Sp. z o.o. Details in the {link}.',
     back: '← Back',
@@ -92,6 +91,8 @@ export const formsEn: FormsDictionary = {
       contact: 'We will send the quote as soon as we can.',
     },
     errors: {
+      'plik.file.type': 'Allowed file formats: PDF, ZIP, AI, INDD, JPG, PNG.',
+      'plik.file.too_large': 'The file is too large (20 MB maximum). Please send a larger file by e-mail.',
       'naklad.spec.number': 'Enter a print run greater than zero.',
       'mail.invalid': 'Enter a valid e-mail so that we can send the quote.',
     },

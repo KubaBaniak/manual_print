@@ -1,12 +1,14 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 
+import { QuoteForm } from '@/components/islands/QuoteForm';
 import Button from '@/components/ui/Button.astro';
 import Eyebrow from '@/components/ui/Eyebrow.astro';
 import { url, type Lang } from '@/i18n/routes';
 import { getUi, localize } from '@/i18n/ui';
 import type { Company } from '@/lib/content/queries';
 import { telHref } from '@/lib/format';
+import { TURNSTILE_TEST_SITE_KEY } from '@/lib/forms/client/turnstile-client';
 
 interface Props {
   quote: CollectionEntry<'home'>['data']['wycena'];
@@ -17,6 +19,10 @@ interface Props {
 const { quote, company, lang } = Astro.props;
 const ui = getUi(lang);
 const hours = company ? localize(company.godziny, lang) : '';
+const { quote: quoteCopy, errors, api, privacyLink, turnstileLabel } = ui.forms;
+// Klucz strony Turnstile jest publiczny, ale wpada do HTML przy buildzie (patrz .dev.vars.example).
+const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || TURNSTILE_TEST_SITE_KEY;
+const formCopy = { quote: quoteCopy, errors, api, privacyLink, turnstileLabel };
 ---
 
 <section class="sec" id="wycena" aria-labelledby="wycena-t">
@@ -39,17 +45,26 @@ const hours = company ? localize(company.godziny, lang) : '';
       </div>
     </div>
     <div class="quote-grid">
-      {/* Miejsce na wieloetapowy formularz (zadanie 3.x): wyspa React zastąpi zawartość.
-          Przyciski oferty niosą data-product do wstępnego wyboru produktu (zadanie 3.11). */}
-      <div class="qform" data-quote-form-slot>
-        <p class="qform-note">{ui.formSoon}</p>
+      {/* Bez JS formularz jest ukryty (@media (scripting: none)), a zamiast niego jest ta notka. */}
+      <div class="qform qform-nojs">
+        <p class="qform-note">{quoteCopy.noJs}</p>
       </div>
-      {company && (
-        <aside class="ticket-wrap" aria-label={ui.quoteContactPrompt}>
-          <span class="crop tl" aria-hidden="true" />
-          <span class="crop tr" aria-hidden="true" />
-          <span class="crop bl" aria-hidden="true" />
-          <span class="crop br" aria-hidden="true" />
+      <QuoteForm
+        client:visible
+        lang={lang}
+        siteKey={siteKey}
+        copy={formCopy}
+        privacyHref={url(lang, 'privacy')}
+        labelledBy="wycena-t"
+      />
+      <aside class="ticket-wrap" aria-label={ui.quoteContactPrompt}>
+        <span class="crop tl" aria-hidden="true" />
+        <span class="crop tr" aria-hidden="true" />
+        <span class="crop bl" aria-hidden="true" />
+        <span class="crop br" aria-hidden="true" />
+        {/* Karta zlecenia (wyspa wyceny wstawia ją portalem po hydracji). */}
+        <div data-quote-ticket-slot />
+        {company && (
           <div class="contact-mini">
             <span class="mono">{ui.quoteContactPrompt}</span>
             <a href={`mailto:${company.email}`}>{company.email}</a>
@@ -71,8 +86,15 @@ const hours = company ? localize(company.godziny, lang) : '';
               {company.drukarnia.ulica}, {company.drukarnia.kodMiasto}
             </p>
           </div>
-        </aside>
-      )}
+        )}
+      </aside>
     </div>
   </div>
 </section>
+
+<script>
+  // Przyciski „Wycena …” (data-product) działają, zanim wyspa formularza się zhydruje (client:visible).
+  import { listenProductLinks } from '@/lib/forms/client/product-link';
+
+  listenProductLinks();
+</script>

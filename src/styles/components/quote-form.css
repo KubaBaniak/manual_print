@@ -1,0 +1,412 @@
+/* Formularz wyceny (wyspa QuoteForm.tsx) 1:1 z makiety wariantu 6: kroki, pasek C → M → Y → K, karty produktów,
+   nawigacja, stan „wysłane” i karta zlecenia. Siatka sekcji i ramka .qform są w quote.css, pola w forms.css. */
+@layer components {
+  .qform {
+    /* Wjazd kroku (translateX) nie może poszerzać strony. */
+    overflow-x: clip;
+
+    & fieldset {
+      border: 0;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 0.9rem;
+      min-width: 0;
+    }
+    & [hidden] {
+      display: none !important;
+    }
+    & .step legend {
+      font: 700 clamp(1.2rem, 2.2vw, 1.5rem) / 1.2 var(--font-display);
+      letter-spacing: -0.01em;
+      color: var(--color-ink);
+      margin-bottom: 1rem;
+      padding: 0;
+      outline: none;
+    }
+  }
+
+  /* Bez JS: zamiast niedziałającego formularza notka (dane kontaktowe są w bocznej kolumnie). */
+  .qform-nojs {
+    display: none;
+  }
+  @media (scripting: none) {
+    .qform-nojs {
+      display: grid;
+    }
+    .qform:not(.qform-nojs) {
+      display: none;
+    }
+  }
+
+  /* Wjazd kroku z kierunku nawigacji (w makiecie GSAP: 28 px, 0.45 s, power3.out); bez animacji przy
+     ograniczonym ruchu. Animacja startuje, gdy krok przestaje być display:none. */
+  @media (prefers-reduced-motion: no-preference) {
+    .qform[data-dir='1'] .step:not([hidden]) {
+      animation: qform-step-next 0.45s cubic-bezier(0.215, 0.61, 0.355, 1);
+    }
+    .qform[data-dir='-1'] .step:not([hidden]) {
+      animation: qform-step-back 0.45s cubic-bezier(0.215, 0.61, 0.355, 1);
+    }
+  }
+  @keyframes qform-step-next {
+    from {
+      opacity: 0;
+      transform: translateX(28px);
+    }
+  }
+  @keyframes qform-step-back {
+    from {
+      opacity: 0;
+      transform: translateX(-28px);
+    }
+  }
+
+  /* Karty produktów (radio) */
+  .prod {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.5rem;
+
+    @media (max-width: 1060px) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    @media (max-width: 640px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    & input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+    & label {
+      border: 1.5px solid var(--color-rule-strong);
+      padding: 0.8rem 0.6rem;
+      display: grid;
+      gap: 0.45rem;
+      justify-items: start;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.88rem;
+      line-height: 1.25;
+      overflow-wrap: anywhere;
+      transition:
+        border-color 0.2s,
+        background 0.2s;
+    }
+    & label:hover {
+      border-color: var(--color-ink);
+    }
+    & input:checked + label {
+      border-color: var(--color-ink);
+      background: var(--color-cyan-tint);
+      box-shadow: inset 0 0 0 1px var(--color-ink);
+    }
+    & input:focus-visible + label {
+      outline: 2px solid var(--color-magenta);
+      outline-offset: 2px;
+    }
+  }
+
+  .q-hint {
+    color: var(--color-ink-soft);
+    margin: 0;
+  }
+
+  .file {
+    /* Bez tego element siatki .f bierze wewnętrzną szerokość pola pliku i wystaje na wąskich ekranach. */
+    min-width: 0;
+    border: 1.5px dashed var(--color-rule-strong);
+    padding: 1rem;
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    flex-wrap: wrap;
+    background: var(--color-paper);
+
+    & input {
+      font: 400 0.85rem var(--font-body);
+      max-width: 100%;
+      min-width: 0;
+    }
+    /* Pole pliku dziedziczy wygląd .f input; w ramce .file ma być gołe jak w makiecie. */
+    .f & input {
+      border: 0;
+      padding: 0;
+      background: none;
+      width: auto;
+    }
+    .f & input:focus-visible {
+      outline: 2px solid var(--color-magenta);
+      outline-offset: 4px;
+    }
+    .f & input[aria-invalid='true'] {
+      outline: 2px solid var(--color-magenta-deep);
+      outline-offset: 4px;
+    }
+    @media (pointer: coarse) {
+      & input {
+        min-height: 44px;
+      }
+    }
+  }
+
+  /* Postęp CMYK: C = produkt, M = specyfikacja, Y = kontakt, K = wysłane */
+  .steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    align-items: end;
+
+    & .sc {
+      --col: var(--color-cyan);
+    }
+    & .sm {
+      --col: var(--color-magenta);
+    }
+    & .sy {
+      --col: var(--color-yellow);
+    }
+    & .sk {
+      --col: var(--color-ink);
+    }
+    & li {
+      display: grid;
+      gap: 0.45rem;
+      min-width: 0;
+    }
+    & i {
+      display: block;
+      height: 10px;
+      background: var(--color-rule);
+      position: relative;
+      overflow: hidden;
+    }
+    & i::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--col);
+      transform: scaleX(0);
+      transform-origin: 0 50%;
+      transition: transform 0.6s cubic-bezier(0.6, 0, 0.2, 1);
+    }
+    & .current i {
+      height: 12px;
+    }
+    & .current i::after {
+      transform: scaleX(0.35);
+    }
+    & .done i::after {
+      transform: scaleX(1);
+    }
+    & span {
+      font: 600 0.66rem var(--font-mono);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-ink-soft);
+      display: flex;
+      gap: 0.4rem;
+      align-items: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    & span b {
+      display: inline-grid;
+      place-items: center;
+      width: 1.3rem;
+      height: 1.3rem;
+      background: var(--col);
+      color: var(--color-ink);
+      font-weight: 700;
+      flex: none;
+      transition:
+        width 0.3s,
+        height 0.3s,
+        font-size 0.3s;
+    }
+    & .sk span b {
+      color: var(--color-paper);
+    }
+    & :is(.current, .done) span {
+      color: var(--color-ink);
+    }
+    & .current span {
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    & .current span b {
+      width: 1.6rem;
+      height: 1.6rem;
+      font-size: 0.85rem;
+    }
+    & .done span b {
+      font-size: 0;
+    }
+    & .done span b::after {
+      content: '';
+      width: 12px;
+      height: 12px;
+      background: currentColor;
+      mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'><path d='M2 6.2l2.6 2.6L10 3.4' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>")
+        center / contain no-repeat;
+    }
+  }
+  .step-count {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    color: var(--color-ink-soft);
+    margin: -0.4rem 0 0;
+  }
+
+  /* Nawigacja kroków i linia statusu */
+  .form-nav {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    border-top: 1px solid var(--color-rule);
+    padding-top: 1.2rem;
+
+    & .btn:disabled {
+      cursor: progress;
+      opacity: 0.7;
+    }
+  }
+  .back {
+    background: none;
+    border: 0;
+    padding: 0.5rem 0;
+    font: 600 0.95rem var(--font-body);
+    color: var(--color-ink);
+    cursor: pointer;
+
+    &:hover {
+      text-decoration: underline;
+    }
+    @media (pointer: coarse) {
+      min-height: 44px;
+    }
+  }
+  /* Tusz, nie magenta (za mały kontrast jako kolor tekstu); błąd oznacza magentowy znacznik jak w .qc-status. */
+  .qform .status {
+    flex: 1;
+    min-width: 12rem;
+    margin: 0;
+    font: 400 0.8rem var(--font-mono);
+    color: var(--color-ink-soft);
+
+    &[data-state='error'] {
+      color: var(--color-ink);
+      padding-left: 0.6rem;
+      border-left: 3px solid var(--color-magenta);
+    }
+  }
+
+  /* Wysłane: płyta K */
+  .sent {
+    display: grid;
+    gap: 1rem;
+    justify-items: start;
+    padding: 0.5rem 0;
+
+    & .plate-k {
+      width: 64px;
+      height: 64px;
+      background: var(--color-ink);
+      color: var(--color-paper);
+      display: grid;
+      place-items: center;
+    }
+    & .plate-k svg {
+      width: 30px;
+      height: 30px;
+    }
+    & h3 {
+      font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+      margin: 0;
+      outline: none;
+    }
+    & p {
+      color: var(--color-ink-soft);
+      max-width: 52ch;
+      margin: 0;
+      overflow-wrap: anywhere;
+    }
+    & strong {
+      color: var(--color-ink);
+    }
+  }
+
+  /* Karta zlecenia (portal w bocznej kolumnie) */
+  .ticket {
+    background: var(--color-paper);
+    border: 1px solid var(--color-rule-strong);
+    padding: 1.3rem;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    display: grid;
+    gap: 0.2rem;
+
+    & h3 {
+      font: 700 1rem var(--font-display);
+      margin: 0 0 0.5rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    & h3 small {
+      font: 400 0.68rem var(--font-mono);
+      color: var(--color-ink-soft);
+    }
+    & .row {
+      display: grid;
+      grid-template-columns: 7.5rem minmax(0, 1fr);
+      gap: 0.6rem;
+      padding: 0.42rem 0;
+      border-bottom: 1px dashed var(--color-rule-strong);
+    }
+    & .row span:first-child {
+      color: var(--color-ink-soft);
+    }
+    & .row span:last-child {
+      overflow-wrap: anywhere;
+    }
+    & .need {
+      margin: 0.8rem 0 0;
+      color: var(--color-ink-soft);
+      line-height: 1.5;
+    }
+  }
+  [data-quote-ticket-slot]:empty {
+    display: none;
+  }
+  [data-quote-ticket-slot]:not(:empty) + .contact-mini {
+    margin-top: 1.2rem;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .ticket .row.flash span:last-child {
+      animation: ticket-flash 0.6s;
+    }
+  }
+  @keyframes ticket-flash {
+    from {
+      background: var(--color-yellow);
+    }
+    to {
+      background: transparent;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .steps i::after,
+    .steps span b {
+      transition: none;
+    }
+  }
+}

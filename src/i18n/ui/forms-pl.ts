@@ -59,6 +59,7 @@ export const formsPl = {
   },
   quote: {
     progress: 'Postęp formularza',
+    noJs: 'Formularz wyceny działa z włączonym JavaScriptem. Specyfikację wyślij mailem albo zadzwoń: dane kontaktowe są w tej sekcji.',
     steps: { product: 'Produkt', spec: 'Specyfikacja', contact: 'Kontakt', sent: 'Wysłane' },
     stepCount: 'Krok {n} z 3',
     remaining: { two: 'zostały 2 kroki', one: 'został 1 krok', last: 'ostatni krok' },
@@ -78,9 +79,7 @@ export const formsPl = {
     notes: 'Uwagi',
     notesPlaceholder: 'Np. kolory Pantone, nadruk firmowy, sposób dostawy',
     file: 'Plik lub specyfikacja (opcjonalnie)',
-    fileHint: 'PDF do druku lub projekt, do 50 MB',
-    fileTooLarge: 'Plik jest za duży (maksymalnie 50 MB).',
-    fileBadType: 'Dozwolone formaty: PDF, ZIP, AI, INDD, JPG, PNG.',
+    fileHint: 'PDF do druku lub projekt, do 20 MB',
     consent:
       'Zgadzam się na przetwarzanie danych w celu przygotowania wyceny. Administratorem danych jest Manual Print Sp. z o.o. Szczegóły w {link}.',
     back: '← Wstecz',
@@ -94,6 +93,8 @@ export const formsPl = {
       contact: 'Odpowiadamy z wyceną najszybciej, jak to możliwe.',
     },
     errors: {
+      'plik.file.type': 'Dozwolone formaty pliku: PDF, ZIP, AI, INDD, JPG, PNG.',
+      'plik.file.too_large': 'Plik jest za duży (maksymalnie 20 MB). Większy plik wyślij mailem.',
       'naklad.spec.number': 'Podaj nakład większy od zera.',
       'mail.invalid': 'Podaj poprawny e-mail, żebyśmy mogli odesłać wycenę.',
     },

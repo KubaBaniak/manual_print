@@ -1,4 +1,4 @@
-/* Sekcja wyceny z makiety wariantu 6 (QuoteSection.astro); formularz dojdzie w fazie 3. */
+/* Sekcja wyceny z makiety wariantu 6 (QuoteSection.astro); formularz (wyspa) w quote-form.css. */
 @layer components {
   .alt-route {
     display: flex;

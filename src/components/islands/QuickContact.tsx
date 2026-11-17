@@ -2,6 +2,7 @@
 // Markup i klasy 1:1 z makiety wariantu 6 (.qc*); bez JS `[data-quick]` to zwykły link do strony kontaktu.
 import { useEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
 
+import { Honeypot } from '@/components/islands/parts/Honeypot';
 import { TurnstileBox } from '@/components/islands/parts/TurnstileBox';
 import { useTurnstile } from '@/components/islands/parts/use-turnstile';
 import { ContactFields } from '@/components/islands/quick-contact/ContactFields';
@@ -84,14 +85,6 @@ function SentNote({ copy, mail, noteRef }: SentNoteProps): ReactNode {
       <p>
         <strong>{copy.quick.sentTitle}</strong> {formatMessage(copy.quick.sentText, { mail })}
       </p>
-    </div>
-  );
-}
-
-function Honeypot(): ReactNode {
-  return (
-    <div className="qc-trap" aria-hidden="true">
-      <input type="text" name="website" tabIndex={-1} autoComplete="off" defaultValue="" />
     </div>
   );
 }

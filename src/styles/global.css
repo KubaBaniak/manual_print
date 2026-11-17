@@ -270,6 +270,7 @@
 }
 @import './components/film.css';
 @import './components/quote.css';
+@import './components/quote-form.css';
 @import './components/careers.css';
 @import './components/iso.css';
 @import './components/targets.css';

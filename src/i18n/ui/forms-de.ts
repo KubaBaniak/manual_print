@@ -61,6 +61,7 @@ export const formsDe: FormsDictionary = {
   },
   quote: {
     progress: 'Fortschritt des Formulars',
+    noJs: 'Das Angebotsformular benötigt JavaScript. Senden Sie die Spezifikation per E-Mail oder rufen Sie uns an: Die Kontaktdaten finden Sie in diesem Abschnitt.',
     steps: { product: 'Produkt', spec: 'Spezifikation', contact: 'Kontakt', sent: 'Gesendet' },
     stepCount: 'Schritt {n} von 3',
     remaining: { two: 'noch 2 Schritte', one: 'noch 1 Schritt', last: 'letzter Schritt' },
@@ -81,9 +82,7 @@ export const formsDe: FormsDictionary = {
     notes: 'Anmerkungen',
     notesPlaceholder: 'Z. B. Pantone-Farben, Firmenaufdruck, Art der Lieferung',
     file: 'Datei oder Spezifikation (optional)',
-    fileHint: 'Druck-PDF oder Projektdatei, bis 50 MB',
-    fileTooLarge: 'Die Datei ist zu groß (maximal 50 MB).',
-    fileBadType: 'Erlaubte Formate: PDF, ZIP, AI, INDD, JPG, PNG.',
+    fileHint: 'Druck-PDF oder Projektdatei, bis 20 MB',
     consent:
       'Ich stimme der Verarbeitung meiner Daten zur Erstellung eines Angebots zu. Verantwortlich ist die Manual Print Sp. z o.o. Details in der {link}.',
     back: '← Zurück',
@@ -97,6 +96,9 @@ export const formsDe: FormsDictionary = {
       contact: 'Wir senden das Angebot so schnell wie möglich.',
     },
     errors: {
+      'plik.file.type': 'Erlaubte Dateiformate: PDF, ZIP, AI, INDD, JPG, PNG.',
+      'plik.file.too_large':
+        'Die Datei ist zu groß (maximal 20 MB). Größere Dateien senden Sie bitte per E-Mail.',
       'naklad.spec.number': 'Geben Sie eine Auflage größer als null ein.',
       'mail.invalid': 'Geben Sie eine gültige E-Mail-Adresse ein, damit wir das Angebot senden können.',
     },
