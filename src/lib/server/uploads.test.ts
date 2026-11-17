@@ -33,11 +33,34 @@ describe('isAllowedFileName', () => {
   });
 });
 
+describe('createFileStore', () => {
+  it('poza dev wymaga ALLOW_DEV_SERVICES, gdy brak bindingu R2', () => {
+    expect(() => createFileStore({}, { dev: false })).toThrow(/ALLOW_DEV_SERVICES/);
+    expect(() => createFileStore({ ALLOW_DEV_SERVICES: '1' }, { dev: false })).not.toThrow();
+  });
+
+  it('przekazuje Blob bez kopiowania do bindingu R2', async () => {
+    const uploaded: string[] = [];
+    const bucket = {
+      async put(key: string) {
+        uploaded.push(key);
+      },
+      async get() {
+        return null;
+      },
+    };
+    const store = createFileStore({ UPLOADS: bucket }, { dev: false });
+    await store.put('uuid/a.pdf', new File(['x'], 'a.pdf'), 'application/pdf');
+    expect(uploaded).toEqual(['uuid/a.pdf']);
+  });
+});
+
 describe('saveUpload', () => {
   it('zapisuje plik pod kluczem <uuid>/<nazwa>', async () => {
     const store = createFileStore({});
     const data = new Uint8Array([1, 2, 3]);
-    const result = await saveUpload(store, { name: 'Broszura A5.pdf', size: data.byteLength, data });
+    const file = new File([data], 'Broszura A5.pdf', { type: 'application/pdf' });
+    const result = await saveUpload(store, file);
     expect(result.ok).toBe(true);
     if (!result.ok) return;
     expect(result.key).toMatch(/^[\da-f-]{36}\/Broszura-A5\.pdf$/);
@@ -46,15 +69,11 @@ describe('saveUpload', () => {
     expect(new Uint8Array(await new Response(stored?.body).arrayBuffer())).toEqual(data);
   });
 
-  it('odrzuca plik powyżej 50 MB i niedozwolone rozszerzenie', async () => {
+  it('odrzuca plik powyżej 20 MB i niedozwolone rozszerzenie', async () => {
     const store = createFileStore({});
-    const tooLarge = await saveUpload(store, {
-      name: 'duzy.pdf',
-      size: MAX_UPLOAD_BYTES + 1,
-      data: new Uint8Array(),
-    });
+    const tooLarge = await saveUpload(store, new File([new Uint8Array(MAX_UPLOAD_BYTES + 1)], 'duzy.pdf'));
     expect(tooLarge).toEqual({ ok: false, reason: 'too_large' });
-    const badType = await saveUpload(store, { name: 'skrypt.exe', size: 1, data: new Uint8Array() });
+    const badType = await saveUpload(store, new File(['x'], 'skrypt.exe'));
     expect(badType).toEqual({ ok: false, reason: 'type' });
   });
 });

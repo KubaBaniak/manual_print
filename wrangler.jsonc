@@ -12,14 +12,15 @@
     "enabled": true,
   },
   // Formularze. MAIL_FROM to placeholder — przed uruchomieniem ustaw adres nadawcy
-  // zweryfikowany u dostawcy poczty. Klucze Turnstile są publicznymi kluczami testowymi
-  // Cloudflare (zawsze przechodzą weryfikację); produkcyjne ustaw przez `wrangler secret put`.
+  // zweryfikowany u dostawcy poczty. PUBLIC_TURNSTILE_SITE_KEY to publiczny klucz testowy
+  // Cloudflare (zawsze przechodzi weryfikację). Sekrety (TURNSTILE_SECRET_KEY, klucze
+  // dostawcy poczty) ustawia się przez `wrangler secret put`, NIE w tym pliku.
+  // Podgląd może używać usług dev tylko z jawnym `--var ALLOW_DEV_SERVICES:1`.
   "vars": {
     "MAIL_PROVIDER": "dev",
     "MAIL_TO": "biuro@manualprint.pl",
     "MAIL_FROM": "formularze@manualprint.pl",
     "PUBLIC_TURNSTILE_SITE_KEY": "1x00000000000000000000AA",
-    "TURNSTILE_SECRET_KEY": "1x0000000000000000000000000000000AA",
   },
   // R2 nie ma jeszcze bucketu na koncie Cloudflare (backlog B4), a deploy z bindingiem do
   // nieistniejącego bucketu kończy się błędem. Po `wrangler r2 bucket create mp-uploads`

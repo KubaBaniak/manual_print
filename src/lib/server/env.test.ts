@@ -38,6 +38,18 @@ describe('getEnv', () => {
     const uploads = { put: vi.fn(), get: vi.fn() };
     expect(getEnv({ UPLOADS: uploads }).UPLOADS).toBe(uploads);
   });
+});
+
+describe('getEnv — tryb produkcyjny i flaga podglądu', () => {
+  it('w prod nie ustawia domyślnie dostawcy dev', () => {
+    expect(getEnv({}, { dev: false }).MAIL_PROVIDER).toBe('');
+    expect(getEnv({ MAIL_PROVIDER: 'dev' }, { dev: false }).MAIL_PROVIDER).toBe('dev');
+  });
+
+  it('czyta flagę ALLOW_DEV_SERVICES', () => {
+    expect(getEnv({ ALLOW_DEV_SERVICES: '1' }).ALLOW_DEV_SERVICES).toBe('1');
+    expect(getEnv({}).ALLOW_DEV_SERVICES).toBe('');
+  });
 
   it('w dev czyta process.env, ale jawne źródło ma pierwszeństwo', () => {
     const previous = process.env.MAIL_TO;

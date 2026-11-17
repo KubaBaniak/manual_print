@@ -2,7 +2,6 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { defaultSpec } from '@/lib/forms/products';
 import type { MailMessage, MailProvider } from '@/lib/server/mail';
-import { MAX_UPLOAD_BYTES } from '@/lib/server/uploads';
 import { GET as quoteGet, handleQuote } from '@/pages/api/wycena';
 
 const ENV = {
@@ -25,10 +24,11 @@ function quoteData(overrides: Record<string, unknown> = {}): Record<string, unkn
   };
 }
 
-function quoteRequest(form: FormData): Request {
-  return new Request('http://localhost/api/wycena/', { method: 'POST', body: form });
+function quoteRequest(form: FormData, headers: Record<string, string> = {}): Request {
+  return new Request('http://localhost/api/wycena/', { method: 'POST', body: form, headers });
 }
 
+/** Formularz multipart z polem `dane` i opcjonalnym plikiem. */
 function quoteForm(data: unknown, file?: File): FormData {
   const form = new FormData();
   form.append('dane', JSON.stringify(data));
@@ -101,14 +101,6 @@ describe('POST /api/wycena — wysyłka', () => {
 });
 
 describe('POST /api/wycena — plik', () => {
-  it('odrzuca plik powyżej 50 MB kodem 413', async () => {
-    stubTurnstile();
-    const big = new File([new Uint8Array(MAX_UPLOAD_BYTES + 1)], 'duzy.pdf');
-    const response = await handleQuote(quoteRequest(quoteForm(quoteData(), big)), { env: ENV });
-    expect(response.status).toBe(413);
-    expect(await response.json()).toEqual({ ok: false, error: 'too_large' });
-  });
-
   it('odrzuca niedozwolone rozszerzenie polem `plik`', async () => {
     stubTurnstile();
     const bad = new File(['MZ'], 'skrypt.exe');

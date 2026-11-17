@@ -27,6 +27,29 @@ function contactRequest(body: unknown, headers: Record<string, string> = {}): Re
   });
 }
 
+/** Ciało strumieniowe bez `Content-Length` — tak samo jak żądanie chunked. */
+function streamedRequest(chunks: Uint8Array[]): Request {
+  let index = 0;
+  const body = new ReadableStream<Uint8Array>({
+    pull(controller) {
+      const chunk = chunks[index];
+      if (chunk === undefined) {
+        controller.close();
+        return;
+      }
+      controller.enqueue(chunk);
+      index += 1;
+    },
+  });
+  const init: RequestInit & { duplex: 'half' } = {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body,
+    duplex: 'half',
+  };
+  return new Request('http://localhost/api/kontakt/', init);
+}
+
 function stubTurnstile(success: boolean): void {
   vi.stubGlobal(
     'fetch',
@@ -145,5 +168,45 @@ describe('POST /api/kontakt — Turnstile i wysyłka', () => {
     const response = await handleContact(request, { env: ENV });
     expect(response.status).toBe(400);
     expect(await response.json()).toEqual({ ok: false, error: 'bad_request' });
+  });
+});
+
+describe('POST /api/kontakt — limit i tryb produkcyjny', () => {
+  it('odrzuca ciało > 32 KB bez nagłówka Content-Length', async () => {
+    const chunk = new TextEncoder().encode('x'.repeat(17 * 1024));
+    const response = await handleContact(streamedRequest([chunk, chunk]), { env: ENV });
+    expect(response.status).toBe(413);
+    expect(await response.json()).toEqual({ ok: false, error: 'too_large' });
+  });
+
+  it('poza dev wymaga nagłówka Origin', async () => {
+    stubTurnstile(true);
+    const response = await handleContact(contactRequest(VALID), { env: ENV, dev: false });
+    expect(response.status).toBe(403);
+    expect(await response.json()).toEqual({ ok: false, error: 'origin' });
+  });
+
+  it('poza dev odrzuca dostawcę dev bez ALLOW_DEV_SERVICES (502 mail)', async () => {
+    stubTurnstile(true);
+    const response = await handleContact(contactRequest(VALID, { origin: 'http://localhost' }), {
+      env: ENV,
+      dev: false,
+    });
+    expect(response.status).toBe(502);
+    expect(await response.json()).toEqual({ ok: false, error: 'mail' });
+  });
+
+  it('ALLOW_DEV_SERVICES=1 dopuszcza dostawcę dev w podglądzie', async () => {
+    stubTurnstile(true);
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    try {
+      const response = await handleContact(contactRequest(VALID, { origin: 'http://localhost' }), {
+        env: { ...ENV, ALLOW_DEV_SERVICES: '1' },
+        dev: false,
+      });
+      expect(response.status).toBe(200);
+    } finally {
+      warn.mockRestore();
+    }
   });
 });

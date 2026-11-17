@@ -15,10 +15,11 @@ describe('GET /api/plik/<klucz>/', () => {
   it('strumieniuje zapisany plik jako załącznik bez indeksowania', async () => {
     const store = createFileStore({});
     const data = new TextEncoder().encode('%PDF-1.7 test');
-    await store.put('11111111-1111-1111-1111-111111111111/broszura.pdf', {
-      data,
-      contentType: 'application/pdf',
-    });
+    await store.put(
+      '11111111-1111-1111-1111-111111111111/broszura.pdf',
+      new File([data], 'broszura.pdf', { type: 'application/pdf' }),
+      'application/pdf',
+    );
 
     const response = await handleFileRequest(
       new Request('http://localhost/api/plik/11111111-1111-1111-1111-111111111111/broszura.pdf/'),
@@ -34,10 +35,18 @@ describe('GET /api/plik/<klucz>/', () => {
 
   it('przyjmuje adres bez końcowego ukośnika', async () => {
     const store = createFileStore({});
-    await store.put('uuid/plik.png', { data: new Uint8Array([1]), contentType: 'image/png' });
+    await store.put('uuid/plik.png', new File([new Uint8Array([1])], 'plik.png'), 'image/png');
     const response = await handleFileRequest(new Request('http://localhost/api/plik/uuid/plik.png'), {
       store,
     });
     expect(response.status).toBe(200);
+  });
+
+  it('poza dev bez bindingu UPLOADS zwraca 502 upload', async () => {
+    const response = await handleFileRequest(new Request('http://localhost/api/plik/brak/'), {
+      dev: false,
+    });
+    expect(response.status).toBe(502);
+    expect(await response.json()).toEqual({ ok: false, error: 'upload' });
   });
 });

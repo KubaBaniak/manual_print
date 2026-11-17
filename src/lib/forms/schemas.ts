@@ -6,12 +6,16 @@ import { LANGS } from '@/i18n/routes';
 import { getProduct, PRODUCT_KEYS, type SpecField } from '@/lib/forms/products';
 
 const lang = z.enum(LANGS, { message: 'required' });
-const turnstile = z.string({ message: 'required' }).min(1, { message: 'required' });
+const turnstile = z
+  .string({ message: 'required' })
+  .min(1, { message: 'required' })
+  .max(4096, { message: 'too_long' });
 const consent = z.literal(true, { message: 'consent.required' });
 const website = z.string({ message: 'spam' }).max(0, { message: 'spam' }).optional().default('');
-const mail = z.email({ message: 'mail.invalid' });
+const mail = z.email({ message: 'mail.invalid' }).max(254, { message: 'too_long' });
 const tel = z.string({ message: 'required' }).max(30, { message: 'too_long' }).optional();
 const firma = z.string({ message: 'required' }).max(120, { message: 'too_long' }).optional();
+const imie = z.string({ message: 'required' }).max(120, { message: 'too_long' }).optional();
 
 function isIsoDate(value: string): boolean {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
@@ -82,7 +86,7 @@ export const quoteSchema = z
   .object({
     produkt: z.enum(PRODUCT_KEYS, { message: 'required' }),
     spec: z.record(z.string(), z.string({ message: 'spec.invalid' }), { message: 'required' }),
-    imie: z.string({ message: 'required' }).optional(),
+    imie,
     firma,
     tel,
     mail,

@@ -1,10 +1,13 @@
 /**
  * Magazyn plików z formularza wyceny. W Workerze korzysta z bindingu R2 `UPLOADS`, w dev i testach
- * z pamięci procesu (z logiem). Klucz obiektu to `<uuid>/<bezpieczna-nazwa>`, a link do pobrania
- * buduje `buildFileUrl` (adres `/api/plik/<klucz>/`).
+ * z pamięci procesu (z logiem). Poza dev/testami brak bindingu jest błędem (chyba że deploy
+ * podglądowy ustawi `ALLOW_DEV_SERVICES=1`). Klucz obiektu to `<uuid>/<bezpieczna-nazwa>`,
+ * a link do pobrania buduje `buildFileUrl` (adres `/api/plik/<klucz>/`).
  */
 
-export const MAX_UPLOAD_BYTES = 50 * 1024 * 1024;
+import { devServicesAllowed } from '@/lib/server/runtime';
+
+export const MAX_UPLOAD_BYTES = 20 * 1024 * 1024;
 
 const ALLOWED_EXTENSIONS = ['.pdf', '.zip', '.ai', '.indd', '.jpg', '.png'];
 const FALLBACK_NAME = 'plik';
@@ -25,7 +28,8 @@ interface StoredFile {
 }
 
 export interface FileStore {
-  put(key: string, file: { data: Uint8Array; contentType: string }): Promise<void>;
+  /** Zapisuje `Blob`/`File` bez kopiowania (R2 przyjmuje Blob; magazyn dev buforuje). */
+  put(key: string, file: Blob, contentType: string): Promise<void>;
   get(key: string): Promise<StoredFile | null>;
 }
 
@@ -35,7 +39,7 @@ interface R2ObjectBodyLike {
 }
 
 interface R2BucketLike {
-  put(key: string, value: Uint8Array, options: { httpMetadata: { contentType: string } }): Promise<unknown>;
+  put(key: string, value: Blob, options: { httpMetadata: { contentType: string } }): Promise<unknown>;
   get(key: string): Promise<R2ObjectBodyLike | null>;
 }
 
@@ -66,9 +70,10 @@ function toStream(data: Uint8Array): ReadableStream<Uint8Array> {
 
 function memoryStore(): FileStore {
   return {
-    async put(key, file) {
-      memory.set(key, { data: file.data, contentType: file.contentType });
-      console.warn(`[uploads:dev] zapisano ${key} (${file.data.byteLength} B)`);
+    async put(key, file, contentType) {
+      const data = new Uint8Array(await file.arrayBuffer());
+      memory.set(key, { data, contentType });
+      console.warn(`[uploads:dev] zapisano ${key} (${data.byteLength} B)`);
     },
     async get(key) {
       const entry = memory.get(key);
@@ -78,13 +83,29 @@ function memoryStore(): FileStore {
   };
 }
 
-/** Binding R2, jeśli jest podany; inaczej pamięć procesu (dev/testy). */
-export function createFileStore(env: { UPLOADS?: unknown } = {}): FileStore {
+export interface FileStoreOptions {
+  /** Wymusza tryb dev/prod w testach (domyślnie `import.meta.env.DEV`). */
+  dev?: boolean;
+}
+
+/**
+ * Binding R2, jeśli jest podany. Bez bindingu: pamięć procesu tylko w dev/testach albo z
+ * `ALLOW_DEV_SERVICES=1`; inaczej rzucamy błąd (endpoint zamienia go na 502 `upload`).
+ */
+export function createFileStore(
+  env: { UPLOADS?: unknown; ALLOW_DEV_SERVICES?: string } = {},
+  options: FileStoreOptions = {},
+): FileStore {
   const bucket = env.UPLOADS;
-  if (!isBucket(bucket)) return memoryStore();
+  if (!isBucket(bucket)) {
+    if (!devServicesAllowed(env, options.dev)) {
+      throw new Error('Brak bindingu R2 UPLOADS (poza dev wymaga ALLOW_DEV_SERVICES=1).');
+    }
+    return memoryStore();
+  }
   return {
-    async put(key, file) {
-      await bucket.put(key, file.data, { httpMetadata: { contentType: file.contentType } });
+    async put(key, file, contentType) {
+      await bucket.put(key, file, { httpMetadata: { contentType } });
     },
     async get(key) {
       const object = await bucket.get(key);
@@ -127,20 +148,14 @@ export function sanitizeFileName(name: string): string {
   return `${safeStem || FALLBACK_NAME}${safeExtension}`;
 }
 
-export interface UploadFile {
-  name: string;
-  size: number;
-  data: Uint8Array;
-}
-
 export type SaveUploadResult = { ok: true; key: string } | { ok: false; reason: 'too_large' | 'type' };
 
-/** Sprawdza rozmiar i rozszerzenie, a potem zapisuje plik pod losowym kluczem. */
-export async function saveUpload(store: FileStore, file: UploadFile): Promise<SaveUploadResult> {
+/** Sprawdza rozmiar i rozszerzenie, a potem zapisuje plik pod losowym kluczem (bez kopiowania). */
+export async function saveUpload(store: FileStore, file: File): Promise<SaveUploadResult> {
   if (file.size > MAX_UPLOAD_BYTES) return { ok: false, reason: 'too_large' };
   if (!isAllowedFileName(file.name)) return { ok: false, reason: 'type' };
   const key = `${crypto.randomUUID()}/${sanitizeFileName(file.name)}`;
-  await store.put(key, { data: file.data, contentType: contentTypeOf(file.name) });
+  await store.put(key, file, contentTypeOf(file.name));
   return { ok: true, key };
 }
 

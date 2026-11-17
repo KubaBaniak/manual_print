@@ -4,5 +4,9 @@ MAIL_PROVIDER=dev
 MAIL_TO=biuro@manualprint.pl
 MAIL_FROM=formularze@manualprint.pl
 # Publiczne klucze testowe Cloudflare Turnstile — tylko dev/preview.
+# PUBLIC_TURNSTILE_SITE_KEY jest wstawiany do HTML przy BUILDZIE (import.meta.env, plik .env albo zmienna CI);
+# `vars` w wrangler.jsonc nie wpływa na statyczne strony. Bez niego formularze używają klucza testowego
+# (TURNSTILE_TEST_SITE_KEY w src/lib/forms/client/turnstile-client.ts). W `npm run dev` serwer czyta
+# TURNSTILE_SECRET_KEY i MAIL_* z .env (bez tego POST /api/kontakt/ zwraca 403 turnstile).
 PUBLIC_TURNSTILE_SITE_KEY=1x00000000000000000000AA
 TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA

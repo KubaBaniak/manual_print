@@ -120,3 +120,14 @@ describe('quoteSchema', () => {
     expect(messages(quoteSchema.safeParse({ ...quote, uwagi: 'x'.repeat(3001) }))).toContain('too_long');
   });
 });
+
+describe('length limits', () => {
+  it('limits e-mail, turnstile token and first name', () => {
+    const longMail = `${'a'.repeat(250)}@x.pl`;
+    expect(messages(contactSchema.safeParse({ ...contact, mail: longMail }))).toContain('too_long');
+    expect(messages(contactSchema.safeParse({ ...contact, turnstile: 't'.repeat(4097) }))).toContain(
+      'too_long',
+    );
+    expect(messages(quoteSchema.safeParse({ ...quote, imie: 'i'.repeat(121) }))).toContain('too_long');
+  });
+});

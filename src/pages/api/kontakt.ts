@@ -1,6 +1,6 @@
 /**
- * `POST /api/kontakt/` — szybki formularz kontaktowy (JSON). Kolejność: Origin, rozmiar, walidacja,
- * Turnstile, wysyłka. Honeypot `website` kończy się cichym sukcesem, bez wysyłki.
+ * `POST /api/kontakt/` — szybki formularz kontaktowy (JSON). Kolejność: Origin, odczyt ciała
+ * z limitem 32 KB, walidacja, Turnstile, wysyłka. Honeypot `website` kończy się cichym sukcesem.
  */
 import type { APIContext } from 'astro';
 
@@ -8,18 +8,20 @@ import { contactSchema, type ContactInput } from '@/lib/forms/schemas';
 import type { AppEnv, EnvSource } from '@/lib/server/env';
 import { getEnv } from '@/lib/server/env';
 import {
+  bodyError,
   clientIp,
-  exceedsContentLength,
   fieldErrors,
   hasHoneypot,
   isSameOrigin,
   jsonError,
   jsonMethodNotAllowed,
   jsonOk,
-  MAX_JSON_BYTES,
-  readJsonObject,
+  MAX_CONTACT_BYTES,
+  parseJsonObject,
+  readBodyLimited,
 } from '@/lib/server/form-request';
 import { buildContactMail, createMailProvider, type MailProvider } from '@/lib/server/mail';
+import { isDevRuntime } from '@/lib/server/runtime';
 import { verifyTurnstile } from '@/lib/server/turnstile';
 
 export const prerender = false;
@@ -27,33 +29,44 @@ export const prerender = false;
 interface ContactOptions {
   env?: EnvSource;
   mail?: MailProvider;
+  /** Wymusza tryb dev/prod w testach (domyślnie `import.meta.env.DEV`). */
+  dev?: boolean;
 }
 
-async function sendContact(data: ContactInput, env: AppEnv, custom?: MailProvider): Promise<void> {
-  const provider = custom ?? createMailProvider(env);
-  await provider.send(buildContactMail(data, env));
+interface SendContactInput {
+  data: ContactInput;
+  env: AppEnv;
+  dev: boolean;
+  provider?: MailProvider;
+}
+
+async function sendContact(input: SendContactInput): Promise<void> {
+  const { data, env, dev, provider } = input;
+  await (provider ?? createMailProvider(env, { dev })).send(buildContactMail(data, env));
 }
 
 export async function handleContact(request: Request, options: ContactOptions = {}): Promise<Response> {
-  if (!isSameOrigin(request)) return jsonError('origin', 403);
-  if (exceedsContentLength(request, MAX_JSON_BYTES)) return jsonError('too_large', 413);
+  const dev = options.dev ?? isDevRuntime();
+  if (!isSameOrigin(request, dev)) return jsonError('origin', 403);
 
-  const body = await readJsonObject(request);
+  const read = await readBodyLimited(request, MAX_CONTACT_BYTES);
+  if (!read.ok) return bodyError(read);
+  const body = parseJsonObject(read.data);
   if (!body) return jsonError('bad_request', 400);
   if (hasHoneypot(body)) return jsonOk();
 
   const parsed = contactSchema.safeParse(body);
   if (!parsed.success) return jsonError('validation', 422, fieldErrors(parsed.error));
 
-  const env = getEnv(options.env);
+  const env = getEnv(options.env, { dev });
   const ip = clientIp(request);
   const challenge = await verifyTurnstile(parsed.data.turnstile, env.TURNSTILE_SECRET_KEY, { ip });
   if (!challenge) return jsonError('turnstile', 403);
 
   try {
-    await sendContact(parsed.data, env, options.mail);
+    await sendContact({ data: parsed.data, env, dev, provider: options.mail });
   } catch {
-    console.error('Formularz kontaktowy: nie udało się wysłać wiadomości.');
+    console.error('Formularz kontaktowy: wysyłka niedostępna (sprawdź konfigurację usług).');
     return jsonError('mail', 502);
   }
   return jsonOk();

@@ -30,4 +30,12 @@ describe('createMailProvider', () => {
   it('nieznany dostawca to błąd konfiguracji', () => {
     expect(() => createMailProvider({ MAIL_PROVIDER: 'sendgrid' })).toThrow(/sendgrid/);
   });
+
+  it('poza dev wymaga ALLOW_DEV_SERVICES dla dostawcy dev lub braku wartości', () => {
+    expect(() => createMailProvider({ MAIL_PROVIDER: 'dev' }, { dev: false })).toThrow(/ALLOW_DEV_SERVICES/);
+    expect(() => createMailProvider({}, { dev: false })).toThrow(/ALLOW_DEV_SERVICES/);
+    expect(() =>
+      createMailProvider({ MAIL_PROVIDER: 'dev', ALLOW_DEV_SERVICES: '1' }, { dev: false }),
+    ).not.toThrow();
+  });
 });

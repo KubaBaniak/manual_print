@@ -7,16 +7,24 @@
  * wprost (testy, endpoint z własnym env) — wtedy ma ono pierwszeństwo.
  */
 
+import { isDevRuntime } from '@/lib/server/runtime';
+
 export interface AppEnv {
   MAIL_PROVIDER: string;
   MAIL_TO: string;
   MAIL_FROM: string;
   TURNSTILE_SECRET_KEY: string;
   PUBLIC_TURNSTILE_SITE_KEY: string;
+  ALLOW_DEV_SERVICES: string;
   UPLOADS?: unknown;
 }
 
 export type EnvSource = Record<string, unknown>;
+
+export interface EnvOptions {
+  /** Wymusza tryb dev/prod w testach (domyślnie `import.meta.env.DEV`). */
+  dev?: boolean;
+}
 
 const DEFAULT_MAIL_PROVIDER = 'dev';
 const WORKERS_MODULE = 'cloudflare:workers';
@@ -31,10 +39,20 @@ function processSource(): EnvSource {
   return isSource(runtime?.env) ? runtime.env : {};
 }
 
-/** Dev/build: Vite wstawia tu zmienne z `.env`; w Workerze import.meta.env nie istnieje. */
+/**
+ * Dev: wartości z Vite. `import.meta.env.DEV` jest w buildzie stałą `false`, więc Rollup usuwa
+ * gałąź z obiektem — do `dist/server` nie trafiają żadne wartości env (nawet te z `wrangler.jsonc`).
+ */
 function importMetaSource(): EnvSource {
-  const env: unknown = import.meta.env;
-  return isSource(env) ? env : {};
+  if (!import.meta.env.DEV) return {};
+  return {
+    MAIL_PROVIDER: import.meta.env.MAIL_PROVIDER,
+    MAIL_TO: import.meta.env.MAIL_TO,
+    MAIL_FROM: import.meta.env.MAIL_FROM,
+    TURNSTILE_SECRET_KEY: import.meta.env.TURNSTILE_SECRET_KEY,
+    PUBLIC_TURNSTILE_SITE_KEY: import.meta.env.PUBLIC_TURNSTILE_SITE_KEY,
+    ALLOW_DEV_SERVICES: import.meta.env.ALLOW_DEV_SERVICES,
+  };
 }
 
 /** Prod: bindings Workera (`env` z `cloudflare:workers`). Brak modułu w dev to nie błąd. */
@@ -61,14 +79,16 @@ function mergedSource(source?: EnvSource): EnvSource {
 }
 
 /** Zmienne serwera. `source` (opcjonalny) nadpisuje wykryte środowisko — używane w testach. */
-export function getEnv(source?: EnvSource): AppEnv {
+export function getEnv(source?: EnvSource, options: EnvOptions = {}): AppEnv {
+  const dev = options.dev ?? isDevRuntime();
   const merged = mergedSource(source);
   const env: AppEnv = {
-    MAIL_PROVIDER: readString(merged, 'MAIL_PROVIDER', DEFAULT_MAIL_PROVIDER),
+    MAIL_PROVIDER: readString(merged, 'MAIL_PROVIDER', dev ? DEFAULT_MAIL_PROVIDER : ''),
     MAIL_TO: readString(merged, 'MAIL_TO'),
     MAIL_FROM: readString(merged, 'MAIL_FROM'),
     TURNSTILE_SECRET_KEY: readString(merged, 'TURNSTILE_SECRET_KEY'),
     PUBLIC_TURNSTILE_SITE_KEY: readString(merged, 'PUBLIC_TURNSTILE_SITE_KEY'),
+    ALLOW_DEV_SERVICES: readString(merged, 'ALLOW_DEV_SERVICES'),
   };
   if (merged.UPLOADS !== undefined) env.UPLOADS = merged.UPLOADS;
   return env;
