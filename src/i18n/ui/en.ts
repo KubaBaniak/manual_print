@@ -144,6 +144,28 @@ export const en: Dictionary = {
     copy: 'copy',
     finishesLabel: 'Finishes',
   },
+  portfolioPage: {
+    categories: { instrukcje: 'Operating manuals', cmr: 'CMR forms', opakowania: 'Packaging', inne: 'Other' },
+    ctaTitle: 'Have a similar job?',
+    ctaLead: 'Send us your specification or give us a call. Every quote is prepared individually.',
+  },
+  aboutPage: {
+    onThisPage: 'On this page',
+    today: 'Today',
+    company: 'Company details',
+    since: 'Since',
+    court: 'Registry court',
+    ctaTitle: 'Let’s talk about your print run',
+    machineTypes: {
+      offset: 'Offset press',
+      cyfrowa: 'Digital press',
+      falcerka: 'Folding machine',
+      gilotyna: 'Guillotine cutter',
+      'oprawa-zeszytowa': 'Saddle stitching',
+      'oprawa-klejona': 'Perfect binding',
+      inne: 'Machine',
+    },
+  },
   forms: formsEn,
   subOffer: subOfferEn,
   footer: {

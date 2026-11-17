@@ -1,0 +1,81 @@
+---
+/**
+ * Jedna realizacja jako „karta zlecenia” (PortfolioSheets.astro; styl: src/styles/components/sub-portfolio.css).
+ * Zdjęcie z numerem karty, pod nim kategoria, rok, tytuł (h2), opis, podpis, specyfikacja i dodatkowe zdjęcia z CMS.
+ */
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+
+import type { Lang } from '@/i18n/routes';
+import { getUi, localize } from '@/i18n/ui';
+import { imageWidths } from '@/lib/content/image-widths';
+
+interface Props {
+  item: CollectionEntry<'realizacje'>;
+  /** Pozycja na liście (od 0): numer karty i szerokość kafelka (7+5, 5+7). */
+  index: number;
+  lang: Lang;
+}
+
+const WIDE_SIZES = '(max-width: 760px) 100vw, (max-width: 1240px) 58vw, 720px';
+const NARROW_SIZES = '(max-width: 760px) 100vw, (max-width: 1240px) 42vw, 520px';
+
+const { item, index, lang } = Astro.props;
+const ui = getUi(lang);
+const { data } = item;
+const [cover, ...more] = data.zdjecia;
+const caption = localize(data.podpis, lang);
+const wide = index % 4 === 0 || index % 4 === 3;
+const sheetNumber = String(index + 1).padStart(2, '0');
+---
+
+<li class:list={['pf-sheet', wide ? 'wide' : 'narrow']}>
+  <article>
+    {cover && (
+      <figure class="work pf-photo">
+        <Image
+          src={cover.zdjecie}
+          alt={localize(cover.alt, lang)}
+          widths={imageWidths(cover.zdjecie.width, [480, 720, 960, 1280])}
+          sizes={wide ? WIDE_SIZES : NARROW_SIZES}
+          loading={index < 2 ? 'eager' : 'lazy'}
+        />
+        <span class="pf-no" aria-hidden="true">
+          {sheetNumber}
+        </span>
+      </figure>
+    )}
+    <div class="pf-meta">
+      <p class="pf-tags">
+        <span>{ui.portfolioPage.categories[data.kategoria]}</span>
+        {data.rok && <span>{data.rok}</span>}
+      </p>
+      <h2>{localize(data.tytul, lang)}</h2>
+      <p class="pf-desc">{localize(data.opis, lang)}</p>
+      {caption && <p class="pf-caption">{caption}</p>}
+      {data.specyfikacja.length > 0 && (
+        <dl class="pf-spec">
+          {data.specyfikacja.map((row) => (
+            <div>
+              <dt>{row.parametr}</dt>
+              <dd>{row.wartosc}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+      {more.length > 0 && (
+        <div class="pf-more">
+          {more.map((photo) => (
+            <Image
+              src={photo.zdjecie}
+              alt={localize(photo.alt, lang)}
+              widths={imageWidths(photo.zdjecie.width, [240, 360])}
+              sizes="180px"
+              loading="lazy"
+            />
+          ))}
+        </div>
+      )}
+    </div>
+  </article>
+</li>

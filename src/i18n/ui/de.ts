@@ -143,6 +143,33 @@ export const de: Dictionary = {
     copy: 'Kopie',
     finishesLabel: 'Veredelungen',
   },
+  portfolioPage: {
+    categories: {
+      instrukcje: 'Bedienungsanleitungen',
+      cmr: 'CMR-Frachtbriefe',
+      opakowania: 'Verpackungen',
+      inne: 'Sonstiges',
+    },
+    ctaTitle: 'Haben Sie einen ähnlichen Auftrag?',
+    ctaLead: 'Senden Sie uns Ihre Spezifikation oder rufen Sie an. Jedes Angebot erstellen wir individuell.',
+  },
+  aboutPage: {
+    onThisPage: 'Auf dieser Seite',
+    today: 'Heute',
+    company: 'Firmendaten',
+    since: 'Seit',
+    court: 'Registergericht',
+    ctaTitle: 'Sprechen wir über Ihre Auflage',
+    machineTypes: {
+      offset: 'Offsetmaschine',
+      cyfrowa: 'Digitaldruck',
+      falcerka: 'Falzmaschine',
+      gilotyna: 'Schneidemaschine',
+      'oprawa-zeszytowa': 'Drahtheftung',
+      'oprawa-klejona': 'Klebebindung',
+      inne: 'Maschine',
+    },
+  },
   forms: formsDe,
   subOffer: subOfferDe,
   footer: {

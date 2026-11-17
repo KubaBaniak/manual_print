@@ -1,0 +1,31 @@
+---
+/**
+ * Pełna lista realizacji na podstronie (styl: src/styles/components/sub-portfolio.css).
+ * Ciemne pasmo i kafelki 7+5 / 5+7 jak PortfolioShowcase na stronie głównej, ale opis stoi pod zdjęciem
+ * („karta zlecenia”, cards/PortfolioSheet.astro), a nie na nim.
+ * Nagłówki pozycji to h2 (pasmo nie ma własnego nagłówka, stoi tuż pod H1 strony).
+ */
+import type { CollectionEntry } from 'astro:content';
+
+import PortfolioSheet from '@/components/cards/PortfolioSheet.astro';
+import type { Lang } from '@/i18n/routes';
+
+interface Props {
+  items: CollectionEntry<'realizacje'>[];
+  lang: Lang;
+}
+
+const { items, lang } = Astro.props;
+---
+
+{items.length > 0 && (
+  <section class="works on-dark pf-band">
+    <div class="wrap">
+      <ol class="pf-grid" data-a="stagger">
+        {items.map((item, index) => (
+          <PortfolioSheet item={item} index={index} lang={lang} />
+        ))}
+      </ol>
+    </div>
+  </section>
+)}

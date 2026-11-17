@@ -1,0 +1,44 @@
+---
+/**
+ * Dane rejestrowe firmy na stronie „O nas” jako metryczka druku (styl: src/styles/components/sub-about.css, .company-facts).
+ * Tylko publiczne pola z src/content/global/firma.yaml (te same co w stopce); puste pola się nie pokazują.
+ */
+import CropMarks from '@/components/ui/CropMarks.astro';
+import type { Lang } from '@/i18n/routes';
+import { getUi, localize } from '@/i18n/ui';
+import type { Company } from '@/lib/content/queries';
+
+interface Props {
+  company: Company;
+  lang: Lang;
+}
+
+const { company, lang } = Astro.props;
+const ui = getUi(lang);
+const seat = [company.siedziba.ulica, company.siedziba.kodMiasto].filter(Boolean).join(', ');
+const plant = [company.drukarnia.ulica, company.drukarnia.kodMiasto].filter(Boolean).join(', ');
+const rows: [string, string | undefined][] = [
+  [ui.footer.company, company.nazwaPelna],
+  [ui.seat, seat],
+  [ui.address, plant === seat ? undefined : plant],
+  [ui.hours, localize(company.godziny, lang)],
+  [ui.aboutPage.court, company.sad],
+  ['KRS', company.krs],
+  ['NIP', company.nip],
+  ['REGON', company.regon],
+  [ui.legal.capital, company.kapital],
+];
+const facts = rows.filter((row): row is [string, string] => Boolean(row[1]));
+---
+
+<div class="company-facts">
+  <CropMarks size={14} />
+  <dl>
+    {facts.map(([label, value]) => (
+      <div>
+        <dt>{label}</dt>
+        <dd>{value}</dd>
+      </div>
+    ))}
+  </dl>
+</div>

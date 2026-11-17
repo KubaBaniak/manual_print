@@ -1,0 +1,60 @@
+---
+/**
+ * Pełna historia na stronie „O nas”: pionowa oś na papierze (styl: src/styles/components/sub-about.css, .about-tl).
+ * Na stronie głównej ta sama kolekcja to przypięta oś pozioma (HomeHistory); tu zwykła lista do czytania,
+ * bez skryptu: kwadraty CMYK na szynie, rok w foncie display, odbitki zdjęć z rodzinnego archiwum.
+ */
+import { Image } from 'astro:assets';
+
+import type { Lang } from '@/i18n/routes';
+import { getUi, localize } from '@/i18n/ui';
+import { imageWidths } from '@/lib/content/image-widths';
+import { getHistory } from '@/lib/content/queries';
+
+interface Props {
+  lang: Lang;
+}
+
+/** Jak w HomeHistory: zdjęcia sprzed tego roku podpisane „Zdjęcie archiwalne”. */
+const ARCHIVE_BEFORE = 2010;
+const INKS = ['cyan', 'magenta', 'yellow', 'ink'] as const;
+const TILTS = [-0.8, 0.6, -0.5, 0.8];
+
+const { lang } = Astro.props;
+const ui = getUi(lang);
+const history = await getHistory();
+---
+
+{history.length > 0 && (
+  <ol class="about-tl">
+    {history.map(({ data: item }, index) => {
+      const title = localize(item.tytul, lang);
+      const style = `--tick:var(--color-${INKS[index % INKS.length]});--r:${TILTS[index % TILTS.length]}deg`;
+      return (
+        <li class="about-tl-item" style={style}>
+          <h3 class="about-tl-head">
+            <span class="about-tl-year">{item.rok}</span>
+            <span class="about-tl-who">{title}</span>
+          </h3>
+          <p class="about-tl-text">{localize(item.opis, lang)}</p>
+          {item.zdjecie ? (
+            <figure class="about-tl-pic" data-a="rise">
+              <Image
+                src={item.zdjecie}
+                alt={`${title}, ${item.rok}`}
+                widths={imageWidths(item.zdjecie.width, [400, 640, 960])}
+                sizes="(min-width: 1000px) 400px, (min-width: 640px) 70vw, 90vw"
+                loading="lazy"
+              />
+              {item.rok < ARCHIVE_BEFORE && <figcaption>{ui.archivePhoto}</figcaption>}
+            </figure>
+          ) : (
+            <div class="about-tl-pic hist-plate" aria-hidden="true">
+              <b>{title}</b>
+            </div>
+          )}
+        </li>
+      );
+    })}
+  </ol>
+)}

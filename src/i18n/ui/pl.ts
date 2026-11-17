@@ -148,6 +148,34 @@ export const pl = {
     copy: 'kopia',
     finishesLabel: 'Uszlachetnienia',
   },
+  portfolioPage: {
+    categories: {
+      instrukcje: 'Instrukcje obsługi',
+      cmr: 'Druki CMR',
+      opakowania: 'Opakowania',
+      inne: 'Inne',
+    },
+    ctaTitle: 'Masz podobne zlecenie?',
+    ctaLead: 'Wyślij specyfikację albo zadzwoń. Każdą wycenę przygotowujemy indywidualnie.',
+  },
+  aboutPage: {
+    onThisPage: 'Na tej stronie',
+    today: 'Dziś',
+    company: 'Dane firmy',
+    since: 'Od roku',
+    court: 'Sąd rejestrowy',
+    ctaTitle: 'Porozmawiajmy o Twoim nakładzie',
+    // Klucze = wartości pola `typ` w kolekcji `maszyny` (src/cms/keystatic/shared-collections.ts)
+    machineTypes: {
+      offset: 'Maszyna offsetowa',
+      cyfrowa: 'Druk cyfrowy',
+      falcerka: 'Falcerka',
+      gilotyna: 'Krajarka',
+      'oprawa-zeszytowa': 'Oprawa zeszytowa',
+      'oprawa-klejona': 'Oprawa klejona',
+      inne: 'Maszyna',
+    } as Record<string, string>,
+  },
   forms: formsPl,
   subOffer: subOfferPl,
   footer: {

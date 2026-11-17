@@ -1,0 +1,42 @@
+---
+/**
+ * Zamknięcie podstrony: nagłówek, krótki lead i dwa wyjścia (dokładna wycena na stronie głównej i Szybki kontakt).
+ * Styl: src/styles/components/sub-portfolio.css (.page-cta); używane na Realizacjach i O nas.
+ * Bez JS „Szybki kontakt” jest zwykłym linkiem do strony kontaktu (data-quick).
+ */
+import Button from '@/components/ui/Button.astro';
+import ColorBar from '@/components/ui/ColorBar.astro';
+import { url, type Lang } from '@/i18n/routes';
+import { getUi } from '@/i18n/ui';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  lead?: string;
+}
+
+const { lang, title, lead } = Astro.props;
+const ui = getUi(lang);
+---
+
+<section class="page-cta" aria-labelledby="page-cta-t">
+  <div class="wrap">
+    <ColorBar thin />
+    <div class="page-cta-in">
+      <div class="page-cta-copy">
+        <h2 id="page-cta-t" data-a="lines">
+          {title}
+        </h2>
+        {lead && <p class="lead">{lead}</p>}
+      </div>
+      <div class="page-cta-actions">
+        <Button href={`${url(lang, 'home')}#wycena`} arrow="→">
+          {ui.cta}
+        </Button>
+        <Button href={url(lang, 'contact')} variant="dark" data-quick>
+          {ui.quickContact}
+        </Button>
+      </div>
+    </div>
+  </div>
+</section>

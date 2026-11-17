@@ -1,0 +1,65 @@
+---
+/**
+ * Park maszynowy na stronie „O nas” jako tabliczki znamionowe (styl: src/styles/components/sub-about.css, .machine-plate).
+ * Dane z kolekcji `maszyny`: producent, model, typ (etykieta z ui.aboutPage.machineTypes), opis, parametry, zdjęcie.
+ */
+import { Image } from 'astro:assets';
+
+import CropMarks from '@/components/ui/CropMarks.astro';
+import type { Lang } from '@/i18n/routes';
+import { getUi, localize } from '@/i18n/ui';
+import { imageWidths } from '@/lib/content/image-widths';
+import { getMachines } from '@/lib/content/queries';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const ui = getUi(lang);
+const machines = await getMachines();
+function typeLabel(type: string): string {
+  return ui.aboutPage.machineTypes[type] ?? ui.aboutPage.machineTypes.inne ?? type;
+}
+---
+
+{machines.length > 0 && (
+  <ul class="machine-plates" data-a="stagger">
+    {machines.map(({ data: machine }) => {
+      const description = localize(machine.opis, lang);
+      return (
+        <li class="machine-plate">
+          <CropMarks size={12} />
+          {machine.zdjecie && (
+            <Image
+              src={machine.zdjecie}
+              alt=""
+              widths={imageWidths(machine.zdjecie.width, [480, 720])}
+              sizes="(min-width: 900px) 560px, 100vw"
+              loading="lazy"
+              class="machine-photo"
+            />
+          )}
+          <p class="machine-type">{typeLabel(machine.typ)}</p>
+          <h3>
+            {machine.producent && machine.producent !== machine.nazwa && (
+              <span class="machine-maker">{machine.producent}</span>
+            )}
+            {machine.nazwa}
+          </h3>
+          {description && <p class="machine-desc">{description}</p>}
+          {machine.parametry.length > 0 && (
+            <dl class="machine-spec">
+              {machine.parametry.map((row) => (
+                <div>
+                  <dt>{row.parametr}</dt>
+                  <dd>{row.wartosc}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+        </li>
+      );
+    })}
+  </ul>
+)}

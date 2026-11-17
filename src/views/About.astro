@@ -1,17 +1,24 @@
 ---
-import { Image } from 'astro:assets';
 import { getEntry, render } from 'astro:content';
 
-import ownerPhoto from '@/assets/images/o-nas/wlasciciel.jpg';
-import CertificateNote from '@/components/sections/CertificateNote.astro';
-import HistoryTimeline from '@/components/sections/HistoryTimeline.astro';
-import MachineList from '@/components/sections/MachineList.astro';
+import AboutTimeline from '@/components/sections/AboutTimeline.astro';
+import CompanyFacts from '@/components/sections/CompanyFacts.astro';
+import IsoSection from '@/components/sections/IsoSection.astro';
+import MachinePlates from '@/components/sections/MachinePlates.astro';
+import OwnerProof from '@/components/sections/OwnerProof.astro';
+import PageCta from '@/components/sections/PageCta.astro';
 import PageHeader from '@/components/ui/PageHeader.astro';
 import SubSection from '@/components/ui/SubSection.astro';
 import type { Lang } from '@/i18n/routes';
-import { getUi } from '@/i18n/ui';
+import { getUi, localize } from '@/i18n/ui';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { getValidCertificates } from '@/lib/content/queries';
+import {
+  getCompany,
+  getHistory,
+  getIsoCertificate,
+  getMachines,
+  getValidCertificates,
+} from '@/lib/content/queries';
 import type { Alternates } from '@/lib/routing/pages';
 
 interface Props {
@@ -24,41 +31,114 @@ const ui = getUi(lang);
 const entry = await getEntry('oNas', `${lang}/o-nas`);
 const data = entry?.data;
 const Content = entry ? (await render(entry)).Content : undefined;
-const certificates = await getValidCertificates();
+// Właściciel, ciekawostka, nagłówki historii i ISO: te same pola co na stronie głównej (jedno miejsce w CMS).
+const home = (await getEntry('home', `${lang}/home`))?.data;
+const company = await getCompany();
+const iso = await getIsoCertificate();
+const otherCertificates = (await getValidCertificates()).filter((cert) => cert.id !== iso?.id);
+const hasMachines = (await getMachines()).length > 0;
+const firstYear = (await getHistory())[0]?.data.rok;
+const showIso = Boolean(home?.iso.naglowek);
+
+const jumps = [
+  { id: 'historia', label: ui.history, show: firstYear !== undefined },
+  { id: 'park-maszynowy', label: ui.machines, show: hasMachines },
+  { id: 'iso', label: ui.certificates, show: showIso },
+  { id: 'dane-firmy', label: ui.aboutPage.company, show: Boolean(company) },
+].filter((jump) => jump.show);
 ---
 
 <BaseLayout
+  bleed
   lang={lang}
   alternates={alternates}
   title={data?.seo.title || ui.nav.about}
   description={data?.seo.description || data?.lead}
   noindex={data?.seo.noindex}
 >
-  <PageHeader title={ui.nav.about} lead={data?.lead} />
-  <SubSection>
-    <div class="grid gap-10 lg:grid-cols-[1fr_20rem]">
+  <PageHeader title={ui.nav.about} eyebrow={home?.historia.nadtytul} lead={data?.lead} />
+
+  <SubSection class="about-intro">
+    <div class="about-intro-grid">
       {Content && (
         <div class="tresc">
           <Content />
         </div>
       )}
-      <figure>
-        <Image src={ownerPhoto} alt="Maciej Czechak" width={600} class="h-auto w-full" />
-        <figcaption class="mt-2 text-sm">Maciej Czechak</figcaption>
-      </figure>
+      <aside class="about-aside">
+        {firstYear && (
+          <p class="about-since">
+            <span>{ui.aboutPage.since}</span>
+            <b>{firstYear}</b>
+          </p>
+        )}
+        {jumps.length > 1 && (
+          <nav class="about-jumps" aria-labelledby="about-jumps-t">
+            <p id="about-jumps-t">{ui.aboutPage.onThisPage}</p>
+            <ul>
+              {jumps.map((jump) => (
+                <li>
+                  <a href={`#${jump.id}`}>{jump.label}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
+      </aside>
     </div>
   </SubSection>
 
-  <HistoryTimeline lang={lang} />
+  <SubSection
+    id="historia"
+    rule
+    eyebrow={ui.history}
+    icon="rollers"
+    title={home?.historia.naglowek || ui.history}
+    lead={home?.historia.lead}
+  >
+    <AboutTimeline lang={lang} />
+  </SubSection>
 
-  {certificates.length > 0 && (
-    <section class="mt-16">
-      <h2 class="mb-4 text-2xl font-bold">{ui.certificates}</h2>
-      {certificates.map((certificate) => (
-        <CertificateNote certificate={certificate} lang={lang} />
-      ))}
+  {home && (
+    <section class="about-owner on-dark" aria-labelledby="dzis-t">
+      <div class="wrap">
+        <h2 id="dzis-t" class="about-owner-title">
+          {ui.aboutPage.today}
+        </h2>
+        <div class="about-owner-in">
+          <OwnerProof owner={home.wlasciciel} fact={home.historia.ciekawostka} lang={lang} />
+        </div>
+      </div>
     </section>
   )}
 
-  <MachineList lang={lang} />
+  {hasMachines && (
+    <SubSection id="park-maszynowy" tone="white" title={ui.machines}>
+      <MachinePlates lang={lang} />
+    </SubSection>
+  )}
+
+  {home && showIso && <IsoSection iso={home.iso} certificate={iso} lang={lang} />}
+
+  {otherCertificates.length > 0 && (
+    <SubSection tight title={ui.certificates} level={2}>
+      <ul class="about-certs">
+        {otherCertificates.map(({ data: cert }) => (
+          <li>
+            <b>{cert.nazwa}</b>
+            <span>{localize(cert.zakres, lang)}</span>
+            <span class="mono">{[cert.numer, cert.jednostka].filter(Boolean).join(' · ')}</span>
+          </li>
+        ))}
+      </ul>
+    </SubSection>
+  )}
+
+  {company && (
+    <SubSection id="dane-firmy" rule title={ui.aboutPage.company}>
+      <CompanyFacts company={company} lang={lang} />
+    </SubSection>
+  )}
+
+  <PageCta lang={lang} title={ui.aboutPage.ctaTitle} lead={ui.portfolioPage.ctaLead} />
 </BaseLayout>

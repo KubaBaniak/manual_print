@@ -1,5 +1,8 @@
 ---
-import PortfolioGrid from '@/components/sections/PortfolioGrid.astro';
+import { getEntry } from 'astro:content';
+
+import PageCta from '@/components/sections/PageCta.astro';
+import PortfolioSheets from '@/components/sections/PortfolioSheets.astro';
 import PageHeader from '@/components/ui/PageHeader.astro';
 import type { Lang } from '@/i18n/routes';
 import { getUi } from '@/i18n/ui';
@@ -13,11 +16,15 @@ interface Props {
 }
 
 const { lang, alternates } = Astro.props;
-const title = getUi(lang).nav.portfolio;
-const items = (await getPortfolio()).sort((a, b) => (b.data.rok ?? 0) - (a.data.rok ?? 0));
+const ui = getUi(lang);
+const title = ui.nav.portfolio;
+// Nagłówek i lead z sekcji „Realizacje” strony głównej (jedno miejsce w CMS); kolejność według pola `kolejnosc`.
+const section = (await getEntry('home', `${lang}/home`))?.data.realizacje;
+const items = await getPortfolio();
 ---
 
-<BaseLayout lang={lang} alternates={alternates} title={title}>
-  <PageHeader title={title} />
-  <PortfolioGrid items={items} lang={lang} />
+<BaseLayout bleed lang={lang} alternates={alternates} title={title} description={section?.lead}>
+  <PageHeader title={title} eyebrow={section?.naglowek} dot="yellow" lead={section?.lead} />
+  <PortfolioSheets items={items} lang={lang} />
+  <PageCta lang={lang} title={ui.portfolioPage.ctaTitle} lead={ui.portfolioPage.ctaLead} />
 </BaseLayout>
