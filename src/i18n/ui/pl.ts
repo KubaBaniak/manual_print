@@ -1,5 +1,7 @@
 import type { PageKey } from '@/i18n/routes';
 
+import { formsPl } from './forms-pl';
+
 // Formy liczby mnogiej wg Intl.PluralRules; brakujące kategorie przechodzą na `other`.
 export type PluralForms = Partial<Record<Intl.LDMLPluralRule, string>> & { other: string };
 
@@ -113,6 +115,7 @@ export const pl = {
     copy: 'kopia',
     finishesLabel: 'Uszlachetnienia',
   },
+  forms: formsPl,
   footer: {
     company: 'Firma',
     sheet: 'Arkusz',

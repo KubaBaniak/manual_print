@@ -4,6 +4,7 @@ import '@/styles/global.css';
 import '@/styles/fonts.css';
 import FontPreload from '@/components/layout/FontPreload.astro';
 import Motion from '@/components/layout/Motion.astro';
+import QuickContactDialog from '@/components/layout/QuickContactDialog.astro';
 import SeoHead, { type SeoProps } from '@/components/layout/SeoHead.astro';
 import SiteFooter from '@/components/layout/SiteFooter.astro';
 import SiteHeader from '@/components/layout/SiteHeader.astro';
@@ -58,6 +59,7 @@ const { lang, alternates } = seoProps;
       <slot />
     </main>
     <SiteFooter lang={lang} />
+    <QuickContactDialog lang={lang} />
     <Motion />
   </body>
 </html>

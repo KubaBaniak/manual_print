@@ -1,0 +1,101 @@
+/* Wspólne elementy formularzy z makiety wariantu 6: siatka pól, pole z etykietą, zgoda RODO.
+   Używane przez okno szybkiego kontaktu (quick-contact.css) i formularz wyceny. */
+@layer components {
+  .fields {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.9rem;
+
+    @media (max-width: 860px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    @media (max-width: 640px) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .f {
+    display: grid;
+    gap: 0.35rem;
+    min-width: 0;
+
+    &.wide {
+      grid-column: 1 / -1;
+    }
+    &.half {
+      grid-column: span 2;
+
+      @media (max-width: 860px) {
+        grid-column: 1 / -1;
+      }
+    }
+    & label {
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    & input,
+    & select,
+    & textarea {
+      font: 400 1rem var(--font-body);
+      color: var(--color-ink);
+      background: var(--color-paper);
+      border: 1.5px solid var(--color-rule-strong);
+      padding: 0.7rem 0.75rem;
+      width: 100%;
+      min-width: 0;
+      border-radius: 0;
+      transition: border-color 0.2s;
+
+      &:focus {
+        outline: none;
+        border-color: var(--color-cyan-ink);
+        box-shadow: 0 0 0 3px var(--color-cyan-tint);
+      }
+      /* Błąd: kolor krawędzi to nie jedyny sygnał, komunikat jest w linii statusu (aria-live). */
+      &[aria-invalid='true'] {
+        border-color: var(--color-magenta-deep);
+      }
+    }
+    & textarea {
+      min-height: 96px;
+      resize: vertical;
+    }
+    & .hint {
+      font: 400 0.7rem var(--font-mono);
+      color: var(--color-ink-soft);
+    }
+  }
+  .consent {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.6rem;
+    font-size: 0.82rem;
+    color: var(--color-ink-soft);
+    align-items: start;
+
+    & input {
+      width: 18px;
+      height: 18px;
+      margin: 0.1rem 0 0;
+      accent-color: var(--color-ink);
+    }
+    & a {
+      text-underline-offset: 0.2em;
+    }
+    /* Dotyk: cały wiersz zgody ma co najmniej 44 px wysokości (WCAG 2.5.5) */
+    @media (pointer: coarse) {
+      min-height: 44px;
+      align-items: center;
+
+      & input {
+        width: 24px;
+        height: 24px;
+        margin: 0;
+      }
+    }
+  }
+  /* Widżet Turnstile (miejsce zarezerwowane tylko, gdy coś w nim jest). */
+  .turnstile-box:not(:empty) {
+    margin-top: 0.8rem;
+    min-height: 65px;
+  }
+}

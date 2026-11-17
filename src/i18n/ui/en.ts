@@ -1,3 +1,4 @@
+import { formsEn } from './forms-en';
 import type { Dictionary } from './pl';
 
 export const en: Dictionary = {
@@ -110,6 +111,7 @@ export const en: Dictionary = {
     copy: 'copy',
     finishesLabel: 'Finishes',
   },
+  forms: formsEn,
   footer: {
     company: 'Company',
     sheet: 'Sheet',

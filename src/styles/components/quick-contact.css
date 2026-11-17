@@ -1,0 +1,97 @@
+/* Okno szybkiego kontaktu (QuickContact.tsx), 1:1 z makiety wariantu 6 (.qc*). */
+@layer components {
+  .qc {
+    border: 1.5px solid var(--color-ink);
+    padding: 0;
+    width: min(560px, calc(100vw - 32px));
+    max-height: calc(100dvh - 32px);
+    background: var(--color-paper);
+    color: var(--color-ink);
+    /* Wyśrodkowanie z ramką 16 px także w przeglądarkach bez domyślnych marginesów dialogu */
+    margin: auto;
+
+    &::backdrop {
+      background: rgb(30 26 32 / 0.6);
+    }
+    & [hidden] {
+      display: none !important;
+    }
+    & .fields {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+
+      @media (max-width: 640px) {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  }
+  .qc-in {
+    padding: clamp(1.2rem, 4vw, 2rem);
+    display: grid;
+    gap: 1.1rem;
+  }
+  .qc-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    gap: 1rem;
+  }
+  .qc-title {
+    font-size: clamp(1.3rem, 3vw, 1.6rem);
+    margin-top: 0.5rem;
+  }
+  .qc-x {
+    flex: none;
+    background: none;
+    border: 1.5px solid var(--color-ink);
+    width: 38px;
+    height: 38px;
+    cursor: pointer;
+    font: 600 1.1rem var(--font-body);
+    color: var(--color-ink);
+
+    @media (pointer: coarse) {
+      width: 44px;
+      height: 44px;
+    }
+  }
+  .qc-intro {
+    color: var(--color-ink-soft);
+    margin-bottom: 1rem;
+  }
+  .qc .consent {
+    margin-top: 1rem;
+  }
+  /* Linia statusu: tusz, nie magenta (magenta ma za mały kontrast jako kolor tekstu); błąd oznacza magentowy znacznik. */
+  .qc-status {
+    min-height: 1.2em;
+    margin-top: 0.6rem;
+    color: var(--color-ink);
+
+    &[data-state='error'] {
+      padding-left: 0.6rem;
+      border-left: 3px solid var(--color-magenta);
+    }
+  }
+  .qc-sent:focus {
+    outline: none;
+  }
+  .qc-foot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 1.6rem;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .qc .btn:disabled {
+    cursor: progress;
+    opacity: 0.7;
+  }
+  /* Honeypot: poza ekranem, niedostępny dla czytników (aria-hidden) i klawiatury (tabindex -1). */
+  .qc-trap {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+}

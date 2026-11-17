@@ -1,0 +1,39 @@
+---
+// Okno szybkiego kontaktu (wyspa React) montowane raz w układzie strony; otwierają je elementy [data-quick].
+import { QuickContact } from '@/components/islands/QuickContact';
+import { url, type Lang } from '@/i18n/routes';
+import { getUi, localize } from '@/i18n/ui';
+import { getCompany } from '@/lib/content/queries';
+import { formatMessage } from '@/lib/forms/client/format';
+import { TURNSTILE_TEST_SITE_KEY } from '@/lib/forms/client/turnstile-client';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const ui = getUi(lang);
+const { quick, errors, api, privacyLink, turnstileLabel } = ui.forms;
+const company = await getCompany();
+const hours = company ? localize(company.godziny, lang) : '';
+// Klucz strony Turnstile jest publiczny, ale wpada do HTML przy buildzie (patrz .dev.vars.example).
+const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || TURNSTILE_TEST_SITE_KEY;
+const copy = {
+  eyebrow: ui.quickContact,
+  intro: formatMessage(quick.intro, { hours }),
+  quick,
+  errors,
+  api,
+  privacyLink,
+  turnstileLabel,
+};
+---
+
+<QuickContact
+  client:idle
+  lang={lang}
+  siteKey={siteKey}
+  copy={copy}
+  privacyHref={url(lang, 'privacy')}
+  quoteHref={`${url(lang, 'home')}#wycena`}
+/>
