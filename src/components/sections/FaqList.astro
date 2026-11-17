@@ -1,0 +1,24 @@
+---
+/** Pytania i odpowiedzi usługi: natywne <details> (działa bez JS). FAQPage JSON-LD dodaje widok. */
+import SubSection from '@/components/ui/SubSection.astro';
+
+interface Props {
+  items: { pytanie: string; odpowiedz: string }[];
+  title: string;
+}
+
+const { items, title } = Astro.props;
+---
+
+{items.length > 0 && (
+  <SubSection title={title} id="faq" rule class="svc-faq-sec">
+    <div class="svc-faq" data-a="stagger">
+      {items.map((item) => (
+        <details>
+          <summary>{item.pytanie}</summary>
+          <p>{item.odpowiedz}</p>
+        </details>
+      ))}
+    </div>
+  </SubSection>
+)}

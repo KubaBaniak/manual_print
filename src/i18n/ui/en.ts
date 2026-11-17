@@ -1,5 +1,6 @@
 import { formsEn } from './forms-en';
 import type { Dictionary } from './pl';
+import { subOfferEn } from './sub-offer-en';
 
 export const en: Dictionary = {
   langName: 'English',
@@ -132,6 +133,7 @@ export const en: Dictionary = {
     finishesLabel: 'Finishes',
   },
   forms: formsEn,
+  subOffer: subOfferEn,
   footer: {
     company: 'Company',
     sheet: 'Sheet',

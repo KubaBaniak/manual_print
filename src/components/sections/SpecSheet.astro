@@ -1,0 +1,23 @@
+---
+/** Tabela specyfikacji usługi jako „karta techniczna” (styl: sub-offer.css, `.svc-spec`). */
+interface Props {
+  rows: { parametr: string; wartosc: string }[];
+  caption: string;
+}
+
+const { rows, caption } = Astro.props;
+---
+
+{rows.length > 0 && (
+  <table class="svc-spec">
+    <caption>{caption}</caption>
+    <tbody>
+      {rows.map((row) => (
+        <tr>
+          <th scope="row">{row.parametr}</th>
+          <td>{row.wartosc}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+)}

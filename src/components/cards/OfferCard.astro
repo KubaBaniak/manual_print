@@ -11,9 +11,11 @@ import { slugOf } from '@/lib/content/ids';
 interface Props {
   entry: CollectionEntry<'uslugi'>;
   lang: Lang;
+  /** Podstrony: link do wyceny na stronie głównej dla produktu (domyślnie `#wycena` w tej samej stronie). */
+  quoteHref?: (product: string) => string;
 }
 
-const { entry, lang } = Astro.props;
+const { entry, lang, quoteHref } = Astro.props;
 const { data } = entry;
 const card = data.karta;
 const ui = getUi(lang).offer;
@@ -52,7 +54,7 @@ const splitSpecs = card.specyfikacje.length > 1;
     </ul>
   )}
 
-  {isFlag && <OfferActions actions={card.przyciski} primary />}
+  {isFlag && <OfferActions actions={card.przyciski} quoteHref={quoteHref} primary />}
 
   {card.specyfikacje.length > 0 && (
     <div class:list={[splitSpecs && 'spec-split']}>
@@ -73,5 +75,5 @@ const splitSpecs = card.specyfikacje.length > 1;
   )}
 
   {card.oprawy.length > 0 && <OfferBindings bindings={card.oprawy} />}
-  {!isFlag && <OfferActions actions={card.przyciski} />}
+  {!isFlag && <OfferActions actions={card.przyciski} quoteHref={quoteHref} />}
 </article>

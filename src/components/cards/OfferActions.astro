@@ -6,6 +6,8 @@ interface Props {
   actions: { produkt: string; tekst: string }[];
   /** Karta flagowa: pierwszy przycisk jest wypełniony, reszta to linki ze strzałką. */
   primary?: boolean;
+  /** Cel linku dla produktu; domyślnie `#wycena` na tej samej stronie. Podstrony linkują do strony głównej. */
+  quoteHref?: (product: string) => string;
 }
 
 /**
@@ -14,18 +16,24 @@ interface Props {
  */
 const QUOTE_HREF = '#wycena';
 
-const { actions, primary = false } = Astro.props;
+const { actions, primary = false, quoteHref = () => QUOTE_HREF } = Astro.props;
 ---
 
 {actions.length > 0 && (
   <div class="offer-actions">
     {actions.map((action, index) =>
       primary && index === 0 ? (
-        <Button href={QUOTE_HREF} variant="dark" size="sm" arrow="→" data-product={action.produkt}>
+        <Button
+          href={quoteHref(action.produkt)}
+          variant="dark"
+          size="sm"
+          arrow="→"
+          data-product={action.produkt}
+        >
           {action.tekst}
         </Button>
       ) : (
-        <LinkArrow href={QUOTE_HREF} data-product={action.produkt}>
+        <LinkArrow href={quoteHref(action.produkt)} data-product={action.produkt}>
           {action.tekst}
         </LinkArrow>
       ),

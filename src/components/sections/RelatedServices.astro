@@ -1,0 +1,39 @@
+---
+/** „Zobacz też”: pozostałe usługi jako zwarte karty z ikoną i strzałką. */
+import type { CollectionEntry } from 'astro:content';
+
+import Icon from '@/components/ui/Icon.astro';
+import LinkArrow from '@/components/ui/LinkArrow.astro';
+import SubSection from '@/components/ui/SubSection.astro';
+import { url, type Lang } from '@/i18n/routes';
+import { getUi } from '@/i18n/ui';
+import { slugOf } from '@/lib/content/ids';
+
+interface Props {
+  services: CollectionEntry<'uslugi'>[];
+  lang: Lang;
+}
+
+const { services, lang } = Astro.props;
+const ui = getUi(lang);
+---
+
+{services.length > 0 && (
+  <SubSection title={ui.subOffer.relatedTitle} id="related" rule>
+    <div class="svc-related" data-a="stagger">
+      {services.map((service) => (
+        <article>
+          <Icon name={service.data.ikona} size="lg" />
+          <h3>
+            <a href={url(lang, 'offer', slugOf(service.id))}>{service.data.tytul}</a>
+          </h3>
+          {service.data.lead && <p>{service.data.lead}</p>}
+          <LinkArrow href={url(lang, 'offer', slugOf(service.id))}>{ui.more}</LinkArrow>
+        </article>
+      ))}
+    </div>
+    <p class="svc-all">
+      <LinkArrow href={url(lang, 'offer')}>{ui.subOffer.allOffer}</LinkArrow>
+    </p>
+  </SubSection>
+)}

@@ -1,0 +1,39 @@
+---
+/**
+ * Ciemny pas z wezwaniem do wyceny na końcu podstron oferty (styl: src/styles/components/sub-offer.css).
+ * `product`: klucz produktu wyceny; link prowadzi do sekcji wyceny na stronie głównej z `?produkt=`
+ * (formularz czyta adres, a `data-product` obsługuje też klik przed hydracją). Szybki kontakt: `data-quick`.
+ */
+import Button from '@/components/ui/Button.astro';
+import Eyebrow from '@/components/ui/Eyebrow.astro';
+import { url, type Lang } from '@/i18n/routes';
+import { getUi } from '@/i18n/ui';
+import { quoteHref } from '@/lib/content/service-product';
+
+interface Props {
+  lang: Lang;
+  product?: string;
+}
+
+const { lang, product } = Astro.props;
+const ui = getUi(lang);
+const copy = ui.subOffer;
+---
+
+<section class="sub-cta" aria-labelledby="sub-cta-t">
+  <div class="wrap">
+    <div class="sub-cta-box" data-a="fade">
+      <Eyebrow dot="yellow">{copy.ctaEyebrow}</Eyebrow>
+      <h2 id="sub-cta-t">{copy.ctaTitle}</h2>
+      <p>{copy.ctaLead}</p>
+      <div class="sub-cta-actions">
+        <Button href={quoteHref(lang, product)} arrow="→" data-product={product}>
+          {ui.cta}
+        </Button>
+        <a class="link-arrow" href={url(lang, 'contact')} data-quick>
+          {ui.quickContact}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

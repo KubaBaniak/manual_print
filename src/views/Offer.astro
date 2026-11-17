@@ -1,13 +1,16 @@
 ---
 import { getEntry, render } from 'astro:content';
 
-import ServiceGrid from '@/components/sections/ServiceGrid.astro';
+import OfferCard from '@/components/cards/OfferCard.astro';
+import SubCta from '@/components/sections/SubCta.astro';
+import Button from '@/components/ui/Button.astro';
 import PageHeader from '@/components/ui/PageHeader.astro';
 import SubSection from '@/components/ui/SubSection.astro';
-import type { Lang } from '@/i18n/routes';
+import { url, type Lang } from '@/i18n/routes';
 import { getUi } from '@/i18n/ui';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { getServices } from '@/lib/content/queries';
+import { quoteHref } from '@/lib/content/service-product';
 import type { Alternates } from '@/lib/routing/pages';
 
 interface Props {
@@ -16,7 +19,8 @@ interface Props {
 }
 
 const { lang, alternates } = Astro.props;
-const title = getUi(lang).nav.offer;
+const ui = getUi(lang);
+const title = ui.nav.offer;
 const entry = await getEntry('oferta', `${lang}/oferta`);
 const data = entry?.data;
 const Content = entry ? (await render(entry)).Content : undefined;
@@ -30,13 +34,32 @@ const services = await getServices(lang);
   description={data?.seo.description || data?.lead}
   noindex={data?.seo.noindex}
 >
-  <PageHeader title={title} lead={data?.lead} />
-  <ServiceGrid services={services} lang={lang} />
+  <PageHeader title={title} lead={data?.lead} eyebrow={ui.subOffer.eyebrow} dot="cyan">
+    <div class="offer-head-actions">
+      <Button href={quoteHref(lang)} arrow="→">
+        {ui.cta}
+      </Button>
+      <a class="link-arrow" href={url(lang, 'contact')} data-quick>
+        {ui.quickContact}
+      </a>
+    </div>
+  </PageHeader>
+
+  <SubSection class="offer-page" id="uslugi">
+    <div class="offer" data-a="stagger">
+      {services.map((service) => (
+        <OfferCard entry={service} lang={lang} quoteHref={(product) => quoteHref(lang, product)} />
+      ))}
+    </div>
+  </SubSection>
+
   {Content && (
-    <SubSection rule>
-      <div class="tresc">
+    <SubSection tone="white" class="offer-prose-sec">
+      <div class="tresc offer-prose">
         <Content />
       </div>
     </SubSection>
   )}
+
+  <SubCta lang={lang} />
 </BaseLayout>

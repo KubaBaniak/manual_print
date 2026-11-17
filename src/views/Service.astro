@@ -2,15 +2,19 @@
 import { Image } from 'astro:assets';
 import { render, type CollectionEntry } from 'astro:content';
 
+import FaqList from '@/components/sections/FaqList.astro';
 import PortfolioGrid from '@/components/sections/PortfolioGrid.astro';
-import CtaLink from '@/components/ui/CtaLink.astro';
-import Faq from '@/components/ui/Faq.astro';
+import RelatedServices from '@/components/sections/RelatedServices.astro';
+import SpecSheet from '@/components/sections/SpecSheet.astro';
+import SubCta from '@/components/sections/SubCta.astro';
+import Button from '@/components/ui/Button.astro';
 import PageHeader from '@/components/ui/PageHeader.astro';
-import SpecTable from '@/components/ui/SpecTable.astro';
+import SubSection from '@/components/ui/SubSection.astro';
 import { url, type Lang } from '@/i18n/routes';
 import { getUi } from '@/i18n/ui';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { getPortfolio } from '@/lib/content/queries';
+import { getPortfolio, getServices } from '@/lib/content/queries';
+import { productForService, quoteHref } from '@/lib/content/service-product';
 import type { Alternates } from '@/lib/routing/pages';
 import { breadcrumbs, faqPage } from '@/lib/seo/json-ld';
 
@@ -24,7 +28,9 @@ const { lang, alternates, entry } = Astro.props;
 const ui = getUi(lang);
 const { data } = entry;
 const { Content } = await render(entry);
+const product = productForService(data.klucz);
 const portfolio = await getPortfolio((item) => item.data.kategoria === data.klucz);
+const related = (await getServices(lang)).filter((service) => service.id !== entry.id);
 const site = Astro.site ?? new URL('https://www.manualprint.pl');
 const trail: [string, string][] = [
   [ui.nav.home, url(lang, 'home')],
@@ -47,31 +53,49 @@ const jsonLd = [breadcrumbs(site, trail), ...(data.faq.length > 0 ? [faqPage(dat
   <PageHeader
     title={data.tytul}
     lead={data.lead}
+    eyebrow={ui.subOffer.serviceEyebrow}
+    icon={data.ikona}
     crumbs={[{ href: url(lang, 'offer'), label: ui.nav.offer }]}
-  />
-  <div class="grid gap-10 lg:grid-cols-[1fr_minmax(0,24rem)]">
-    <div class="tresc">
-      <Content />
+  >
+    <div class="offer-head-actions">
+      <Button href={quoteHref(lang, product)} arrow="→" data-product={product}>
+        {ui.cta}
+      </Button>
+      <a class="link-arrow" href={url(lang, 'contact')} data-quick>
+        {ui.quickContact}
+      </a>
     </div>
-    <aside class="flex flex-col gap-6">
-      {data.zdjecie && (
-        <Image
-          src={data.zdjecie}
-          alt=""
-          widths={[400, 800]}
-          sizes="(min-width: 1024px) 24rem, 100vw"
-          class="h-auto w-full"
-        />
-      )}
-      <SpecTable rows={data.specyfikacja} caption={ui.spec} />
-      <CtaLink href={url(lang, 'contact')}>{ui.cta}</CtaLink>
-    </aside>
-  </div>
-  <Faq items={data.faq} title={ui.faq} />
+    {data.zdjecie && (
+      <Image
+        slot="aside"
+        src={data.zdjecie}
+        alt=""
+        widths={[400, 800]}
+        sizes="(min-width: 960px) 22rem, 100vw"
+        class="svc-photo"
+      />
+    )}
+  </PageHeader>
+
+  <SubSection class="svc-body">
+    <div class="svc-layout">
+      <div class="tresc">
+        <Content />
+      </div>
+      <aside class="svc-side" data-a="fade">
+        <SpecSheet rows={data.specyfikacja} caption={ui.spec} />
+      </aside>
+    </div>
+  </SubSection>
+
+  <FaqList items={data.faq} title={ui.faq} />
+
   {portfolio.length > 0 && (
-    <section class="mt-12">
-      <h2 class="mb-4 text-2xl font-bold">{ui.nav.portfolio}</h2>
+    <SubSection title={ui.nav.portfolio} id="realizacje" rule>
       <PortfolioGrid items={portfolio} lang={lang} />
-    </section>
+    </SubSection>
   )}
+
+  <RelatedServices services={related} lang={lang} />
+  <SubCta lang={lang} product={product} />
 </BaseLayout>
