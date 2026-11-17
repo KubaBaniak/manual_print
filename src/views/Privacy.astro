@@ -7,6 +7,7 @@ import type { Lang } from '@/i18n/routes';
 import { getUi } from '@/i18n/ui';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import type { Alternates } from '@/lib/routing/pages';
+import { trailJsonLd } from '@/lib/seo/json-ld';
 
 interface Props {
   lang: Lang;
@@ -22,6 +23,8 @@ const rendered = entry ? await render(entry) : undefined;
 const Content = rendered?.Content;
 // Spis treści: tylko nagłówki główne (## 1. …); podpunkty (###) zostają w treści.
 const toc = (rendered?.headings ?? []).filter((heading) => heading.depth === 2);
+const site = Astro.site ?? new URL('https://www.manualprint.pl');
+const jsonLd = trailJsonLd({ site, lang, current: [title, Astro.url.pathname] });
 ---
 
 <BaseLayout
@@ -30,6 +33,7 @@ const toc = (rendered?.headings ?? []).filter((heading) => heading.depth === 2);
   title={data?.seo.title || title}
   description={data?.seo.description}
   noindex={data?.seo.noindex}
+  jsonLd={jsonLd}
 >
   <PageHeader title={title} eyebrow={ui.nav.privacy} dot="ink" />
   {Content && (

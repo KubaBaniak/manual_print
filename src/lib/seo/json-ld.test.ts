@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'vitest';
 
+import { getUi } from '@/i18n/ui';
 import type { Company } from '@/lib/content/queries';
-import { article, localBusiness } from '@/lib/seo/json-ld';
+import { article, localBusiness, trailJsonLd } from '@/lib/seo/json-ld';
+
+const SITE = new URL('https://www.manualprint.pl');
 
 const company = {
   nazwaKrotka: 'Manual Print',
@@ -36,6 +39,36 @@ describe('localBusiness', () => {
     expect(data['logo']).toBe('https://x.pl/logo.png');
     expect(data['image']).toBe('https://x.pl/logo.png');
     expect(localBusiness(company, { logo: 'l', image: 'i' })['image']).toBe('i');
+  });
+});
+
+describe('trailJsonLd', () => {
+  it('adds home and parent pages before the current page, in order', () => {
+    const data = trailJsonLd({
+      site: SITE,
+      lang: 'en',
+      parents: ['offer'],
+      current: ['CMR forms', '/en/offer/cmr-forms/'],
+    });
+    const ui = getUi('en');
+    expect(data).toMatchObject({
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { position: 1, name: ui.nav.home, item: 'https://www.manualprint.pl/en/' },
+        { position: 2, name: ui.nav.offer, item: 'https://www.manualprint.pl/en/offer/' },
+        {
+          position: 3,
+          name: 'CMR forms',
+          item: 'https://www.manualprint.pl/en/offer/cmr-forms/',
+        },
+      ],
+    });
+  });
+
+  it('builds a two-item trail for a page directly under home', () => {
+    const data = trailJsonLd({ site: SITE, lang: 'pl', current: ['Kontakt', '/kontakt/'] });
+    expect(data['itemListElement']).toHaveLength(2);
+    expect(data).toMatchObject({ itemListElement: [{}, { name: 'Kontakt' }] });
   });
 });
 

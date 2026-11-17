@@ -51,7 +51,7 @@ const words = WORD.toUpperCase().split(' ');
           {words.map((word) => (
             <span class="type-word">
               {[...word].map((letter) => (
-                <i>{letter}</i>
+                <i data-l={letter} />
               ))}
             </span>
           ))}

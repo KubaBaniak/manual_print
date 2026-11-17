@@ -12,6 +12,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import { getServices } from '@/lib/content/queries';
 import { quoteHref } from '@/lib/content/service-product';
 import type { Alternates } from '@/lib/routing/pages';
+import { trailJsonLd } from '@/lib/seo/json-ld';
 
 interface Props {
   lang: Lang;
@@ -25,6 +26,8 @@ const entry = await getEntry('oferta', `${lang}/oferta`);
 const data = entry?.data;
 const Content = entry ? (await render(entry)).Content : undefined;
 const services = await getServices(lang);
+const site = Astro.site ?? new URL('https://www.manualprint.pl');
+const jsonLd = trailJsonLd({ site, lang, current: [title, Astro.url.pathname] });
 ---
 
 <BaseLayout
@@ -33,6 +36,7 @@ const services = await getServices(lang);
   title={data?.seo.title || title}
   description={data?.seo.description || data?.lead}
   noindex={data?.seo.noindex}
+  jsonLd={jsonLd}
 >
   <PageHeader title={title} lead={data?.lead} eyebrow={ui.subOffer.eyebrow} dot="cyan">
     <div class="offer-head-actions">

@@ -12,6 +12,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import { getCompany } from '@/lib/content/queries';
 import type { Alternates } from '@/lib/routing/pages';
 import { companyJsonLd } from '@/lib/seo/company-json-ld';
+import { trailJsonLd } from '@/lib/seo/json-ld';
 
 interface Props {
   lang: Lang;
@@ -23,6 +24,11 @@ const ui = getUi(lang);
 const data = (await getEntry('kontakt', `${lang}/kontakt`))?.data;
 const quote = (await getEntry('home', `${lang}/home`))?.data.wycena;
 const company = await getCompany();
+const site = Astro.site ?? new URL('https://www.manualprint.pl');
+const jsonLd = [
+  ...(company ? [await companyJsonLd(company, Astro.site)] : []),
+  trailJsonLd({ site, lang, current: [ui.nav.contact, Astro.url.pathname] }),
+];
 ---
 
 <BaseLayout
@@ -31,7 +37,7 @@ const company = await getCompany();
   title={data?.seo.title || ui.nav.contact}
   description={data?.seo.description || data?.lead}
   noindex={data?.seo.noindex}
-  jsonLd={company && (await companyJsonLd(company, Astro.site))}
+  jsonLd={jsonLd}
 >
   <PageHeader title={ui.nav.contact} lead={data?.lead} eyebrow={ui.address} dot="cyan" />
   {company && (

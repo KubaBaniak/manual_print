@@ -76,6 +76,11 @@
       place-items: center;
       font: 900 19px / 1 var(--font-display);
       font-style: normal;
+
+      /* Litera w pseudoelemencie, nie w tekście: widoczny tekst przycisku nie koliduje z jego nazwą (aria-label). */
+      &::before {
+        content: attr(data-l);
+      }
     }
     /* Metal: litery lustrzane, jak na prawdziwej czcionce. */
     &.metal {

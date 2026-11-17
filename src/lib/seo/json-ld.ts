@@ -1,6 +1,8 @@
 // Dane strukturalne schema.org (JSON-LD).
 import type { CollectionEntry } from 'astro:content';
 
+import { url, type Lang, type PageKey } from '@/i18n/routes';
+import { getUi } from '@/i18n/ui';
 import type { Company } from '@/lib/content/queries';
 
 const SITE = 'https://www.manualprint.pl';
@@ -77,6 +79,26 @@ export function breadcrumbs(site: URL, items: [name: string, path: string][]): J
       item: new URL(path, site).href,
     })),
   };
+}
+
+export interface TrailLdInput {
+  site: URL;
+  lang: Lang;
+  /** Bieżąca strona: ta sama nazwa co w H1 i adres z `Astro.url.pathname`. */
+  current: [name: string, href: string];
+  /** Strony nadrzędne między główną a bieżącą (kolejność jak w okruszkach); etykiety i adresy z `ui.nav`/`url()`. */
+  parents?: Exclude<PageKey, 'home'>[];
+}
+
+/** BreadcrumbList 1:1 z widocznymi okruszkami PageHeader: strona główna dokładana automatycznie. */
+export function trailJsonLd({ site, lang, current, parents = [] }: TrailLdInput): JsonLd {
+  const ui = getUi(lang);
+  const trail: [string, string][] = [
+    [ui.nav.home, url(lang, 'home')],
+    ...parents.map((key): [string, string] => [ui.nav[key], url(lang, key)]),
+    current,
+  ];
+  return breadcrumbs(site, trail);
 }
 
 export interface ArticleLdInput {

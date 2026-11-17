@@ -9,7 +9,7 @@ import { getUi } from '@/i18n/ui';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { getCompany } from '@/lib/content/queries';
 import type { Alternates } from '@/lib/routing/pages';
-import { jobPosting } from '@/lib/seo/json-ld';
+import { jobPosting, trailJsonLd } from '@/lib/seo/json-ld';
 
 interface Props {
   alternates: Alternates;
@@ -28,6 +28,16 @@ const lists = [
   { title: ui.jobReqs, items: data.wymagania },
   { title: ui.jobOffer, items: data.oferujemy },
 ].filter((list) => list.items.length > 0);
+const site = Astro.site ?? new URL('https://www.manualprint.pl');
+const jsonLd = [
+  ...(company ? [jobPosting(entry, company)] : []),
+  trailJsonLd({
+    site,
+    lang: LANG,
+    parents: ['careers'],
+    current: [data.stanowisko, Astro.url.pathname],
+  }),
+];
 ---
 
 <BaseLayout
@@ -35,7 +45,7 @@ const lists = [
   alternates={alternates}
   title={data.stanowisko}
   description={`${data.stanowisko}, ${data.miejsce}. ${ui.jobWorkTime}: ${ui.jobType[data.wymiar]}. Manual Print.`}
-  jsonLd={company && jobPosting(entry, company)}
+  jsonLd={jsonLd}
 >
   <PageHeader
     title={data.stanowisko}

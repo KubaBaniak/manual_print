@@ -3,7 +3,9 @@ import { getImage } from 'astro:assets';
 
 import type { ImageMetadata } from 'astro';
 
-import defaultOgImage from '@/assets/images/home/film.webp';
+import ogDe from '@/assets/images/marka/og-de.png';
+import ogEn from '@/assets/images/marka/og-en.png';
+import ogPl from '@/assets/images/marka/og-pl.png';
 import { OG_LOCALE, type Lang } from '@/i18n/routes';
 import type { Alternates } from '@/lib/routing/pages';
 
@@ -30,17 +32,23 @@ const canonical = absolute(Astro.url.pathname);
 const fullTitle = title.includes('Manual Print') ? title : `${title} | Manual Print`;
 // Kadr 1,91:1 (1200×630); gdy źródło jest mniejsze, Astro nie powiększa, więc deklarujemy faktyczne wymiary z wyniku.
 const OG_RATIO = 1200 / 630;
-const ogSource = ogImage ?? defaultOgImage;
+// Domyślny obraz OG: osobny dla każdego języka (nagłówek marki), zdjęcie strony ma pierwszeństwo.
+const DEFAULT_OG = {
+  pl: { image: ogPl, alt: 'Manual Print: drukarnia, która dotrzymuje terminów' },
+  en: { image: ogEn, alt: 'Manual Print: a printer that keeps its deadlines' },
+  de: { image: ogDe, alt: 'Manual Print: eine Druckerei, die Termine einhält' },
+} as const;
+const ogSource = ogImage ?? DEFAULT_OG[lang].image;
 const ogWidth = Math.min(1200, ogSource.width, Math.floor(ogSource.height * OG_RATIO));
 const ogImageData = await getImage({
   src: ogSource,
   width: ogWidth,
   height: Math.round(ogWidth / OG_RATIO),
   fit: 'cover',
-  format: 'jpg',
+  format: ogImage ? 'jpg' : 'png',
 });
 const ogImageUrl = absolute(ogImageData.src);
-const ogAlt = ogImage ? ogImageAlt : 'Manual Print';
+const ogAlt = ogImage ? ogImageAlt : DEFAULT_OG[lang].alt;
 const robotsNoindex = noindex === true || import.meta.env.PUBLIC_NOINDEX === '1';
 const xDefault = alternates.pl ?? alternates[lang];
 ---

@@ -20,6 +20,7 @@ import {
   getValidCertificates,
 } from '@/lib/content/queries';
 import type { Alternates } from '@/lib/routing/pages';
+import { trailJsonLd } from '@/lib/seo/json-ld';
 
 interface Props {
   lang: Lang;
@@ -46,6 +47,8 @@ const jumps = [
   { id: 'iso', label: ui.certificates, show: showIso },
   { id: 'dane-firmy', label: ui.aboutPage.company, show: Boolean(company) },
 ].filter((jump) => jump.show);
+const site = Astro.site ?? new URL('https://www.manualprint.pl');
+const jsonLd = trailJsonLd({ site, lang, current: [ui.nav.about, Astro.url.pathname] });
 ---
 
 <BaseLayout
@@ -55,6 +58,7 @@ const jumps = [
   title={data?.seo.title || ui.nav.about}
   description={data?.seo.description || data?.lead}
   noindex={data?.seo.noindex}
+  jsonLd={jsonLd}
 >
   <PageHeader title={ui.nav.about} eyebrow={home?.historia.nadtytul} lead={data?.lead} />
 

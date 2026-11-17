@@ -9,6 +9,7 @@ import { getUi } from '@/i18n/ui';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { getPortfolio } from '@/lib/content/queries';
 import type { Alternates } from '@/lib/routing/pages';
+import { trailJsonLd } from '@/lib/seo/json-ld';
 
 interface Props {
   lang: Lang;
@@ -21,9 +22,18 @@ const title = ui.nav.portfolio;
 // Nagłówek i lead z sekcji „Realizacje” strony głównej (jedno miejsce w CMS); kolejność według pola `kolejnosc`.
 const section = (await getEntry('home', `${lang}/home`))?.data.realizacje;
 const items = await getPortfolio();
+const site = Astro.site ?? new URL('https://www.manualprint.pl');
+const jsonLd = trailJsonLd({ site, lang, current: [title, Astro.url.pathname] });
 ---
 
-<BaseLayout bleed lang={lang} alternates={alternates} title={title} description={section?.lead}>
+<BaseLayout
+  bleed
+  lang={lang}
+  alternates={alternates}
+  title={title}
+  description={section?.lead}
+  jsonLd={jsonLd}
+>
   <PageHeader title={title} eyebrow={section?.naglowek} dot="yellow" lead={section?.lead} />
   <PortfolioSheets items={items} lang={lang} />
   <PageCta lang={lang} title={ui.portfolioPage.ctaTitle} lead={ui.portfolioPage.ctaLead} />

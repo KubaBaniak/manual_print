@@ -11,6 +11,7 @@ import { getUi } from '@/i18n/ui';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { getCompany, getJobOffers } from '@/lib/content/queries';
 import type { Alternates } from '@/lib/routing/pages';
+import { trailJsonLd } from '@/lib/seo/json-ld';
 
 interface Props {
   alternates: Alternates;
@@ -24,6 +25,8 @@ const ui = getUi(LANG);
 const data = (await getEntry('kariera', 'pl/kariera'))?.data;
 const offers = await getJobOffers();
 const company = await getCompany();
+const site = Astro.site ?? new URL('https://www.manualprint.pl');
+const jsonLd = trailJsonLd({ site, lang: LANG, current: [ui.nav.careers, Astro.url.pathname] });
 ---
 
 <BaseLayout
@@ -32,6 +35,7 @@ const company = await getCompany();
   title={data?.seo.title || ui.nav.careers}
   description={data?.seo.description || data?.lead}
   noindex={data?.seo.noindex}
+  jsonLd={jsonLd}
 >
   <PageHeader title={ui.nav.careers} lead={data?.lead} eyebrow={ui.jobs} dot="magenta" />
   <SubSection class="careers-sec">

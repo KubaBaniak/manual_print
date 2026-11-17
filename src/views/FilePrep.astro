@@ -11,6 +11,7 @@ import { url, type Lang } from '@/i18n/routes';
 import { getUi } from '@/i18n/ui';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import type { Alternates } from '@/lib/routing/pages';
+import { trailJsonLd } from '@/lib/seo/json-ld';
 
 interface Props {
   lang: Lang;
@@ -26,6 +27,8 @@ const requirements = data?.wymagania ?? [];
 const reasons = data?.powodyOdrzucenia ?? [];
 const downloads = data?.doPobrania.filter((file) => file.plik) ?? [];
 const quoteHref = `${url(lang, 'home')}#wycena`;
+const site = Astro.site ?? new URL('https://www.manualprint.pl');
+const jsonLd = trailJsonLd({ site, lang, current: [ui.nav.filePrep, Astro.url.pathname] });
 ---
 
 <BaseLayout
@@ -34,6 +37,7 @@ const quoteHref = `${url(lang, 'home')}#wycena`;
   title={data?.seo.title || ui.nav.filePrep}
   description={data?.seo.description || data?.lead}
   noindex={data?.seo.noindex}
+  jsonLd={jsonLd}
   bleed
 >
   <PageHeader title={ui.nav.filePrep} lead={data?.lead} eyebrow={ui.prep.eyebrow} icon="densitometer">

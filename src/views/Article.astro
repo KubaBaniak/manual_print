@@ -14,7 +14,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import { formatDate } from '@/lib/content/format-date';
 import { readingMinutes } from '@/lib/content/reading-time';
 import type { Alternates } from '@/lib/routing/pages';
-import { article } from '@/lib/seo/json-ld';
+import { article, trailJsonLd } from '@/lib/seo/json-ld';
 
 interface Props {
   lang: Lang;
@@ -28,13 +28,17 @@ const ui = getUi(lang);
 const { Content } = await render(entry);
 const minutes = readingMinutes(entry.body);
 const quoteHref = `${url(lang, 'home')}#wycena`;
-const jsonLd = article({
-  title: data.tytul,
-  description: data.seo.description || data.lead,
-  datePublished: data.data,
-  url: new URL(Astro.url.pathname, Astro.site ?? 'https://www.manualprint.pl').href,
-  lang,
-});
+const site = Astro.site ?? new URL('https://www.manualprint.pl');
+const jsonLd = [
+  article({
+    title: data.tytul,
+    description: data.seo.description || data.lead,
+    datePublished: data.data,
+    url: new URL(Astro.url.pathname, site).href,
+    lang,
+  }),
+  trailJsonLd({ site, lang, parents: ['guide'], current: [data.tytul, Astro.url.pathname] }),
+];
 ---
 
 <BaseLayout
