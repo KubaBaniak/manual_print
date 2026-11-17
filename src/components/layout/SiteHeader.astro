@@ -39,7 +39,7 @@ const switcher = LANGS.map((target) => ({
 <header class="site-head" data-site-header>
   <div class="wrap">
     <a class="logo" href={url(lang, 'home')} aria-label={ui.homeLabel}>
-      <Image src={logo} alt="" width={30} height={30} loading="eager" />
+      <Image src={logo} alt="" width={30} height={30} densities={[2, 3]} loading="eager" />
       manual_
       <wbr />
       print

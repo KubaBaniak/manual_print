@@ -61,7 +61,7 @@ const year = new Date().getFullYear();
     <div class="foot-grid">
       <div>
         <a class="foot-logo" href={url(lang, 'home')}>
-          <Image src={logo} alt="" width={30} height={30} />
+          <Image src={logo} alt="" width={30} height={30} densities={[2, 3]} />
           manual_print
         </a>
         {company && (
