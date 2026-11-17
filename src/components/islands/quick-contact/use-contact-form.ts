@@ -62,8 +62,10 @@ export function useContactForm(lang: Lang, turnstile: TokenSource): ContactForm 
     }
     const token = turnstile.getToken();
     if (token) void send(token);
-    else if (turnstile.failed) dispatch({ type: 'failed', error: 'turnstile' });
-    else dispatch({ type: 'waiting' });
+    else if (turnstile.failed) {
+      turnstile.reset(); // ponowne wyrenderowanie widżetu, inaczej błąd byłby trwały
+      dispatch({ type: 'failed', error: 'turnstile' });
+    } else dispatch({ type: 'waiting' });
   }
 
   return { ...state, setValue, submit, prepare };

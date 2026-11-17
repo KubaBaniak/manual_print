@@ -36,6 +36,11 @@ describe('quoteReducer', () => {
     expect(quoteReducer(atTwo, { type: 'go', step: 2, focus: true, from: 1 })).toBe(atTwo);
   });
 
+  it('keeps the current step when preselecting the already selected product', () => {
+    const onStep3 = quoteReducer(INITIAL_QUOTE_STATE, { type: 'go', step: 3, focus: false });
+    expect(quoteReducer(onStep3, { type: 'preselect', key: 'broszura' })).toBe(onStep3);
+  });
+
   it('preselects a product from an offer link without moving focus', () => {
     const state = quoteReducer(INITIAL_QUOTE_STATE, { type: 'preselect', key: 'opak' });
     expect(state).toMatchObject({ step: 2, produkt: 'opak', focusStep: false });

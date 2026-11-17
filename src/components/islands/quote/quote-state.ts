@@ -217,6 +217,7 @@ export function quoteReducer(state: QuoteState, action: QuoteAction): QuoteState
     case 'go':
       return action.from && action.from !== state.step ? state : goTo(state, action.step, action.focus);
     case 'preselect': {
+      if (state.step > 1 && state.step < 4 && state.produkt === action.key) return state;
       const base = state.step === 4 ? newQuote(state) : state;
       return goTo(selectProduct(base, action.key), 2, false);
     }

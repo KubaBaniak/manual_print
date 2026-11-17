@@ -78,6 +78,8 @@ export function submitQuote(event: FormEvent<HTMLFormElement>, options: SubmitOp
   }
   const token = turnstile.getToken();
   if (token) void send(options, { token, website: honeypotValue(event.currentTarget) });
-  else if (turnstile.failed) dispatch({ type: 'failed', error: 'turnstile' });
-  else dispatch({ type: 'waiting' });
+  else if (turnstile.failed) {
+    turnstile.reset(); // ponowne wyrenderowanie widżetu, inaczej błąd byłby trwały
+    dispatch({ type: 'failed', error: 'turnstile' });
+  } else dispatch({ type: 'waiting' });
 }

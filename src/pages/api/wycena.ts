@@ -72,8 +72,14 @@ function readJsonField(form: FormData, name: string): JsonFieldResult {
   }
 }
 
+/** Zapas na granice multipart i nagłówki części, żeby plik tuż poniżej limitu nie przekraczał limitu całego body. */
+const MULTIPART_OVERHEAD_BYTES = 16 * 1024;
+
 async function readQuote(request: Request): Promise<ReadQuoteSuccess | ReadQuoteFailure> {
-  const raw = await readBodyLimited(request, MAX_UPLOAD_BYTES);
+  const raw = await readBodyLimited(
+    request,
+    MAX_UPLOAD_BYTES + MAX_JSON_FIELD_BYTES + MULTIPART_OVERHEAD_BYTES,
+  );
   if (!raw.ok) return { ok: false, response: bodyError(raw) };
   const form = await parseFormData(raw.data, request.headers.get('content-type'));
   if (!form) return { ok: false, response: jsonError('bad_request', 400) };
