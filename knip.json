@@ -1,5 +1,6 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
   "entry": ["src/pages/**/*.astro", "keystatic.config.ts"],
-  "project": ["src/**/*.{ts,tsx,astro,css}", "*.{ts,mjs}"]
+  "project": ["src/**/*.{ts,tsx,astro,css}", "*.{ts,mjs}"],
+  "ignoreDependencies": ["@fontsource-variable/*"]
 }

@@ -1,0 +1,35 @@
+# Zakresy znakow zachowywane w podzbiorach fontow (scripts/fonts/subset.mjs).
+# Sekcja latin trafia do pliku <font>-latin.woff2, sekcja ext do <font>-ext.woff2.
+# Znaki spoza fontu (np. strzalki) sa ignorowane, przegladarka bierze je z fontu zastepczego.
+[latin]
+# Basic Latin + Latin-1 (w tym niemieckie ä ö ü ß)
+U+0020-007E
+U+00A0-00FF
+# Kreski, cudzyslowy typograficzne, wielokropek, spacje
+U+2010-2015
+U+2018-201E
+U+2020-2022
+U+2026
+U+2030
+U+2039-203A
+U+2000-200B
+U+202F
+# Euro, TM, minus i znaki zastepcze
+U+20AC
+U+2122
+U+2212
+U+2215
+U+FEFF
+U+FFFD
+# Strzalki (jesli font je ma)
+U+2190-2193
+U+2197
+[ext]
+# Polskie litery: Ą ą Ć ć Ę ę Ł ł Ń ń Ś ś Ź ź Ż ż (Ó ó sa w Latin-1). Inne znaki rozszerzone dopisz tutaj.
+U+0104-0107
+U+0118-0119
+U+0141-0144
+U+015A-015B
+U+0179-017C
+# Niemieckie wielkie ẞ
+U+1E9E

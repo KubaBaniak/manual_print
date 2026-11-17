@@ -31,6 +31,8 @@ export default defineConfig({
   ],
   vite: {
     plugins: [tailwindcss()],
+    // Małe fonty (*-ext, kilka KB) mają zostać plikami: preload i cache nie działają na data: URI.
+    build: { assetsInlineLimit: (file) => (file.endsWith('.woff2') ? false : undefined) },
   },
   // Strona jest w całości prerenderowana: obrazy optymalizujemy przy buildzie, bez Cloudflare Images i sesji KV.
   session: false,
