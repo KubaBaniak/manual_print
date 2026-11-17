@@ -2,20 +2,19 @@
 // Komunikaty błędów to KLUCZE tłumaczeń (np. 'mail.invalid'), nie gotowe zdania.
 import { z, type RefinementCtx } from 'zod';
 
-import { LANGS } from '@/i18n/routes';
+import {
+  consent,
+  contactSchema,
+  firma,
+  imie,
+  lang,
+  mail,
+  tel,
+  turnstile,
+  website,
+  type ContactInput,
+} from '@/lib/forms/contact-schema';
 import { getProduct, PRODUCT_KEYS, type SpecField } from '@/lib/forms/products';
-
-const lang = z.enum(LANGS, { message: 'required' });
-const turnstile = z
-  .string({ message: 'required' })
-  .min(1, { message: 'required' })
-  .max(4096, { message: 'too_long' });
-const consent = z.literal(true, { message: 'consent.required' });
-const website = z.string({ message: 'spam' }).max(0, { message: 'spam' }).optional().default('');
-const mail = z.email({ message: 'mail.invalid' }).max(254, { message: 'too_long' });
-const tel = z.string({ message: 'required' }).max(30, { message: 'too_long' }).optional();
-const firma = z.string({ message: 'required' }).max(120, { message: 'too_long' }).optional();
-const imie = z.string({ message: 'required' }).max(120, { message: 'too_long' }).optional();
 
 function isIsoDate(value: string): boolean {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
@@ -69,19 +68,6 @@ function addSpecIssues(spec: Record<string, string>, productKey: string, ctx: Re
   }
 }
 
-export const contactSchema = z.object({
-  wiadomosc: z.string({ message: 'required' }).min(1, { message: 'required' }).max(5000, {
-    message: 'too_long',
-  }),
-  mail,
-  tel,
-  firma,
-  zgoda: consent,
-  turnstile,
-  lang,
-  website,
-});
-
 export const quoteSchema = z
   .object({
     produkt: z.enum(PRODUCT_KEYS, { message: 'required' }),
@@ -99,5 +85,5 @@ export const quoteSchema = z
   })
   .superRefine((data, ctx) => addSpecIssues(data.spec, data.produkt, ctx));
 
-export type ContactInput = z.infer<typeof contactSchema>;
+export { contactSchema, type ContactInput };
 export type QuoteInput = z.infer<typeof quoteSchema>;

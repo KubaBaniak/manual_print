@@ -3,7 +3,7 @@
 import type { ZodError } from 'zod';
 
 import type { Lang } from '@/i18n/routes';
-import { contactSchema } from '@/lib/forms/schemas';
+import { contactSchema } from '@/lib/forms/contact-schema';
 
 export interface ContactValues {
   wiadomosc: string;

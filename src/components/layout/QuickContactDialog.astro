@@ -1,6 +1,6 @@
 ---
-// Okno szybkiego kontaktu (wyspa React) montowane raz w układzie strony; otwierają je elementy [data-quick].
-import { QuickContact } from '@/components/islands/QuickContact';
+// Okno szybkiego kontaktu (wyspa React) montowane raz w układzie strony, ale dopiero przy pierwszym zamiarze (hover/fokus/dotyk/klik)
+// elementu [data-quick]. Do tego czasu strona nie ładuje Reacta ani zod; bez JS to zwykły link do /kontakt/.
 import { url, type Lang } from '@/i18n/routes';
 import { getUi, localize } from '@/i18n/ui';
 import { getCompany } from '@/lib/content/queries';
@@ -29,11 +29,19 @@ const copy = {
 };
 ---
 
-<QuickContact
-  client:idle
-  lang={lang}
-  siteKey={siteKey}
-  copy={copy}
-  privacyHref={url(lang, 'privacy')}
-  quoteHref={`${url(lang, 'home')}#wycena`}
-/>
+<div
+  id="qc-root"
+  data-props={JSON.stringify({
+    lang,
+    siteKey,
+    copy,
+    privacyHref: url(lang, 'privacy'),
+    quoteHref: `${url(lang, 'home')}#wycena`,
+  })}
+></div>
+
+<script>
+  import { initQuickContactLoader } from '@/lib/forms/client/quick-contact-loader';
+
+  initQuickContactLoader();
+</script>

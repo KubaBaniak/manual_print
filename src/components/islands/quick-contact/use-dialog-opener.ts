@@ -15,7 +15,7 @@ interface DialogOpener {
   close: () => void;
 }
 
-export function useDialogOpener(onOpen?: () => void): DialogOpener {
+export function useDialogOpener(onOpen?: () => void, onReady?: () => void): DialogOpener {
   const dialogRef = useRef<HTMLDialogElement | null>(null);
   const openerRef = useRef<HTMLElement | null>(null);
   const onOpenRef = useRef(onOpen);
@@ -46,6 +46,8 @@ export function useDialogOpener(onOpen?: () => void): DialogOpener {
     }
     document.addEventListener('click', handleClick);
     dialog.addEventListener('close', handleClose);
+    // Nasłuchiwanie podpięte: loader może powtórzyć kliknięcie.
+    onReady?.();
     return () => {
       document.removeEventListener('click', handleClick);
       dialog.removeEventListener('close', handleClose);

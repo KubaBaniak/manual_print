@@ -1,4 +1,4 @@
-// Szybki kontakt: natywny <dialog> otwierany z każdego elementu `[data-quick]` (hydrowany `client:idle`).
+// Szybki kontakt: natywny <dialog> otwierany z każdego elementu `[data-quick]` (montowany na żądanie przez quick-contact-loader).
 // Markup i klasy 1:1 z makiety wariantu 6 (.qc*); bez JS `[data-quick]` to zwykły link do strony kontaktu.
 import { useEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
 
@@ -13,13 +13,15 @@ import { useDialogOpener } from '@/components/islands/quick-contact/use-dialog-o
 import type { Lang } from '@/i18n/routes';
 import { formatMessage } from '@/lib/forms/client/format';
 
-interface QuickContactProps {
+export interface QuickContactProps {
   lang: Lang;
   siteKey: string;
   copy: QuickContactCopy;
   privacyHref: string;
   /** Odnośnik do dokładnej wyceny (sekcja #wycena na stronie głównej). */
   quoteHref: string;
+  /** Wołane po podpięciu nasłuchiwania `[data-quick]` (ręczny montaż z loadera). */
+  onReady?: () => void;
 }
 
 function Head({ copy, close }: { copy: QuickContactCopy; close: () => void }): ReactNode {
@@ -89,20 +91,31 @@ function SentNote({ copy, mail, noteRef }: SentNoteProps): ReactNode {
   );
 }
 
-export function QuickContact({ lang, siteKey, copy, privacyHref, quoteHref }: QuickContactProps): ReactNode {
+function useFocusWhen(active: boolean): RefObject<HTMLDivElement | null> {
+  const ref = useRef<HTMLDivElement | null>(null);
+  useEffect(() => {
+    if (active) ref.current?.focus();
+  }, [active]);
+  return ref;
+}
+
+export function QuickContact({
+  lang,
+  siteKey,
+  copy,
+  privacyHref,
+  quoteHref,
+  onReady,
+}: QuickContactProps): ReactNode {
   const [activated, setActivated] = useState(false);
   const turnstile = useTurnstile({ siteKey, language: lang, enabled: activated });
   const form = useContactForm(lang, turnstile);
   const { dialogRef, close } = useDialogOpener(() => {
     setActivated(true);
     form.prepare();
-  });
-  const sentRef = useRef<HTMLDivElement | null>(null);
+  }, onReady);
   const sent = form.status === 'sent';
-
-  useEffect(() => {
-    if (sent) sentRef.current?.focus();
-  }, [sent]);
+  const sentRef = useFocusWhen(sent);
 
   return (
     <dialog
