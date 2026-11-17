@@ -9,12 +9,25 @@
     position: sticky;
     top: env(safe-area-inset-top, 0px);
     z-index: 40;
+    border-bottom: 1px solid var(--color-rule);
+    transition: box-shadow 0.3s;
+  }
+  /* Tło z rozmyciem jest na pseudoelemencie, nie na samym nagłówku: backdrop-filter na rodzicu potrafi
+     w Safari/iOS ukrywać lub przycinać wysuwane menu (position: absolute poza ramką nagłówka). */
+  .site-head::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
     background: color-mix(in srgb, var(--color-paper) 92%, transparent);
     backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--color-rule);
-    /* Znaczniki spadu przycisku wystają poza nagłówek i dawały przewijanie poziome (bez clip: +11px). */
-    overflow-x: clip;
-    transition: box-shadow 0.3s;
+  }
+  /* Znaczniki spadu przycisku wystają poza nagłówek i dawały przewijanie poziome (bez clip: +11px).
+     Tylko na desktopie: na mobile nawigacja jest wysuwanym menu pod nagłówkiem i clip mógłby je ukryć. */
+  @media (min-width: 1101px) {
+    .site-head {
+      overflow-x: clip;
+    }
   }
   .site-head.scrolled {
     box-shadow: 0 10px 30px -24px rgb(52 46 55 / 0.5);

@@ -2,13 +2,14 @@
 import type { ReactNode, RefObject } from 'react';
 
 import { ConsentField } from '@/components/islands/parts/ConsentField';
-import { Field } from '@/components/islands/parts/Field';
+import { Field, errorId } from '@/components/islands/parts/Field';
 import { Honeypot } from '@/components/islands/parts/Honeypot';
 import { TurnstileBox } from '@/components/islands/parts/TurnstileBox';
 import type { QuoteFormCopy } from '@/components/islands/quote/copy';
 import { FileField } from '@/components/islands/quote/FileField';
 import { STATUS_ID } from '@/components/islands/quote/ids';
 import type { QuoteValues } from '@/components/islands/quote/quote-state';
+import { fieldError } from '@/lib/forms/client/messages';
 
 type TextName = 'imie' | 'firma' | 'tel' | 'mail' | 'termin' | 'uwagi';
 
@@ -36,17 +37,27 @@ interface InputProps {
   control?: { type?: string; autoComplete?: string; placeholder?: string; required?: boolean; min?: string };
 }
 
+function messageFor(step: ContactStepProps, name: string): string | undefined {
+  return fieldError({
+    errors: step.errors,
+    name,
+    common: step.copy.errors,
+    specific: step.copy.quote.errors,
+  });
+}
+
 function Input({ step, name, label, half, wide, control = {} }: InputProps): ReactNode {
-  const invalid = name in step.errors;
+  const error = messageFor(step, name);
+  const invalid = error !== undefined;
   return (
-    <Field id={`q-${name}`} label={label} half={half} wide={wide}>
+    <Field id={`q-${name}`} label={label} half={half} wide={wide} error={error}>
       <input
         {...control}
         id={`q-${name}`}
         name={name}
         value={step.values[name]}
         aria-invalid={invalid}
-        aria-describedby={invalid ? STATUS_ID : undefined}
+        aria-describedby={invalid ? errorId(`q-${name}`) : undefined}
         onChange={(event) => step.onText(name, event.target.value)}
       />
     </Field>
@@ -56,7 +67,7 @@ function Input({ step, name, label, half, wide, control = {} }: InputProps): Rea
 function Notes({ step }: { step: ContactStepProps }): ReactNode {
   const { quote } = step.copy;
   return (
-    <Field id="q-uwagi" label={quote.notes} wide>
+    <Field id="q-uwagi" label={quote.notes} wide error={messageFor(step, 'uwagi')}>
       <textarea
         id="q-uwagi"
         name="uwagi"
@@ -73,6 +84,7 @@ function Notes({ step }: { step: ContactStepProps }): ReactNode {
 function ContactFooter({ step }: { step: ContactStepProps }): ReactNode {
   const { copy, errors } = step;
   const invalid = 'zgoda' in errors;
+  const error = messageFor(step, 'zgoda');
   return (
     <>
       <ConsentField
@@ -82,6 +94,7 @@ function ContactFooter({ step }: { step: ContactStepProps }): ReactNode {
         linkHref={step.privacyHref}
         checked={step.values.zgoda}
         invalid={invalid}
+        error={error}
         describedBy={invalid ? STATUS_ID : undefined}
         onChange={step.onConsent}
       />
@@ -129,6 +142,7 @@ export function ContactStep(props: ContactStepProps): ReactNode {
           label={quote.file}
           hint={quote.fileHint}
           invalid={'plik' in errors}
+          error={messageFor(props, 'plik')}
           resetKey={props.fileKey}
           onFile={props.onFile}
         />

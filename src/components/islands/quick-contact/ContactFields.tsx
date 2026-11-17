@@ -2,9 +2,10 @@
 import type { ReactNode } from 'react';
 
 import { ConsentField } from '@/components/islands/parts/ConsentField';
-import { Field } from '@/components/islands/parts/Field';
+import { Field, errorId } from '@/components/islands/parts/Field';
 import type { QuickContactCopy } from '@/components/islands/quick-contact/copy';
 import type { ContactForm } from '@/components/islands/quick-contact/use-contact-form';
+import { fieldError } from '@/lib/forms/client/messages';
 
 interface ContactFieldsProps {
   copy: QuickContactCopy;
@@ -15,6 +16,7 @@ interface ContactFieldsProps {
 const STATUS_ID = 'qc-status';
 
 interface InputFieldProps {
+  copy: QuickContactCopy;
   form: ContactForm;
   name: 'mail' | 'tel' | 'firma';
   id: string;
@@ -26,16 +28,30 @@ interface InputFieldProps {
   wide?: boolean;
 }
 
-function InputField({ form, name, id, label, wide, ...control }: InputFieldProps): ReactNode {
+function messageFor(copy: QuickContactCopy, form: ContactForm, name: string): string | undefined {
+  return fieldError({ errors: form.errors, name, common: copy.errors, specific: copy.quick.errors });
+}
+
+function describedBy(
+  id: string,
+  error: string | undefined,
+  required: boolean | undefined,
+): string | undefined {
+  if (error) return errorId(id);
+  return required ? STATUS_ID : undefined;
+}
+
+function InputField({ copy, form, name, id, label, wide, ...control }: InputFieldProps): ReactNode {
+  const error = messageFor(copy, form, name);
   return (
-    <Field id={id} label={label} wide={wide}>
+    <Field id={id} label={label} wide={wide} error={error}>
       <input
         {...control}
         id={id}
         name={name}
         value={form.values[name]}
         aria-invalid={name in form.errors}
-        aria-describedby={control.required ? STATUS_ID : undefined}
+        aria-describedby={describedBy(id, error, control.required)}
         onChange={(event) => form.setValue(name, event.target.value)}
       />
     </Field>
@@ -43,8 +59,9 @@ function InputField({ form, name, id, label, wide, ...control }: InputFieldProps
 }
 
 function MessageField({ copy, form }: Pick<ContactFieldsProps, 'copy' | 'form'>): ReactNode {
+  const error = messageFor(copy, form, 'wiadomosc');
   return (
-    <Field id="qc-msg" label={copy.quick.message} wide>
+    <Field id="qc-msg" label={copy.quick.message} wide error={error}>
       <textarea
         id="qc-msg"
         name="wiadomosc"
@@ -53,7 +70,7 @@ function MessageField({ copy, form }: Pick<ContactFieldsProps, 'copy' | 'form'>)
         value={form.values.wiadomosc}
         placeholder={copy.quick.messagePlaceholder}
         aria-invalid={'wiadomosc' in form.errors}
-        aria-describedby={STATUS_ID}
+        aria-describedby={error ? errorId('qc-msg') : STATUS_ID}
         onChange={(event) => form.setValue('wiadomosc', event.target.value)}
       />
     </Field>
@@ -67,6 +84,7 @@ export function ContactFields({ copy, form, privacyHref }: ContactFieldsProps): 
       <div className="fields">
         <MessageField copy={copy} form={form} />
         <InputField
+          copy={copy}
           form={form}
           name="mail"
           id="qc-mail"
@@ -76,6 +94,7 @@ export function ContactFields({ copy, form, privacyHref }: ContactFieldsProps): 
           required
         />
         <InputField
+          copy={copy}
           form={form}
           name="tel"
           id="qc-tel"
@@ -85,6 +104,7 @@ export function ContactFields({ copy, form, privacyHref }: ContactFieldsProps): 
           placeholder={quick.phonePlaceholder}
         />
         <InputField
+          copy={copy}
           form={form}
           name="firma"
           id="qc-firma"
@@ -100,6 +120,7 @@ export function ContactFields({ copy, form, privacyHref }: ContactFieldsProps): 
         linkHref={privacyHref}
         checked={form.values.zgoda}
         invalid={'zgoda' in form.errors}
+        error={messageFor(copy, form, 'zgoda')}
         describedBy={STATUS_ID}
         onChange={(checked) => form.setValue('zgoda', checked)}
       />

@@ -27,3 +27,20 @@ export function errorMessage({ common, specific, field, key }: ErrorQuery): stri
 export function apiErrorMessage(api: FormsDictionary['api'], key: SubmitErrorKey): string {
   return api[key];
 }
+
+export interface FieldErrorQuery {
+  errors: Readonly<Record<string, string>>;
+  /** Klucz w `errors` (np. `mail`, `spec.naklad`). */
+  name: string;
+  common: Messages;
+  specific: Messages;
+}
+
+/** Komunikat do wyświetlenia pod polem albo `undefined`, gdy pole jest poprawne. */
+export function fieldError({ errors, name, common, specific }: FieldErrorQuery): string | undefined {
+  const key = errors[name];
+  if (key === undefined) return undefined;
+  // `spec.naklad` → pole `naklad` (wpis `naklad.spec.number` ma pierwszeństwo).
+  const field = name.startsWith('spec.') ? name.slice('spec.'.length) : name;
+  return errorMessage({ common, specific, field, key });
+}

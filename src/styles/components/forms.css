@@ -53,6 +53,10 @@
       /* Błąd: kolor krawędzi to nie jedyny sygnał, komunikat jest w linii statusu (aria-live). */
       &[aria-invalid='true'] {
         border-color: var(--color-magenta-deep);
+        border-width: 2px;
+        padding: calc(0.7rem - 0.5px) calc(0.75rem - 0.5px);
+        /* Dodatkowy sygnał poza kolorem: gruba dolna linia. */
+        box-shadow: inset 0 -3px 0 var(--color-magenta-deep);
       }
     }
     & textarea {
@@ -63,6 +67,36 @@
       font: 400 0.7rem var(--font-mono);
       color: var(--color-ink-soft);
     }
+  }
+  /* Komunikat błędu pod polem: treść tuszem (kontrast), znacznik „!” i lewa kreska magenta-deep. */
+  .f-err {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    margin: 0.1rem 0 0;
+    padding: 0.4rem 0.6rem;
+    border-left: 3px solid var(--color-magenta-deep);
+    background: color-mix(in srgb, var(--color-magenta-deep) 8%, var(--color-paper));
+    color: var(--color-ink);
+    font: 600 0.85rem/1.35 var(--font-body);
+  }
+  .f-err-mark {
+    flex: none;
+    display: inline-grid;
+    place-items: center;
+    width: 1.15rem;
+    height: 1.15rem;
+    background: var(--color-magenta-deep);
+    color: var(--color-white);
+    font: 700 0.75rem/1 var(--font-mono);
+  }
+  .consent-wrap {
+    display: grid;
+    gap: 0.35rem;
+  }
+  .consent-wrap.has-error .consent input {
+    outline: 2px solid var(--color-magenta-deep);
+    outline-offset: 2px;
   }
   .consent {
     display: grid;

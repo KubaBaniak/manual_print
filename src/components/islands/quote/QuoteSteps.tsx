@@ -35,6 +35,7 @@ export function QuoteSteps({ form, lang, copy, privacyHref }: QuoteStepsProps): 
         errors={state.errors}
         lang={lang}
         copy={quote}
+        commonErrors={copy.errors}
         onChange={(id, value) => dispatch({ type: 'spec', id, value })}
       />
       <ContactStep

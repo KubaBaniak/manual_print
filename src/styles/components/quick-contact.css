@@ -9,6 +9,8 @@
     color: var(--color-ink);
     /* Wyśrodkowanie z ramką 16 px także w przeglądarkach bez domyślnych marginesów dialogu */
     margin: auto;
+    /* Znaczniki spadu przycisku po najechaniu wystają ok. 19 px; bez tego okno dostawało pasek przewijania poziomego. */
+    overflow-x: hidden;
 
     &::backdrop {
       background: rgb(30 26 32 / 0.6);
@@ -25,7 +27,7 @@
     }
   }
   .qc-in {
-    padding: clamp(1.2rem, 4vw, 2rem);
+    padding: clamp(1.6rem, 5vw, 2.2rem);
     display: grid;
     gap: 1.1rem;
   }

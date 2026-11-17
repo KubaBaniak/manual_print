@@ -1,11 +1,11 @@
 // Krok 2 (płyta M): pola specyfikacji wybranego produktu z src/lib/forms/products.ts.
 import type { ReactNode } from 'react';
 
-import { Field } from '@/components/islands/parts/Field';
+import { Field, errorId } from '@/components/islands/parts/Field';
 import type { QuoteFormCopy } from '@/components/islands/quote/copy';
-import { STATUS_ID } from '@/components/islands/quote/ids';
 import type { Lang } from '@/i18n/routes';
 import { formatMessage } from '@/lib/forms/client/format';
+import { fieldError } from '@/lib/forms/client/messages';
 import { getProduct, type SpecField } from '@/lib/forms/products';
 
 interface SpecStepProps {
@@ -15,6 +15,7 @@ interface SpecStepProps {
   errors: Record<string, string>;
   lang: Lang;
   copy: QuoteFormCopy['quote'];
+  commonErrors: QuoteFormCopy['errors'];
   onChange: (id: string, value: string) => void;
 }
 
@@ -32,7 +33,7 @@ function SpecControl({ field, value, invalid, lang, onChange }: ControlProps): R
     name: field.id,
     value,
     'aria-invalid': invalid,
-    'aria-describedby': invalid ? STATUS_ID : undefined,
+    'aria-describedby': invalid ? errorId(`q-s-${field.id}`) : undefined,
   };
   if (field.kind === 'select') {
     return (
@@ -59,7 +60,8 @@ function SpecControl({ field, value, invalid, lang, onChange }: ControlProps): R
   );
 }
 
-export function SpecStep({ active, produkt, spec, errors, lang, copy, onChange }: SpecStepProps): ReactNode {
+export function SpecStep(props: SpecStepProps): ReactNode {
+  const { active, produkt, spec, errors, lang, copy, commonErrors, onChange } = props;
   const product = getProduct(produkt);
   const name = product?.name[lang] ?? produkt;
   return (
@@ -72,6 +74,12 @@ export function SpecStep({ active, produkt, spec, errors, lang, copy, onChange }
             id={`q-s-${field.id}`}
             label={field.label[lang]}
             wide={field.wide}
+            error={fieldError({
+              errors,
+              name: `spec.${field.id}`,
+              common: commonErrors,
+              specific: copy.errors,
+            })}
           >
             <SpecControl
               field={field}
