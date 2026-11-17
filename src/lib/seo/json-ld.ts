@@ -79,6 +79,33 @@ export function breadcrumbs(site: URL, items: [name: string, path: string][]): J
   };
 }
 
+export interface ArticleLdInput {
+  title: string;
+  description?: string | undefined;
+  datePublished: Date;
+  url: string;
+  lang: string;
+  image?: string | undefined;
+}
+
+const ORGANIZATION = { '@type': 'Organization', name: 'Manual Print', url: SITE };
+
+/** Artykuł poradnika; autorem i wydawcą jest firma. */
+export function article(input: ArticleLdInput): JsonLd {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: input.title,
+    description: input.description || undefined,
+    datePublished: input.datePublished.toISOString(),
+    inLanguage: input.lang,
+    image: input.image,
+    mainEntityOfPage: input.url,
+    author: ORGANIZATION,
+    publisher: ORGANIZATION,
+  };
+}
+
 const EMPLOYMENT_TYPE = { pelny: 'FULL_TIME', czesc: 'PART_TIME', zmianowa: 'FULL_TIME' } as const;
 
 export function jobPosting(entry: CollectionEntry<'ofertyPracy'>, company: Company): JsonLd {

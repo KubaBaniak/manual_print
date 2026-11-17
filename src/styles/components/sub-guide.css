@@ -1,1 +1,167 @@
-/* Podstrona guide (Faza 4). */
+/* Poradnik: indeks artykułów (src/views/Guide.astro) i szablon artykułu (src/views/Article.astro). */
+@layer components {
+  /* Indeks: karty jak arkusze z ramką, tytuł jest „rozciągniętym” linkiem na całą kartę */
+  .guide-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    gap: 1.5rem;
+  }
+  .guide-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.7rem;
+    padding: 1.3rem;
+    background: var(--color-white);
+    border: 1px solid var(--color-ink);
+    min-width: 0;
+
+    &:first-child {
+      @media (min-width: 900px) {
+        grid-column: 1 / -1;
+        padding: 1.8rem 2rem;
+      }
+    }
+    & h3 {
+      font-size: clamp(1.15rem, 1rem + 0.8vw, 1.5rem);
+      line-height: 1.2;
+      overflow-wrap: break-word;
+      hyphens: auto;
+    }
+    & h3 a {
+      text-decoration: none;
+    }
+    & h3 a::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+    }
+    & p {
+      color: var(--color-ink-soft);
+      line-height: 1.55;
+    }
+    & .link-arrow {
+      margin-top: auto;
+      padding-top: 0.4rem;
+    }
+    &:has(h3 a:hover),
+    &:has(h3 a:focus-visible) {
+      box-shadow: 6px 6px 0 var(--color-cyan);
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      & {
+        transition: box-shadow 0.2s;
+      }
+    }
+  }
+  .guide-card-img {
+    width: calc(100% + 2.6rem);
+    max-width: none;
+    height: auto;
+    margin: -1.3rem -1.3rem 0.4rem;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+  .guide-card-date,
+  .article-meta {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-ink-soft);
+  }
+
+  .guide-empty {
+    display: grid;
+    justify-items: start;
+    gap: 0.8rem;
+    max-width: 38rem;
+    padding: 1.6rem;
+    border: 1px dashed var(--color-ink-soft);
+    background: var(--color-white);
+
+    & p {
+      color: var(--color-ink-soft);
+    }
+  }
+  .guide-empty-t {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: var(--color-ink) !important;
+  }
+
+  /* Artykuł */
+  .article-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+
+    & span[aria-hidden] {
+      color: var(--color-magenta);
+    }
+  }
+  .article-grid {
+    display: grid;
+    gap: 2.5rem;
+    align-items: start;
+
+    @media (min-width: 960px) {
+      grid-template-columns: minmax(0, 1fr) 17rem;
+      gap: 4rem;
+    }
+  }
+  .article-main {
+    min-width: 0;
+    max-width: 68ch;
+  }
+  .article-cover {
+    width: 100%;
+    height: auto;
+    margin-bottom: 2rem;
+    border: 1px solid var(--color-ink);
+  }
+  .article-back {
+    margin-top: 2.5rem;
+  }
+  .article-cta {
+    display: grid;
+    gap: 0.8rem;
+    justify-items: start;
+    padding: 1.4rem;
+    background: var(--color-white);
+    border: 1px solid var(--color-ink);
+    box-shadow: 6px 6px 0 var(--color-magenta);
+
+    @media (min-width: 960px) {
+      position: sticky;
+      top: calc(var(--header-h, 4.5rem) + 1.5rem);
+    }
+    & h2 {
+      font-size: 1.1rem;
+      line-height: 1.25;
+    }
+    & p {
+      color: var(--color-ink-soft);
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+  }
+  .article-cta-link {
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--color-magenta);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.25em;
+
+    @media (pointer: coarse) {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+    }
+  }
+}

@@ -1,12 +1,20 @@
 ---
+// Artykuł poradnika: nagłówek z datą i czasem czytania, szpalta ~68 znaków (.tresc), z boku (od 960 px)
+// przyklejona karta „Masz projekt do wyceny?”, JSON-LD Article. Styl: src/styles/components/sub-guide.css.
 import { Image } from 'astro:assets';
 import { render, type CollectionEntry } from 'astro:content';
 
+import Button from '@/components/ui/Button.astro';
+import LinkArrow from '@/components/ui/LinkArrow.astro';
 import PageHeader from '@/components/ui/PageHeader.astro';
+import SubSection from '@/components/ui/SubSection.astro';
 import { url, type Lang } from '@/i18n/routes';
 import { getUi } from '@/i18n/ui';
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { formatDate } from '@/lib/content/format-date';
+import { readingMinutes } from '@/lib/content/reading-time';
 import type { Alternates } from '@/lib/routing/pages';
+import { article } from '@/lib/seo/json-ld';
 
 interface Props {
   lang: Lang;
@@ -16,7 +24,17 @@ interface Props {
 
 const { lang, alternates, entry } = Astro.props;
 const { data } = entry;
+const ui = getUi(lang);
 const { Content } = await render(entry);
+const minutes = readingMinutes(entry.body);
+const quoteHref = `${url(lang, 'home')}#wycena`;
+const jsonLd = article({
+  title: data.tytul,
+  description: data.seo.description || data.lead,
+  datePublished: data.data,
+  url: new URL(Astro.url.pathname, Astro.site ?? 'https://www.manualprint.pl').href,
+  lang,
+});
 ---
 
 <BaseLayout
@@ -27,18 +45,41 @@ const { Content } = await render(entry);
   ogImage={data.okladka}
   ogImageAlt={data.tytul}
   noindex={data.seo.noindex}
+  jsonLd={jsonLd}
+  bleed
 >
   <PageHeader
     title={data.tytul}
     lead={data.lead}
-    crumbs={[{ href: url(lang, 'guide'), label: getUi(lang).nav.guide }]}
+    crumbs={[{ href: url(lang, 'guide'), label: ui.nav.guide }]}
   >
-    <p class="mono text-ink-soft">
-      <time datetime={data.data.toISOString().slice(0, 10)}>{data.data.toLocaleDateString(lang)}</time>
+    <p class="mono article-meta">
+      <time datetime={data.data.toISOString().slice(0, 10)}>{formatDate(data.data, lang)}</time>
+      <span aria-hidden="true">/</span>
+      <span>{ui.guide.minRead.replace('{n}', String(minutes))}</span>
     </p>
   </PageHeader>
-  {data.okladka && <Image src={data.okladka} alt="" width={1200} class="mb-8 h-auto w-full" />}
-  <div class="tresc">
-    <Content />
-  </div>
+  <SubSection class="article-sec">
+    <div class="article-grid">
+      <div class="article-main">
+        {data.okladka && <Image src={data.okladka} alt="" width={1200} class="article-cover" />}
+        <div class="tresc">
+          <Content />
+        </div>
+        <p class="article-back">
+          <LinkArrow href={url(lang, 'guide')}>{ui.nav.guide}</LinkArrow>
+        </p>
+      </div>
+      <aside class="article-cta" aria-labelledby="article-cta-t">
+        <h2 id="article-cta-t">{ui.guide.relatedTitle}</h2>
+        <p>{ui.guide.relatedText}</p>
+        <Button href={quoteHref} arrow="→">
+          {ui.cta}
+        </Button>
+        <a href={url(lang, 'contact')} class="article-cta-link" data-quick>
+          {ui.quickContact}
+        </a>
+      </aside>
+    </div>
+  </SubSection>
 </BaseLayout>

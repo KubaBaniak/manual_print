@@ -1,8 +1,16 @@
 ---
+// Indeks poradnika: siatka artykułów (najnowszy wyróżniony). Strona istnieje tylko w językach z artykułami
+// (src/lib/routing/pages.ts), więc pusty stan to zabezpieczenie, np. gdy wszystkie artykuły są szkicami.
+import { Image } from 'astro:assets';
+
+import Button from '@/components/ui/Button.astro';
+import LinkArrow from '@/components/ui/LinkArrow.astro';
 import PageHeader from '@/components/ui/PageHeader.astro';
+import SubSection from '@/components/ui/SubSection.astro';
 import { url, type Lang } from '@/i18n/routes';
 import { getUi } from '@/i18n/ui';
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { formatDate } from '@/lib/content/format-date';
 import { slugOf } from '@/lib/content/ids';
 import { getArticles } from '@/lib/content/queries';
 import type { Alternates } from '@/lib/routing/pages';
@@ -13,21 +21,41 @@ interface Props {
 }
 
 const { lang, alternates } = Astro.props;
-const title = getUi(lang).nav.guide;
+const ui = getUi(lang);
 const articles = await getArticles(lang);
 ---
 
-<BaseLayout lang={lang} alternates={alternates} title={title}>
-  <PageHeader title={title} />
-  <ul class="space-y-6">
-    {articles.map((article) => (
-      <li>
-        <a href={url(lang, 'guide', slugOf(article.id))} class="text-xl font-bold underline">
-          {article.data.tytul}
-        </a>
-        <p class="text-ink/70 text-sm">{article.data.data.toLocaleDateString(lang)}</p>
-        {article.data.lead && <p>{article.data.lead}</p>}
-      </li>
-    ))}
-  </ul>
+<BaseLayout lang={lang} alternates={alternates} title={ui.nav.guide} bleed>
+  <PageHeader title={ui.nav.guide} eyebrow={ui.guide.eyebrow} dot="cyan" />
+  <SubSection id="artykuly" class="guide-list-sec">
+    {articles.length > 0 ? (
+      <ul class="guide-grid" data-a="stagger">
+        {articles.map((article) => (
+          <li class="guide-card">
+            {article.data.okladka && (
+              <Image src={article.data.okladka} alt="" width={720} class="guide-card-img" loading="lazy" />
+            )}
+            <time class="mono guide-card-date" datetime={article.data.data.toISOString().slice(0, 10)}>
+              {formatDate(article.data.data, lang)}
+            </time>
+            <h3>
+              <a href={url(lang, 'guide', slugOf(article.id))}>{article.data.tytul}</a>
+            </h3>
+            {article.data.lead && <p>{article.data.lead}</p>}
+            <LinkArrow href={url(lang, 'guide', slugOf(article.id))} tabindex="-1" aria-hidden="true">
+              {ui.guide.read}
+            </LinkArrow>
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <div class="guide-empty">
+        <p class="guide-empty-t">{ui.guide.empty}</p>
+        <p>{ui.guide.emptyCta}</p>
+        <Button href={`${url(lang, 'home')}#wycena`} arrow="→">
+          {ui.cta}
+        </Button>
+      </div>
+    )}
+  </SubSection>
 </BaseLayout>

@@ -1,8 +1,13 @@
 ---
+// Strona „Przygotowanie plików”: karty wymagań, powody odrzucenia z podglądem spadu, pliki do pobrania,
+// zasady zamówień (Markdoc) i wezwanie do wysłania pliku z wyceną. Styl: src/styles/components/sub-prep.css.
 import { getEntry, render } from 'astro:content';
 
+import BleedPreview from '@/components/sections/BleedPreview.astro';
+import Button from '@/components/ui/Button.astro';
 import PageHeader from '@/components/ui/PageHeader.astro';
-import type { Lang } from '@/i18n/routes';
+import SubSection from '@/components/ui/SubSection.astro';
+import { url, type Lang } from '@/i18n/routes';
 import { getUi } from '@/i18n/ui';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import type { Alternates } from '@/lib/routing/pages';
@@ -17,7 +22,10 @@ const ui = getUi(lang);
 const entry = await getEntry('przygotowanie', `${lang}/przygotowanie-plikow`);
 const data = entry?.data;
 const Content = entry ? (await render(entry)).Content : undefined;
+const requirements = data?.wymagania ?? [];
+const reasons = data?.powodyOdrzucenia ?? [];
 const downloads = data?.doPobrania.filter((file) => file.plik) ?? [];
+const quoteHref = `${url(lang, 'home')}#wycena`;
 ---
 
 <BaseLayout
@@ -26,36 +34,63 @@ const downloads = data?.doPobrania.filter((file) => file.plik) ?? [];
   title={data?.seo.title || ui.nav.filePrep}
   description={data?.seo.description || data?.lead}
   noindex={data?.seo.noindex}
+  bleed
 >
-  <PageHeader title={ui.nav.filePrep} lead={data?.lead} />
-  {data && data.wymagania.length > 0 && (
-    <section>
-      <h2 class="mb-4 text-2xl font-bold">{ui.requirements}</h2>
-      <dl class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {data.wymagania.map((requirement) => (
-          <div class="border-ink/15 border p-4">
-            <dt class="text-ink/70 text-sm">{requirement.parametr}</dt>
-            <dd class="text-xl font-bold">{requirement.wartosc}</dd>
-            {requirement.wyjasnienie && <dd class="mt-2 text-sm">{requirement.wyjasnienie}</dd>}
+  <PageHeader title={ui.nav.filePrep} lead={data?.lead} eyebrow={ui.prep.eyebrow} icon="densitometer">
+    <aside slot="aside" class="prep-aside" aria-labelledby="prep-aside-t">
+      <h2 id="prep-aside-t">{ui.prep.asideTitle}</h2>
+      <p>{ui.prep.asideText}</p>
+      <div class="prep-aside-actions">
+        <Button href={quoteHref} arrow="→">
+          {ui.prep.sendFiles}
+        </Button>
+        <a href={url(lang, 'contact')} class="prep-aside-link" data-quick>
+          {ui.prep.ask}
+        </a>
+      </div>
+    </aside>
+  </PageHeader>
+
+  {requirements.length > 0 && (
+    <SubSection id="wymagania" title={ui.requirements}>
+      <dl class="prep-specs" data-a="stagger">
+        {requirements.map((item, index) => (
+          <div class="prep-spec">
+            <dt class="mono">
+              <span class="prep-spec-n" aria-hidden="true">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+              {item.parametr}
+            </dt>
+            <dd class="prep-spec-v">{item.wartosc}</dd>
+            {item.wyjasnienie && <dd class="prep-spec-x">{item.wyjasnienie}</dd>}
           </div>
         ))}
       </dl>
-    </section>
+    </SubSection>
   )}
-  {data && data.powodyOdrzucenia.length > 0 && (
-    <section class="mt-12">
-      <h2 class="mb-4 text-2xl font-bold">{ui.rejectReasons}</h2>
-      <ul class="max-w-3xl list-disc space-y-1 pl-5">
-        {data.powodyOdrzucenia.map((reason) => (
-          <li>{reason}</li>
-        ))}
-      </ul>
-    </section>
-  )}
+
+  <SubSection
+    id="odrzucenie"
+    title={ui.rejectReasons}
+    lead={reasons.length > 0 ? ui.prep.rejectLead : undefined}
+    tone="white"
+  >
+    <div class="prep-split">
+      {reasons.length > 0 && (
+        <ul class="prep-reasons" data-a="stagger">
+          {reasons.map((reason) => (
+            <li>{reason}</li>
+          ))}
+        </ul>
+      )}
+      <BleedPreview lang={lang} />
+    </div>
+  </SubSection>
+
   {downloads.length > 0 && (
-    <section class="mt-12">
-      <h2 class="mb-4 text-2xl font-bold">{ui.downloads}</h2>
-      <ul>
+    <SubSection id="pobierz" title={ui.downloads} tight>
+      <ul class="prep-downloads">
         {downloads.map((file) => (
           <li>
             <a href={file.plik} download>
@@ -64,11 +99,31 @@ const downloads = data?.doPobrania.filter((file) => file.plik) ?? [];
           </li>
         ))}
       </ul>
-    </section>
+    </SubSection>
   )}
+
   {Content && (
-    <div class="tresc mt-12">
-      <Content />
-    </div>
+    <SubSection id="zasady" class="prep-rules">
+      <div class="tresc">
+        <Content />
+      </div>
+    </SubSection>
   )}
+
+  <section class="prep-cta on-dark" aria-labelledby="prep-cta-t">
+    <div class="wrap prep-cta-in">
+      <div>
+        <h2 id="prep-cta-t">{ui.prep.ctaTitle}</h2>
+        <p>{ui.prep.ctaText}</p>
+      </div>
+      <div class="prep-cta-actions">
+        <Button href={quoteHref} arrow="→">
+          {ui.prep.sendFiles}
+        </Button>
+        <a href={url(lang, 'contact')} class="prep-aside-link" data-quick>
+          {ui.quickContact}
+        </a>
+      </div>
+    </div>
+  </section>
 </BaseLayout>

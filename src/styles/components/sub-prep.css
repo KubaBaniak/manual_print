@@ -1,1 +1,189 @@
-/* Podstrona prep (Faza 4). */
+/* Strona „Przygotowanie plików” (src/views/FilePrep.astro): karty wymagań jak arkusz specyfikacji,
+   lista powodów odrzucenia obok podglądu spadu, ciemne pasmo z wezwaniem na końcu. */
+@layer components {
+  /* Karta w nagłówku: ramka z kreskowaniem cięcia, jak w makiecie wariantu 6 */
+  .prep-aside {
+    display: grid;
+    gap: 0.7rem;
+    padding: 1.4rem;
+    background: var(--color-white);
+    border: 1px solid var(--color-ink);
+    box-shadow: 6px 6px 0 var(--color-cyan);
+
+    & h2 {
+      font-size: 1.1rem;
+      line-height: 1.25;
+    }
+    & p {
+      color: var(--color-ink-soft);
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+  }
+  .prep-aside-actions,
+  .prep-cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem 1.4rem;
+    margin-top: 0.4rem;
+  }
+  .prep-aside-link {
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--color-magenta);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.25em;
+
+    @media (pointer: coarse) {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+    }
+  }
+
+  /* Wymagania: siatka kart, wartość wielką czcionką display */
+  .prep-specs {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    border: 1px solid var(--color-ink);
+    background: var(--color-white);
+    margin: 0;
+
+    @media (min-width: 600px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    @media (min-width: 1200px) {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+  }
+  .prep-spec {
+    display: grid;
+    gap: 0.5rem;
+    align-content: start;
+    min-width: 0;
+    padding: 1.3rem 1.2rem 1.4rem;
+    border: 1px solid var(--color-ink);
+    margin: -0.5px;
+
+    & dt {
+      display: flex;
+      gap: 0.6rem;
+      align-items: baseline;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-ink-soft);
+    }
+    & dd {
+      margin: 0;
+    }
+  }
+  .prep-spec-n {
+    color: var(--color-magenta-deep);
+    font-weight: 600;
+  }
+  .prep-spec-v {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: clamp(1.25rem, 2vw, 1.6rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    overflow-wrap: break-word;
+    hyphens: manual;
+
+    @media (min-width: 1200px) {
+      font-size: 1.2rem;
+    }
+  }
+  .prep-spec-x {
+    color: var(--color-ink-soft);
+    font-size: 0.92rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+
+  /* Powody odrzucenia + podgląd */
+  .prep-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: start;
+
+    @media (max-width: 860px) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .prep-reasons {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    border-top: 1px solid var(--color-rule-strong);
+
+    & li {
+      display: grid;
+      grid-template-columns: 1.4rem minmax(0, 1fr);
+      gap: 0.8rem;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--color-rule-strong);
+      line-height: 1.5;
+    }
+    & li::before {
+      content: '✕' / '';
+      color: var(--color-magenta);
+      font-weight: 700;
+    }
+  }
+
+  .prep-downloads {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.4rem;
+
+    & a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      font-weight: 600;
+      text-decoration: underline;
+      text-decoration-color: var(--color-cyan);
+      text-decoration-thickness: 2px;
+      text-underline-offset: 0.25em;
+    }
+  }
+
+  /* Ciemne pasmo z wezwaniem */
+  .prep-cta {
+    background: var(--color-ink-deep);
+    color: var(--color-on-dark);
+    padding-block: clamp(2.5rem, 6vw, 4.5rem);
+
+    & h2 {
+      font-size: clamp(1.4rem, 1rem + 1.8vw, 2.2rem);
+      line-height: 1.15;
+      color: var(--color-on-dark);
+    }
+    & p {
+      margin-top: 0.7rem;
+      max-width: 52ch;
+      color: var(--color-on-dark-soft);
+    }
+    & .prep-aside-link {
+      color: var(--color-on-dark);
+      text-decoration-color: var(--color-cyan);
+    }
+  }
+  .prep-cta-in {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 1.5rem 3rem;
+    align-items: center;
+
+    @media (max-width: 860px) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}

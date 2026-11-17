@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import type { Company } from '@/lib/content/queries';
-import { localBusiness } from '@/lib/seo/json-ld';
+import { article, localBusiness } from '@/lib/seo/json-ld';
 
 const company = {
   nazwaKrotka: 'Manual Print',
@@ -36,5 +36,20 @@ describe('localBusiness', () => {
     expect(data['logo']).toBe('https://x.pl/logo.png');
     expect(data['image']).toBe('https://x.pl/logo.png');
     expect(localBusiness(company, { logo: 'l', image: 'i' })['image']).toBe('i');
+  });
+});
+
+describe('article', () => {
+  it('describes the article and points author and publisher at the business', () => {
+    const data = article({
+      title: 'Spad w druku',
+      datePublished: new Date('2026-11-17T00:00:00Z'),
+      url: 'https://x.pl/poradnik/spad/',
+      lang: 'pl',
+    });
+    expect(data['@type']).toBe('Article');
+    expect(data['headline']).toBe('Spad w druku');
+    expect(data['datePublished']).toBe('2026-11-17T00:00:00.000Z');
+    expect(data['publisher']).toMatchObject({ name: 'Manual Print' });
   });
 });
