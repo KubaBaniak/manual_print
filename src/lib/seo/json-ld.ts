@@ -23,6 +23,14 @@ export interface BusinessImages {
   image?: string | undefined;
 }
 
+/** Godziny pracy podane przez klienta (17.11.2026): pon.–pt. 8:00–16:00. Tekst w `godziny` jest tylko do wyświetlania. */
+const OPENING_HOURS = {
+  '@type': 'OpeningHoursSpecification',
+  dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+  opens: '08:00',
+  closes: '16:00',
+};
+
 export function localBusiness(company: Company, images: BusinessImages = {}): JsonLd {
   const phones = company.telefony.map((phone) => phone.numer);
   return {
@@ -42,6 +50,7 @@ export function localBusiness(company: Company, images: BusinessImages = {}): Js
     foundingDate: '1902',
     sameAs: [company.facebook, company.youtube].filter(Boolean),
     hasMap: company.mapaUrl ?? undefined,
+    openingHoursSpecification: OPENING_HOURS,
   };
 }
 

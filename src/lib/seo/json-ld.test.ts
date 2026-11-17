@@ -24,6 +24,13 @@ describe('localBusiness', () => {
     expect(data['address']).toMatchObject({ postalCode: '63-200', addressLocality: 'Jarocin' });
   });
 
+  it('adds opening hours Monday to Friday 8:00-16:00', () => {
+    expect(localBusiness(company)['openingHoursSpecification']).toMatchObject({
+      opens: '08:00',
+      closes: '16:00',
+    });
+  });
+
   it('adds logo and image, image falling back to the logo', () => {
     const data = localBusiness(company, { logo: 'https://x.pl/logo.png' });
     expect(data['logo']).toBe('https://x.pl/logo.png');
