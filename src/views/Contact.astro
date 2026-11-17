@@ -8,7 +8,7 @@ import { getUi } from '@/i18n/ui';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { getCompany } from '@/lib/content/queries';
 import type { Alternates } from '@/lib/routing/pages';
-import { localBusiness } from '@/lib/seo/json-ld';
+import { companyJsonLd } from '@/lib/seo/company-json-ld';
 
 interface Props {
   lang: Lang;
@@ -27,7 +27,7 @@ const company = await getCompany();
   title={data?.seo.title || ui.nav.contact}
   description={data?.seo.description || data?.lead}
   noindex={data?.seo.noindex}
-  jsonLd={company && localBusiness(company)}
+  jsonLd={company && (await companyJsonLd(company, Astro.site))}
 >
   <PageHeader title={ui.nav.contact} lead={data?.lead} />
   <div class="grid gap-8 md:grid-cols-2">

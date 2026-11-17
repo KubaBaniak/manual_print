@@ -6,7 +6,10 @@ export const LANGS = ['pl', 'en', 'de'] as const;
 export type Lang = (typeof LANGS)[number];
 const DEFAULT_LANG: Lang = 'pl';
 
-export const HTML_LANG: Record<Lang, string> = { pl: 'pl-PL', en: 'en', de: 'de' };
+/** Atrybut <html lang>: te same kody co w hreflang. */
+export const HTML_LANG: Record<Lang, string> = { pl: 'pl', en: 'en', de: 'de' };
+/** og:locale wymaga formy język_KRAJ. */
+export const OG_LOCALE: Record<Lang, string> = { pl: 'pl_PL', en: 'en_GB', de: 'de_DE' };
 
 export type PageKey =
   'home' | 'offer' | 'filePrep' | 'portfolio' | 'about' | 'careers' | 'guide' | 'contact' | 'privacy';

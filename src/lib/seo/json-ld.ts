@@ -18,7 +18,13 @@ function postalAddress(address: { ulica: string; kodMiasto: string }): JsonLd {
   };
 }
 
-export function localBusiness(company: Company): JsonLd {
+export interface BusinessImages {
+  logo?: string | undefined;
+  image?: string | undefined;
+}
+
+export function localBusiness(company: Company, images: BusinessImages = {}): JsonLd {
+  const phones = company.telefony.map((phone) => phone.numer);
   return {
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
@@ -27,7 +33,9 @@ export function localBusiness(company: Company): JsonLd {
     legalName: company.nazwaPelna,
     url: SITE,
     email: company.email,
-    telephone: company.telefony[0]?.numer,
+    telephone: phones.length > 1 ? phones : phones[0],
+    logo: images.logo,
+    image: images.image ?? images.logo,
     address: postalAddress(company.drukarnia),
     vatID: company.nip ? `PL${company.nip}` : undefined,
     taxID: company.nip || undefined,

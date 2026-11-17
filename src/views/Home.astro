@@ -25,7 +25,7 @@ import {
   getServices,
 } from '@/lib/content/queries';
 import type { Alternates } from '@/lib/routing/pages';
-import { localBusiness } from '@/lib/seo/json-ld';
+import { companyJsonLd } from '@/lib/seo/company-json-ld';
 
 interface Props {
   lang: Lang;
@@ -53,8 +53,9 @@ const filePrepPage = (await getEntry('przygotowanie', `${lang}/przygotowanie-pli
   }
   description={data?.seo.description || data?.hero.lead}
   ogImage={data?.hero.zdjecie}
+  ogImageAlt={data?.hero.zdjecieAlt}
   noindex={data?.seo.noindex}
-  jsonLd={company && localBusiness(company)}
+  jsonLd={company && (await companyJsonLd(company, Astro.site, data?.hero.zdjecie))}
 >
   {data && <HomeHero hero={data.hero} lang={lang} />}
   <ColorBar />
@@ -70,6 +71,10 @@ const filePrepPage = (await getEntry('przygotowanie', `${lang}/przygotowanie-pli
 
   {data && <ProcessSection process={data.proces} lang={lang} />}
 
+  <div class="wrap">
+    <ColorBar thin />
+  </div>
+
   {data && <VideoSection video={data.film} lang={lang} />}
 
   {data && <IsoSection iso={data.iso} certificate={certificate} lang={lang} />}
@@ -79,5 +84,8 @@ const filePrepPage = (await getEntry('przygotowanie', `${lang}/przygotowanie-pli
     </HomeHistory>
   )}
   {data && <CareersSection careers={data.kariera} offers={jobOffers} lang={lang} />}
+  <div class="wrap">
+    <ColorBar thin />
+  </div>
   {data && <QuoteSection quote={data.wycena} company={company} lang={lang} />}
 </BaseLayout>
