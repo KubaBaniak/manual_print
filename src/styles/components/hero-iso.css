@@ -22,11 +22,16 @@
     & img {
       width: 56px;
       height: auto;
+      aspect-ratio: 960 / 878;
       flex: none;
       display: block;
     }
+    & div {
+      min-width: 0;
+    }
     & b {
       display: block;
+      overflow-wrap: break-word;
       font-weight: 700;
       line-height: 1.3;
     }

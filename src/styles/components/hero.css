@@ -43,6 +43,7 @@
     & .btn {
       max-width: 100%;
       overflow-wrap: anywhere;
+      white-space: normal;
     }
   }
 

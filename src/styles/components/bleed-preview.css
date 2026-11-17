@@ -279,7 +279,7 @@
       border-top-width: 1px;
     }
   }
-  .preview-card[data-bleed='off'] .legend {
+  .preview-card[data-bleed='off'] .legend i {
     opacity: 0.35;
   }
   @media (prefers-reduced-motion: no-preference) {
@@ -291,7 +291,7 @@
     }
     .page-a5 .bleed,
     .ov,
-    .legend {
+    .legend i {
       transition: opacity 0.25s;
     }
   }

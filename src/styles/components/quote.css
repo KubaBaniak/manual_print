@@ -30,6 +30,7 @@
     margin: 0;
     color: var(--color-ink-soft);
     max-width: 52ch;
+    overflow-wrap: break-word;
   }
   .ticket-wrap {
     position: sticky;

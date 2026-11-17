@@ -52,6 +52,11 @@
     & figcaption b {
       font: 700 1rem var(--font-display);
     }
+    & figcaption b,
+    & figcaption span {
+      min-width: 0;
+      overflow-wrap: break-word;
+    }
     & figcaption span {
       font: 400 0.7rem var(--font-mono);
       color: var(--color-on-dark-soft);
@@ -59,6 +64,9 @@
     }
   }
   @media (max-width: 760px) {
+    .works-grid {
+      grid-template-columns: 1fr;
+    }
     .work,
     .work.wide,
     .work.narrow {

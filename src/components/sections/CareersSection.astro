@@ -19,7 +19,8 @@ const { careers, offers, lang } = Astro.props;
 const ui = getUi(lang);
 const ICONS: IconName[] = ['rollers', 'guillotine'];
 // Oferty istnieją tylko po polsku: bez strony kariery (EN/DE) albo bez ofert sekcji nie ma.
-const visible = hasPage(lang, 'careers') && offers.length > 0;
+// Gate `lang === 'pl'` jest jawny, żeby sekcja nie pojawiła się w EN/DE, gdyby ktoś dodał tam stronę kariery.
+const visible = lang === 'pl' && hasPage(lang, 'careers') && offers.length > 0;
 ---
 
 {visible && (

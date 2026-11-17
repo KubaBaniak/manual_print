@@ -115,6 +115,14 @@
     line-height: 1;
     transition: transform 0.25s;
   }
+  /* Wąski ekran i tekst 200%: długie słowo (DE) zawija się w przycisku, zamiast go rozpychać. */
+  @media (max-width: 640px) {
+    .btn {
+      max-width: 100%;
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+  }
   .btn-sm {
     padding: 0.6rem 1rem;
     font-size: 0.9rem;

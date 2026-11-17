@@ -65,7 +65,7 @@ const switcher = LANGS.map((target) => ({
               href={item.href}
               hreflang={item.hasAlternate ? item.lang : undefined}
               lang={item.lang}
-              aria-label={getUi(item.lang).langName}
+              aria-label={`${item.lang.toUpperCase()}, ${getUi(item.lang).langName}`}
               aria-current={item.active ? 'true' : undefined}
               title={getUi(item.lang).langName}
             >

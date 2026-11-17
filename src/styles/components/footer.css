@@ -123,6 +123,9 @@
     }
   }
   @media (max-width: 640px) {
+    .foot-logo {
+      white-space: normal;
+    }
     .foot-grid {
       grid-template-columns: minmax(0, 1fr);
     }

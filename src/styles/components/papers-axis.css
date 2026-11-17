@@ -70,11 +70,12 @@
       text-transform: lowercase;
     }
   }
-  .gsm-axis.has-sel .tick {
+  /* Nieaktywne znaczniki: przygaszamy tylko kreskę, tekst zostaje czytelny (kontrast >= 4.5:1). */
+  .gsm-axis.has-sel .tick:not(.on) i {
     opacity: 0.28;
   }
-  .gsm-axis.has-sel .tick.on {
-    opacity: 1;
+  .gsm-axis.has-sel .tick:not(.on) b {
+    color: var(--color-ink-soft);
   }
   .gsm-axis .tick.on i {
     background: var(--color-magenta);

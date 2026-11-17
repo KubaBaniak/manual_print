@@ -17,7 +17,7 @@ const ui = getUi(lang);
 ---
 
 {process.etapy.length > 0 && (
-  <section class="sec" id="proces" aria-labelledby="proces-t" style="padding-top:0">
+  <section class="sec process-sec" id="proces" aria-labelledby="proces-t">
     <div class="wrap">
       <SectionHead
         eyebrow={process.nadtytul}
@@ -44,7 +44,7 @@ const ui = getUi(lang);
                 <figure class="shot">
                   <Image
                     src={step.zdjecie}
-                    alt={step.zdjecieAlt || step.nazwa}
+                    alt=""
                     widths={[320, 480, 640]}
                     sizes="(min-width: 1061px) 20vw, (min-width: 641px) 33vw, 100vw"
                     loading="lazy"

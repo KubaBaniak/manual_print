@@ -35,7 +35,7 @@
   /* Farby CMYK: pełne nazwy, bo jednoliterowe kolidują z narzędziami Tailwinda (np. border-y).
      Makietowe --c/--m/--y/--k to cyan/magenta/yellow/ink (czerń = ink). */
   --color-cyan: #00aeef;
-  --color-cyan-ink: #0083b5;
+  --color-cyan-ink: #00789f;
   --color-cyan-tint: #e3f5fd;
   --color-magenta: #ec008c;
   /* Magenta pod mały biały tekst (plakietki): #ec008c ma z bielą 4.25:1, ten 5.04:1 (WCAG AA) */
@@ -86,6 +86,11 @@
     font-size: 1.0625rem;
     line-height: 1.6;
     overflow-x: hidden;
+  }
+  /* Znaczniki spadu przycisków (.marks) wystają poza przycisk: nie mogą poszerzać strony. */
+  main,
+  footer {
+    overflow-x: clip;
   }
   img,
   svg,
@@ -265,3 +270,4 @@
 @import './components/quote.css';
 @import './components/careers.css';
 @import './components/iso.css';
+@import './components/targets.css';

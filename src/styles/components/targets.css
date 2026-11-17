@@ -1,0 +1,42 @@
+/* Rozmiar celów dotyku (WCAG 2.5.8): min. 24px zawsze, 44px przy wskaźniku dotykowym. Wygląd na desktopie bez zmian. */
+@layer components {
+  .offer-card h3 a,
+  .job-link,
+  .job .go,
+  .pbtn,
+  .switch,
+  .btn-sm,
+  address a {
+    min-height: 24px;
+  }
+  .offer-card h3 a,
+  .job-link,
+  address a {
+    display: inline-block;
+    max-width: 100%;
+    overflow-wrap: break-word;
+  }
+  .job .go,
+  .pbtn,
+  .switch,
+  .btn-sm {
+    display: inline-flex;
+    align-items: center;
+  }
+  @media (pointer: coarse) {
+    .offer-card h3 a,
+    .job-link,
+    .job .go,
+    .pbtn,
+    .switch,
+    .btn-sm,
+    address a {
+      min-height: 44px;
+    }
+    .offer-card h3 a,
+    .job-link,
+    address a {
+      padding-block: 0.4rem;
+    }
+  }
+}

@@ -43,6 +43,10 @@
       transform 0.25s,
       box-shadow 0.25s;
 
+    &:has(.job-link:focus-visible) {
+      outline: 3px solid var(--color-ink);
+      outline-offset: 3px;
+    }
     &:hover,
     &:focus-within {
       transform: translate(-3px, -3px);
@@ -64,6 +68,10 @@
     /* Cała karta klika się w ofertę na naszej stronie; „Aplikuj” leży nad nią (brak zagnieżdżonych linków). */
     & .job-link {
       text-decoration: none;
+
+      &:focus-visible {
+        outline: none;
+      }
 
       &::after {
         content: '';

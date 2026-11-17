@@ -53,7 +53,7 @@ const papers = (await getPapers()).map((entry) => toPaperView(entry, lang));
             </button>
           ))}
         </div>
-        <div class="sw-panels" aria-live="polite">
+        <div class="sw-panels">
           {papers.map((paper, index) => (
             <PaperPanel paper={paper} index={index} lang={lang} />
           ))}

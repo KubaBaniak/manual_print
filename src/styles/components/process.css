@@ -1,5 +1,8 @@
 /* Sekcja „Od pliku do paczki” z makiety wariantu 6 (ProcessSection.astro, process-flow.ts). */
 @layer components {
+  .process-sec {
+    padding-top: 0;
+  }
   .flow {
     position: relative;
   }
