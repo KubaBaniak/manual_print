@@ -126,8 +126,8 @@ wlasciciel:
 kariera:
   nadtytul: 'Kariera · Jarocin'
   naglowek: Szukamy ludzi do hali
-  lead: Praca jednozmianowa od poniedziałku do piątku, w rodzinnej firmie z nowoczesnym parkiem maszynowym. Oferty publikujemy na Pracuj.pl.
-  przyciskPracuj: Oferty na Pracuj.pl
+  lead: Praca jednozmianowa od poniedziałku do piątku, w rodzinnej firmie z nowoczesnym parkiem maszynowym. Zgłoszenia przyjmujemy e-mailem.
+  przyciskPracuj: ''
   linkKariera: Kariera w Manual Print
 wycena:
   nadtytul: Wycena
