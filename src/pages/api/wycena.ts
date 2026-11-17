@@ -15,7 +15,6 @@ import {
   fieldErrors,
   hasHoneypot,
   isRecord,
-  isSameOrigin,
   jsonError,
   jsonMethodNotAllowed,
   jsonOk,
@@ -24,6 +23,7 @@ import {
   readBodyLimited,
 } from '@/lib/server/form-request';
 import { buildQuoteMail, createMailProvider, type MailProvider } from '@/lib/server/mail';
+import { guardRequest } from '@/lib/server/rate-limit';
 import { isDevRuntime } from '@/lib/server/runtime';
 import { verifyTurnstile } from '@/lib/server/turnstile';
 import {
@@ -166,7 +166,8 @@ async function processQuote(input: ProcessQuoteInput): Promise<Response> {
 
 export async function handleQuote(request: Request, options: QuoteOptions = {}): Promise<Response> {
   const dev = options.dev ?? isDevRuntime();
-  if (!isSameOrigin(request, dev)) return jsonError('origin', 403);
+  const blocked = await guardRequest(request, getEnv(options.env, { dev }), dev);
+  if (blocked) return blocked;
 
   const read = await readQuote(request);
   if (!read.ok) return read.response;

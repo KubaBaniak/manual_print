@@ -26,7 +26,6 @@ export const jobOfferSchema = z.object({
   obowiazki: z.array(z.string()).default([]),
   wymagania: z.array(z.string()).default([]),
   oferujemy: z.array(z.string()).default([]),
-  linkPracuj: z.string().nullish(),
 });
 
 export const companySchema = z.object({

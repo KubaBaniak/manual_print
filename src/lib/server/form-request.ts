@@ -14,6 +14,7 @@ export type ApiError =
   | 'turnstile'
   | 'origin'
   | 'too_large'
+  | 'rate_limited'
   | 'mail'
   | 'upload'
   | 'method'

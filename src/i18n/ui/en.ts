@@ -81,8 +81,6 @@ export const en: Dictionary = {
   jobApply: 'Apply by e-mail',
   jobApplySubject: 'Application: {title}',
   jobApplyHint: 'Send your CV to {email}. Put the job title in the subject line.',
-  jobApplyShort: 'Apply',
-  jobOpensPracuj: 'opens Pracuj.pl in a new tab',
   jobDuties: 'Responsibilities',
   jobReqs: 'Requirements',
   jobOffer: 'We offer',

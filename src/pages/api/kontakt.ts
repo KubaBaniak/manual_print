@@ -12,7 +12,6 @@ import {
   clientIp,
   fieldErrors,
   hasHoneypot,
-  isSameOrigin,
   jsonError,
   jsonMethodNotAllowed,
   jsonOk,
@@ -21,6 +20,7 @@ import {
   readBodyLimited,
 } from '@/lib/server/form-request';
 import { buildContactMail, createMailProvider, type MailProvider } from '@/lib/server/mail';
+import { guardRequest } from '@/lib/server/rate-limit';
 import { isDevRuntime } from '@/lib/server/runtime';
 import { verifyTurnstile } from '@/lib/server/turnstile';
 
@@ -47,7 +47,9 @@ async function sendContact(input: SendContactInput): Promise<void> {
 
 export async function handleContact(request: Request, options: ContactOptions = {}): Promise<Response> {
   const dev = options.dev ?? isDevRuntime();
-  if (!isSameOrigin(request, dev)) return jsonError('origin', 403);
+  const env = getEnv(options.env, { dev });
+  const blocked = await guardRequest(request, env, dev);
+  if (blocked) return blocked;
 
   const read = await readBodyLimited(request, MAX_CONTACT_BYTES);
   if (!read.ok) return bodyError(read);
@@ -58,7 +60,6 @@ export async function handleContact(request: Request, options: ContactOptions = 
   const parsed = contactSchema.safeParse(body);
   if (!parsed.success) return jsonError('validation', 422, fieldErrors(parsed.error));
 
-  const env = getEnv(options.env, { dev });
   const ip = clientIp(request);
   const challenge = await verifyTurnstile(parsed.data.turnstile, env.TURNSTILE_SECRET_KEY, { ip });
   if (!challenge) return jsonError('turnstile', 403);

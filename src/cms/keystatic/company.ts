@@ -59,7 +59,6 @@ export const ofertyPracy = collection({
     obowiazki: stringList('Obowiązki', 'Obowiązek'),
     wymagania: stringList('Wymagania', 'Wymaganie'),
     oferujemy: stringList('Oferujemy', 'Punkt'),
-    linkPracuj: fields.url({ label: 'Link do ogłoszenia na Pracuj.pl' }),
     tresc: fields.markdoc({ label: 'Dodatkowe informacje' }),
   },
 });

@@ -36,7 +36,7 @@
     background: var(--color-white);
     padding: 1.3rem 1.4rem;
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-columns: auto minmax(0, 1fr);
     gap: 1.1rem;
     align-items: center;
     transition:
@@ -65,7 +65,7 @@
       font-size: 0.88rem;
       color: var(--color-ink-soft);
     }
-    /* Cała karta klika się w ofertę na naszej stronie; „Aplikuj” leży nad nią (brak zagnieżdżonych linków). */
+    /* Cała karta klika się w ofertę na naszej stronie. */
     & .job-link {
       text-decoration: none;
 
@@ -79,25 +79,6 @@
         inset: 0;
       }
     }
-    & .go {
-      position: relative;
-      z-index: 1;
-      font: 600 0.7rem var(--font-mono);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      border: 1px solid var(--color-ink);
-      padding: 0.35rem 0.5rem;
-      white-space: nowrap;
-      text-decoration: none;
-      transition:
-        background 0.2s,
-        color 0.2s;
-
-      &:hover {
-        background: var(--color-ink);
-        color: var(--color-paper);
-      }
-    }
   }
   @media (max-width: 860px) {
     .jobs-grid {
@@ -107,11 +88,6 @@
   @media (max-width: 640px) {
     .job {
       grid-template-columns: auto minmax(0, 1fr);
-
-      & .go {
-        grid-column: 1 / -1;
-        justify-self: start;
-      }
     }
   }
 }

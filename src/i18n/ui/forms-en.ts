@@ -25,6 +25,7 @@ export const formsEn: FormsDictionary = {
     turnstile: 'The anti-spam check failed. Please try again.',
     origin: 'The form could not be sent. Reload the page and try again.',
     too_large: 'The message or file is too large.',
+    rate_limited: 'Too many submissions. Please wait a moment and try again, or call us.',
     mail: 'The message could not be sent. Try again or give us a call.',
     upload: 'The file could not be saved. Try again or send it by e-mail.',
     method: 'The form could not be sent. Reload the page and try again.',

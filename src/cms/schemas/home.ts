@@ -98,8 +98,8 @@ export function homeSchema({ image }: SchemaContext) {
       })
       .default({ imie: '', opis: '', zdjecieAlt: '' }),
     kariera: z
-      .object({ ...head, przyciskPracuj: optionalText, linkKariera: optionalText })
-      .default({ nadtytul: '', naglowek: '', lead: '', przyciskPracuj: '', linkKariera: '' }),
+      .object({ ...head, linkKariera: optionalText })
+      .default({ nadtytul: '', naglowek: '', lead: '', linkKariera: '' }),
     wycena: z
       .object({ ...head, bezSpecyfikacji: optionalText })
       .default({ nadtytul: '', naglowek: '', lead: '', bezSpecyfikacji: '' }),

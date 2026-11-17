@@ -81,8 +81,6 @@ export const de: Dictionary = {
   jobApply: 'Per E-Mail bewerben',
   jobApplySubject: 'Bewerbung: {title}',
   jobApplyHint: 'Senden Sie Ihren Lebenslauf an {email}. Nennen Sie im Betreff die Stelle.',
-  jobApplyShort: 'Bewerben',
-  jobOpensPracuj: 'öffnet Pracuj.pl in einem neuen Tab',
   jobDuties: 'Aufgaben',
   jobReqs: 'Anforderungen',
   jobOffer: 'Wir bieten',

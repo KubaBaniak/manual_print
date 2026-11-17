@@ -2,7 +2,6 @@
 @layer components {
   .offer-card h3 a,
   .job-link,
-  .job .go,
   .pbtn,
   .switch,
   .btn-sm,
@@ -16,7 +15,6 @@
     max-width: 100%;
     overflow-wrap: break-word;
   }
-  .job .go,
   .pbtn,
   .switch,
   .btn-sm {
@@ -26,7 +24,6 @@
   @media (pointer: coarse) {
     .offer-card h3 a,
     .job-link,
-    .job .go,
     .pbtn,
     .switch,
     .btn-sm,

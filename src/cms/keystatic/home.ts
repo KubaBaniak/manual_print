@@ -190,7 +190,6 @@ const owner = fields.object(
 );
 
 const careers = section('Sekcja „Kariera”', {
-  przyciskPracuj: text('Przycisk „Oferty na Pracuj.pl” — tekst'),
   linkKariera: text('Link „Kariera w Manual Print” — tekst'),
 });
 

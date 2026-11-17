@@ -18,6 +18,8 @@ export interface AppEnv {
   PUBLIC_TURNSTILE_SITE_KEY: string;
   ALLOW_DEV_SERVICES: string;
   UPLOADS?: unknown;
+  /** Binding limitu zgłoszeń (Workers Rate Limiting), opcjonalny. */
+  FORM_LIMITER?: unknown;
 }
 
 export type EnvSource = Record<string, unknown>;
@@ -94,5 +96,6 @@ export function getEnv(source?: EnvSource, options: EnvOptions = {}): AppEnv {
     ALLOW_DEV_SERVICES: readString(merged, 'ALLOW_DEV_SERVICES'),
   };
   if (merged.UPLOADS !== undefined) env.UPLOADS = merged.UPLOADS;
+  if (merged.FORM_LIMITER !== undefined) env.FORM_LIMITER = merged.FORM_LIMITER;
   return env;
 }

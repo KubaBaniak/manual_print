@@ -27,6 +27,7 @@ export const formsPl = {
     turnstile: 'Weryfikacja antyspamowa nie powiodła się. Spróbuj ponownie.',
     origin: 'Nie udało się wysłać formularza. Odśwież stronę i spróbuj ponownie.',
     too_large: 'Wiadomość lub plik jest za duży.',
+    rate_limited: 'Wysłano zbyt wiele zgłoszeń. Odczekaj chwilę i spróbuj ponownie albo zadzwoń do nas.',
     mail: 'Nie udało się wysłać wiadomości. Spróbuj ponownie albo zadzwoń do nas.',
     upload: 'Nie udało się zapisać pliku. Spróbuj ponownie albo wyślij go mailem.',
     method: 'Nie udało się wysłać formularza. Odśwież stronę i spróbuj ponownie.',

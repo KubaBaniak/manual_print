@@ -85,8 +85,6 @@ export const pl = {
   jobApply: 'Aplikuj e-mailem',
   jobApplySubject: 'Aplikacja: {title}',
   jobApplyHint: 'Wyślij CV na adres {email}. W temacie wiadomości wpisz nazwę stanowiska.',
-  jobApplyShort: 'Aplikuj',
-  jobOpensPracuj: 'otwiera Pracuj.pl w nowej karcie',
   jobDuties: 'Obowiązki',
   jobReqs: 'Wymagania',
   jobOffer: 'Oferujemy',

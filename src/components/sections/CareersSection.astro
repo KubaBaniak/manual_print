@@ -7,7 +7,6 @@ import LinkArrow from '@/components/ui/LinkArrow.astro';
 import SectionHead from '@/components/ui/SectionHead.astro';
 import { hasPage, url, type Lang } from '@/i18n/routes';
 import { getUi } from '@/i18n/ui';
-import { pracujLink } from '@/lib/content/job-link';
 
 interface Props {
   careers: CollectionEntry<'home'>['data']['kariera'];
@@ -41,35 +40,21 @@ const visible = lang === 'pl' && hasPage(lang, 'careers') && offers.length > 0;
         )}
       </div>
       <ul class="job-list" data-a="stagger">
-        {offers.map((offer, index) => {
-          const apply = pracujLink(offer.data.linkPracuj);
-          return (
-            <li class="job">
-              <Icon name={ICONS[index % ICONS.length] ?? 'rollers'} size="lg" />
-              <div>
-                <b>
-                  <a class="job-link" href={url(lang, 'careers', offer.id)}>
-                    {offer.data.stanowisko}
-                  </a>
-                </b>
-                <span>
-                  {offer.data.miejsce} · {ui.jobType[offer.data.wymiar]}
-                </span>
-              </div>
-              {apply && (
-                <a
-                  class="go"
-                  href={apply}
-                  target="_blank"
-                  rel="noopener"
-                  aria-label={`${ui.jobApplyShort}: ${offer.data.stanowisko} (${ui.jobOpensPracuj})`}
-                >
-                  {ui.jobApplyShort} <span aria-hidden="true">↗</span>
+        {offers.map((offer, index) => (
+          <li class="job">
+            <Icon name={ICONS[index % ICONS.length] ?? 'rollers'} size="lg" />
+            <div>
+              <b>
+                <a class="job-link" href={url(lang, 'careers', offer.id)}>
+                  {offer.data.stanowisko}
                 </a>
-              )}
-            </li>
-          );
-        })}
+              </b>
+              <span>
+                {offer.data.miejsce} · {ui.jobType[offer.data.wymiar]}
+              </span>
+            </div>
+          </li>
+        ))}
       </ul>
     </div>
   </section>

@@ -26,6 +26,8 @@ export const formsDe: FormsDictionary = {
     turnstile: 'Die Spam-Prüfung ist fehlgeschlagen. Bitte versuchen Sie es erneut.',
     origin: 'Das Formular konnte nicht gesendet werden. Laden Sie die Seite neu und versuchen Sie es erneut.',
     too_large: 'Die Nachricht oder Datei ist zu groß.',
+    rate_limited:
+      'Zu viele Anfragen. Bitte warten Sie einen Moment und versuchen Sie es erneut oder rufen Sie uns an.',
     mail: 'Die Nachricht konnte nicht gesendet werden. Versuchen Sie es erneut oder rufen Sie uns an.',
     upload:
       'Die Datei konnte nicht gespeichert werden. Versuchen Sie es erneut oder senden Sie sie per E-Mail.',
