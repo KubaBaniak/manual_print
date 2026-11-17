@@ -1,5 +1,5 @@
 // Wysyłka formularza szybkiego kontaktu: walidacja (schemat zod), token Turnstile, POST do /api/kontakt/.
-import { useCallback, useReducer, type FormEvent } from 'react';
+import { useCallback, useReducer, type SubmitEvent } from 'react';
 
 import {
   contactReducer,
@@ -25,7 +25,7 @@ interface TokenSource {
 
 export interface ContactForm extends ContactState {
   setValue: (name: keyof ContactValues, value: string | boolean) => void;
-  submit: (event: FormEvent<HTMLFormElement>) => void;
+  submit: (event: SubmitEvent<HTMLFormElement>) => void;
   /** Wywołaj przy każdym otwarciu okna. */
   prepare: () => void;
 }
@@ -51,7 +51,7 @@ export function useContactForm(lang: Lang, turnstile: TokenSource): ContactForm 
     else dispatch({ type: 'failed', error: result.error, fields: result.fields });
   }
 
-  function submit(event: FormEvent<HTMLFormElement>): void {
+  function submit(event: SubmitEvent<HTMLFormElement>): void {
     event.preventDefault();
     if (state.status === 'sending') return;
     const errors = validateContact(state.values, lang);

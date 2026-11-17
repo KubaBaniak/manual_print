@@ -31,6 +31,8 @@ export interface FileStore {
   /** Zapisuje `Blob`/`File` bez kopiowania (R2 przyjmuje Blob; magazyn dev buforuje). */
   put(key: string, file: Blob, contentType: string): Promise<void>;
   get(key: string): Promise<StoredFile | null>;
+  /** Usuwa obiekt (sprzątanie po nieudanej wysyłce maila). */
+  delete(key: string): Promise<void>;
 }
 
 interface R2ObjectBodyLike {
@@ -41,6 +43,7 @@ interface R2ObjectBodyLike {
 interface R2BucketLike {
   put(key: string, value: Blob, options: { httpMetadata: { contentType: string } }): Promise<unknown>;
   get(key: string): Promise<R2ObjectBodyLike | null>;
+  delete(key: string): Promise<unknown>;
 }
 
 interface MemoryEntry {
@@ -55,7 +58,8 @@ function isBucket(value: unknown): value is R2BucketLike {
     typeof value === 'object' &&
     value !== null &&
     typeof (value as { put?: unknown }).put === 'function' &&
-    typeof (value as { get?: unknown }).get === 'function'
+    typeof (value as { get?: unknown }).get === 'function' &&
+    typeof (value as { delete?: unknown }).delete === 'function'
   );
 }
 
@@ -79,6 +83,9 @@ function memoryStore(): FileStore {
       const entry = memory.get(key);
       if (!entry) return null;
       return { body: toStream(entry.data), contentType: entry.contentType };
+    },
+    async delete(key) {
+      memory.delete(key);
     },
   };
 }
@@ -114,6 +121,9 @@ export function createFileStore(
         body: object.body,
         contentType: object.httpMetadata?.contentType ?? DEFAULT_CONTENT_TYPE,
       };
+    },
+    async delete(key) {
+      await bucket.delete(key);
     },
   };
 }

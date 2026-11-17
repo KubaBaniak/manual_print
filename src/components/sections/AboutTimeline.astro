@@ -8,6 +8,7 @@ import { Image } from 'astro:assets';
 
 import type { Lang } from '@/i18n/routes';
 import { getUi, localize } from '@/i18n/ui';
+import { ARCHIVE_BEFORE } from '@/lib/content/history';
 import { imageWidths } from '@/lib/content/image-widths';
 import { getHistory } from '@/lib/content/queries';
 
@@ -15,8 +16,6 @@ interface Props {
   lang: Lang;
 }
 
-/** Jak w HomeHistory: zdjęcia sprzed tego roku podpisane „Zdjęcie archiwalne”. */
-const ARCHIVE_BEFORE = 2010;
 const INKS = ['cyan', 'magenta', 'yellow', 'ink'] as const;
 const TILTS = [-0.8, 0.6, -0.5, 0.8];
 

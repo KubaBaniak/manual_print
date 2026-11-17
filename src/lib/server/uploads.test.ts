@@ -48,10 +48,15 @@ describe('createFileStore', () => {
       async get() {
         return null;
       },
+      async delete(key: string) {
+        uploaded.splice(uploaded.indexOf(key), 1);
+      },
     };
     const store = createFileStore({ UPLOADS: bucket }, { dev: false });
     await store.put('uuid/a.pdf', new File(['x'], 'a.pdf'), 'application/pdf');
     expect(uploaded).toEqual(['uuid/a.pdf']);
+    await store.delete('uuid/a.pdf');
+    expect(uploaded).toEqual([]);
   });
 });
 

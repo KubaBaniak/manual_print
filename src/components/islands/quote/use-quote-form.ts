@@ -1,5 +1,5 @@
 // Stan i akcje formularza wyceny w jednym miejscu (komponenty tylko renderują).
-import { useCallback, useReducer, type Dispatch, type FormEvent, type RefObject } from 'react';
+import { useCallback, useReducer, type Dispatch, type RefObject, type SubmitEvent } from 'react';
 
 import { useTurnstile, type TurnstileState } from '@/components/islands/parts/use-turnstile';
 import {
@@ -31,7 +31,7 @@ export interface QuoteFormApi {
   minDate: string | undefined;
   selectProduct: (key: ProductKey, byPointer: boolean) => void;
   setFile: (file: File | null) => void;
-  submit: (event: FormEvent<HTMLFormElement>) => void;
+  submit: (event: SubmitEvent<HTMLFormElement>) => void;
 }
 
 interface QuoteFormOptions {
@@ -61,7 +61,7 @@ export function useQuoteForm({ lang, siteKey, formRef }: QuoteFormOptions): Quot
     dispatch({ type: 'file', file, error: (file && checkQuoteFile(file)) ?? undefined });
   }, []);
 
-  function submit(event: FormEvent<HTMLFormElement>): void {
+  function submit(event: SubmitEvent<HTMLFormElement>): void {
     submitQuote(event, { state, dispatch, lang, turnstile });
   }
 

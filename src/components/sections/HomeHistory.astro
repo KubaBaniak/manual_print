@@ -5,6 +5,7 @@ import type { CollectionEntry } from 'astro:content';
 import SectionHead from '@/components/ui/SectionHead.astro';
 import type { Lang } from '@/i18n/routes';
 import { getUi, localize } from '@/i18n/ui';
+import { ARCHIVE_BEFORE } from '@/lib/content/history';
 import { getHistory } from '@/lib/content/queries';
 
 interface Props {
@@ -12,8 +13,6 @@ interface Props {
   lang: Lang;
 }
 
-/** Zdjęcia sprzed tego roku dostają podpis „Zdjęcie archiwalne” (w makiecie: karty do 2001 r.). */
-const ARCHIVE_BEFORE = 2010;
 /** Lekki obrót odbitek, na przemian w lewo i w prawo (makieta: --r od -1.2deg do 1deg). */
 const TILTS = [-1.2, 0.8, -0.8, 1, -1, 0.6, -0.6, 1];
 

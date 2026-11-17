@@ -1,6 +1,6 @@
 // Obsługa „Dalej” / „Wyślij”: walidacja kroku, fokus na pierwszym błędnym polu, Turnstile i wysyłka
 // multipart do /api/wycena/ (`dane` = JSON, `plik` = załącznik).
-import type { Dispatch, FormEvent } from 'react';
+import type { Dispatch, SubmitEvent } from 'react';
 
 import type { QuoteAction, QuoteState } from '@/components/islands/quote/quote-state';
 import {
@@ -62,7 +62,7 @@ async function send(options: SubmitOptions, extra: { token: string; website: str
   dispatch({ type: 'failed', error: result.error, fields, step: fields ? stepForErrors(fields) : undefined });
 }
 
-export function submitQuote(event: FormEvent<HTMLFormElement>, options: SubmitOptions): void {
+export function submitQuote(event: SubmitEvent<HTMLFormElement>, options: SubmitOptions): void {
   event.preventDefault();
   const { state, dispatch, lang, turnstile } = options;
   if (state.sending || state.step === 4) return;

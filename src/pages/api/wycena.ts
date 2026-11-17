@@ -159,6 +159,8 @@ async function processQuote(input: ProcessQuoteInput): Promise<Response> {
     await sendQuote({ data, env, dev, provider: options.mail, fileUrl });
   } catch {
     console.error('Formularz wyceny: wysyłka niedostępna (sprawdź konfigurację usług).');
+    // Plik bez maila z linkiem jest osierocony: usuwamy go (błąd sprzątania nie zmienia odpowiedzi).
+    if (uploaded.key) await store.delete(uploaded.key).catch(() => undefined);
     return jsonError('mail', 502);
   }
   return jsonOk();
