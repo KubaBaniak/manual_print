@@ -120,6 +120,7 @@ export function jobPosting(entry: CollectionEntry<'ofertyPracy'>, company: Compa
     description: description.join(''),
     datePosted: data.dataPublikacji.toISOString().slice(0, 10),
     employmentType: EMPLOYMENT_TYPE[data.wymiar],
+    directApply: true,
     hiringOrganization: { '@type': 'Organization', name: company.nazwaPelna, sameAs: SITE },
     jobLocation: { '@type': 'Place', address: postalAddress(company.drukarnia) },
   };

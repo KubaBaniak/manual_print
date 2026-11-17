@@ -46,6 +46,7 @@ const services = await getServices(lang);
   </PageHeader>
 
   <SubSection class="offer-page" id="uslugi">
+    <h2 class="sr-only">{ui.nav.offer}</h2>
     <div class="offer" data-a="stagger">
       {services.map((service) => (
         <OfferCard entry={service} lang={lang} quoteHref={(product) => quoteHref(lang, product)} />

@@ -33,7 +33,8 @@ const lists = [
 <BaseLayout
   lang={LANG}
   alternates={alternates}
-  title={`${data.stanowisko} – ${ui.nav.careers}`}
+  title={data.stanowisko}
+  description={`${data.stanowisko}, ${data.miejsce}. ${ui.jobWorkTime}: ${ui.jobType[data.wymiar]}. Manual Print.`}
   jsonLd={company && jobPosting(entry, company)}
 >
   <PageHeader
