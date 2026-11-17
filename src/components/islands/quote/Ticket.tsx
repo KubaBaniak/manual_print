@@ -10,7 +10,7 @@ import { useIsClient } from '@/components/islands/quote/use-client';
 import type { Lang } from '@/i18n/routes';
 
 interface TicketProps {
-  state: Pick<QuoteState, 'produkt' | 'spec' | 'values' | 'file' | 'changed'>;
+  state: Pick<QuoteState, 'step' | 'produkt' | 'spec' | 'values' | 'file' | 'changed'>;
   lang: Lang;
   copy: QuoteFormCopy['quote']['ticket'];
 }
@@ -28,10 +28,11 @@ function TicketCard({ state, lang, copy }: TicketProps): ReactNode {
   });
   const warnings = ticketWarnings(state.produkt, state.spec, copy);
   const changed = state.changed;
+  const status = state.step === 4 ? copy.sent : copy.draft;
   return (
     <div className="ticket">
       <h3>
-        {copy.label} <small>{copy.draft}</small>
+        {copy.label} <small>{status}</small>
       </h3>
       {rows.map((row) => {
         const flash = changed?.id === row.id;

@@ -106,11 +106,12 @@ export const formsDe: FormsDictionary = {
     },
     sentTitle: 'Anfrage gesendet',
     sentText:
-      'Vielen Dank. Die vierte Platte, K, schließt den Bogen. Das Angebot senden wir an {mail}. Eine Kopie der Auftragskarte finden Sie nebenan.',
+      'Vielen Dank. Die vierte Platte, K, schließt den Bogen. Das Angebot senden wir an {mail}. Eine Kopie der Auftragskarte finden Sie auf dieser Seite.',
     newQuote: 'Neue Anfrage',
     ticket: {
       label: 'Auftragskarte',
       draft: 'Entwurf',
+      sent: 'gesendet',
       product: 'Produkt',
       deadline: 'Termin',
       deadlineTbd: 'nach Absprache',

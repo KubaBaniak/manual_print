@@ -101,11 +101,12 @@ export const formsPl = {
     },
     sentTitle: 'Zapytanie wysłane',
     sentText:
-      'Dziękujemy. Czwarta płyta, K, zamyka arkusz. Wycenę odeślemy na {mail}. Kopię karty zlecenia znajdziesz obok.',
+      'Dziękujemy. Czwarta płyta, K, zamyka arkusz. Wycenę odeślemy na {mail}. Kopię karty zlecenia masz na tej stronie.',
     newQuote: 'Nowe zapytanie',
     ticket: {
       label: 'Karta zlecenia',
       draft: 'szkic',
+      sent: 'wysłano',
       product: 'Produkt',
       deadline: 'Termin',
       deadlineTbd: 'do ustalenia',

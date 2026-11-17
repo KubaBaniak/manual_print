@@ -2,7 +2,7 @@ import { type ProductConfig, numberField, option, same, selectField, t } from '@
 
 export const broszura: ProductConfig = {
   key: 'broszura',
-  name: t('Instrukcja — broszura', 'Instruction manual — booklet', 'Bedienungsanleitung — Broschüre'),
+  name: t('Instrukcja, broszura', 'Instruction manual, booklet', 'Bedienungsanleitung, Broschüre'),
   fields: [
     selectField({
       id: 'format',

@@ -99,11 +99,12 @@ export const formsEn: FormsDictionary = {
     },
     sentTitle: 'Enquiry sent',
     sentText:
-      'Thank you. The fourth plate, K, closes the sheet. We will send the quote to {mail}. A copy of the job ticket is next to the form.',
+      'Thank you. The fourth plate, K, closes the sheet. We will send the quote to {mail}. A copy of the job ticket is on this page.',
     newQuote: 'New enquiry',
     ticket: {
       label: 'Job ticket',
       draft: 'draft',
+      sent: 'sent',
       product: 'Product',
       deadline: 'Deadline',
       deadlineTbd: 'to be agreed',

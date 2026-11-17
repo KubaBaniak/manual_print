@@ -4,6 +4,8 @@
   .qform {
     /* Wjazd kroku (translateX) nie może poszerzać strony. */
     overflow-x: clip;
+    /* Pasek kroków pyta o szerokość formularza (jest węższy od okna w układzie dwukolumnowym). */
+    container-type: inline-size;
 
     & fieldset {
       border: 0;
@@ -212,9 +214,9 @@
       display: flex;
       gap: 0.4rem;
       align-items: center;
+      min-width: 0;
+      line-height: 1.35;
       white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
     & span b {
       display: inline-grid;
@@ -229,6 +231,11 @@
         width 0.3s,
         height 0.3s,
         font-size 0.3s;
+    }
+    /* Mały biały tekst na magencie: ciemniejszy odcień (4,99:1 z papierem) zamiast --color-magenta (4,2:1). */
+    & .sm span b {
+      background: var(--color-magenta-deep);
+      color: var(--color-paper);
     }
     & .sk span b {
       color: var(--color-paper);
@@ -255,6 +262,21 @@
       background: currentColor;
       mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'><path d='M2 6.2l2.6 2.6L10 3.4' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>")
         center / contain no-repeat;
+    }
+    /* Wąski formularz: 4 kolumny ucinały etykiety (najdłuższa: „Spezifikation”). Płyty w dwóch rzędach,
+       litera nad etykietą, tekst może się zawijać zamiast być obcinany wielokropkiem. */
+    @container (max-width: 620px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 6px;
+
+      & span {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.25rem;
+        letter-spacing: 0.06em;
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
     }
   }
   .step-count {
