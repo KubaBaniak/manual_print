@@ -3,6 +3,7 @@ import { getImage } from 'astro:assets';
 
 import type { ImageMetadata } from 'astro';
 
+import defaultOgImage from '@/assets/images/home/film.webp';
 import { OG_LOCALE, type Lang } from '@/i18n/routes';
 import type { Alternates } from '@/lib/routing/pages';
 
@@ -27,8 +28,19 @@ function absolute(path: string): string {
 }
 const canonical = absolute(Astro.url.pathname);
 const fullTitle = title.includes('Manual Print') ? title : `${title} | Manual Print`;
-const ogImageData = ogImage ? await getImage({ src: ogImage, width: 1200, format: 'jpg' }) : undefined;
-const ogImageUrl = ogImageData ? absolute(ogImageData.src) : undefined;
+// Kadr 1,91:1 (1200×630); gdy źródło jest mniejsze, Astro nie powiększa, więc deklarujemy faktyczne wymiary z wyniku.
+const OG_RATIO = 1200 / 630;
+const ogSource = ogImage ?? defaultOgImage;
+const ogWidth = Math.min(1200, ogSource.width, Math.floor(ogSource.height * OG_RATIO));
+const ogImageData = await getImage({
+  src: ogSource,
+  width: ogWidth,
+  height: Math.round(ogWidth / OG_RATIO),
+  fit: 'cover',
+  format: 'jpg',
+});
+const ogImageUrl = absolute(ogImageData.src);
+const ogAlt = ogImage ? ogImageAlt : 'Manual Print';
 const robotsNoindex = noindex === true || import.meta.env.PUBLIC_NOINDEX === '1';
 const xDefault = alternates.pl ?? alternates[lang];
 ---
@@ -51,12 +63,13 @@ const xDefault = alternates.pl ?? alternates[lang];
 {description && <meta property="og:description" content={description} />}
 <meta property="og:url" content={canonical} />
 <meta property="og:locale" content={OG_LOCALE[lang]} />
-{ogImageUrl && <meta property="og:image" content={ogImageUrl} />}
-{ogImageUrl && ogImageAlt && <meta property="og:image:alt" content={ogImageAlt} />}
-{ogImageData?.attributes.width && (
-  <meta property="og:image:width" content={String(ogImageData.attributes.width)} />
-)}
-{ogImageData?.attributes.height && (
-  <meta property="og:image:height" content={String(ogImageData.attributes.height)} />
-)}
+<meta property="og:image" content={ogImageUrl} />
+{ogAlt && <meta property="og:image:alt" content={ogAlt} />}
+<meta property="og:image:width" content={String(ogImageData.attributes.width)} />
+<meta property="og:image:height" content={String(ogImageData.attributes.height)} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={fullTitle} />
+{description && <meta name="twitter:description" content={description} />}
+<meta name="twitter:image" content={ogImageUrl} />
+{ogAlt && <meta name="twitter:image:alt" content={ogAlt} />}
 {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}

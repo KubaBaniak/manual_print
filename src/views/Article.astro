@@ -26,6 +26,7 @@ const { Content } = await render(entry);
   title={data.seo.title || data.tytul}
   description={data.seo.description || data.lead}
   ogImage={data.okladka}
+  ogImageAlt={data.tytul}
   noindex={data.seo.noindex}
 >
   <Breadcrumb href={url(lang, 'guide')} label={getUi(lang).nav.guide} />

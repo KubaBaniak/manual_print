@@ -52,8 +52,6 @@ const filePrepPage = (await getEntry('przygotowanie', `${lang}/przygotowanie-pli
     'Manual Print'
   }
   description={data?.seo.description || data?.hero.lead}
-  ogImage={data?.hero.zdjecie}
-  ogImageAlt={data?.hero.zdjecieAlt}
   noindex={data?.seo.noindex}
   jsonLd={company && (await companyJsonLd(company, Astro.site, data?.hero.zdjecie))}
 >

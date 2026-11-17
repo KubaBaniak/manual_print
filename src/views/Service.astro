@@ -41,6 +41,7 @@ const jsonLd = [breadcrumbs(site, trail), ...(data.faq.length > 0 ? [faqPage(dat
   title={data.seo.title || data.tytul}
   description={data.seo.description || data.lead}
   ogImage={data.zdjecie}
+  ogImageAlt={data.tytul}
   noindex={data.seo.noindex}
   jsonLd={jsonLd}
 >
