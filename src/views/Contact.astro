@@ -2,7 +2,10 @@
 import { getEntry } from 'astro:content';
 
 import ContactDetails from '@/components/sections/ContactDetails.astro';
+import MapSketch from '@/components/sections/MapSketch.astro';
+import QuoteSection from '@/components/sections/QuoteSection.astro';
 import PageHeader from '@/components/ui/PageHeader.astro';
+import SubSection from '@/components/ui/SubSection.astro';
 import { url, type Lang } from '@/i18n/routes';
 import { getUi } from '@/i18n/ui';
 import BaseLayout from '@/layouts/BaseLayout.astro';
@@ -18,6 +21,7 @@ interface Props {
 const { lang, alternates } = Astro.props;
 const ui = getUi(lang);
 const data = (await getEntry('kontakt', `${lang}/kontakt`))?.data;
+const quote = (await getEntry('home', `${lang}/home`))?.data.wycena;
 const company = await getCompany();
 ---
 
@@ -29,23 +33,25 @@ const company = await getCompany();
   noindex={data?.seo.noindex}
   jsonLd={company && (await companyJsonLd(company, Astro.site))}
 >
-  <PageHeader title={ui.nav.contact} lead={data?.lead} />
-  <div class="grid gap-8 md:grid-cols-2">
-    {company && <ContactDetails company={company} lang={lang} />}
-    <section aria-labelledby="form-t" class="border-ink/30 border border-dashed p-6">
-      <h2 id="form-t" class="font-bold">
-        {ui.form}
-      </h2>
-      {/* TODO: quote form (React island in components/islands + Worker + Turnstile) — last stage. */}
-      <p class="mt-2">{ui.formSoon}</p>
-      {data?.klauzulaFormularza && (
-        <p class="text-ink/70 mt-4 text-sm">
-          {data.klauzulaFormularza}
-          <a href={url(lang, 'privacy')} class="underline">
-            {ui.nav.privacy}
-          </a>
-        </p>
-      )}
-    </section>
-  </div>
+  <PageHeader title={ui.nav.contact} lead={data?.lead} eyebrow={ui.address} dot="cyan" />
+  {company && (
+    <SubSection class="contact-sec">
+      <div class="contact-grid">
+        <ContactDetails company={company} lang={lang} />
+        <MapSketch
+          lang={lang}
+          street={company.drukarnia.ulica}
+          city={company.drukarnia.kodMiasto}
+          href={company.mapaUrl || undefined}
+        />
+      </div>
+    </SubSection>
+  )}
+  {quote && <QuoteSection quote={quote} company={company} lang={lang} showContact={false} />}
+  {data?.klauzulaFormularza && (
+    <p class="contact-clause">
+      {data.klauzulaFormularza}
+      <a href={url(lang, 'privacy')}>{ui.nav.privacy}</a>
+    </p>
+  )}
 </BaseLayout>

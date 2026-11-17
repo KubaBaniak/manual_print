@@ -1,1 +1,124 @@
-/* Podstrona careers (Faza 4). */
+/* Podstrony kariery: lista ofert (karty .job z careers.css), oferta pracy, karta „Aplikuj e-mailem” (JobApply.astro). */
+@layer components {
+  .job-list.careers-list {
+    max-width: 52rem;
+    margin-bottom: clamp(2rem, 5vw, 3rem);
+
+    & .job {
+      grid-template-columns: auto minmax(0, 1fr) auto;
+    }
+  }
+  .careers-empty {
+    margin-bottom: 2rem;
+  }
+  .job-go {
+    font: 600 1.4rem var(--font-mono);
+    color: var(--color-ink);
+    transition: transform 0.25s;
+
+    .job:hover &,
+    .job:focus-within & {
+      transform: translateX(4px);
+    }
+  }
+
+  .apply-card {
+    position: relative;
+    display: grid;
+    gap: 1.1rem;
+    justify-items: start;
+    max-width: 36rem;
+    padding: clamp(1.4rem, 3vw, 2rem);
+    background: var(--color-white);
+    box-shadow: 0 0 0 1px var(--color-rule-strong);
+    overflow-wrap: anywhere;
+  }
+  .apply-hint {
+    margin: 0;
+    color: var(--color-ink-soft);
+  }
+  /* Karta w kolumnie bocznej nagłówka:. */
+  .page-head-aside .apply-card {
+    max-width: none;
+  }
+
+  /* Oferta pracy: meta w nagłówku */
+  .job-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 2.2rem;
+    margin: 0.4rem 0 0;
+
+    & div {
+      display: grid;
+      gap: 0.15rem;
+    }
+    & dt {
+      font: 500 0.68rem var(--font-mono);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-ink-soft);
+    }
+    & dd {
+      margin: 0;
+      font: 700 1rem var(--font-display);
+    }
+  }
+
+  /* Trzy listy (obowiązki, wymagania, oferujemy) jako karty z kolorową krawędzią CMYK */
+  .job-lists {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1rem, 2.5vw, 1.75rem);
+    margin-bottom: clamp(2rem, 5vw, 3.5rem);
+
+    @media (max-width: 960px) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .job-list-card {
+    --tone: var(--color-cyan);
+    border: 1.5px solid var(--color-ink);
+    border-top: 6px solid var(--tone);
+    background: var(--color-white);
+    padding: 1.4rem 1.5rem 1.6rem;
+    min-width: 0;
+
+    &.tone-magenta {
+      --tone: var(--color-magenta);
+    }
+    &.tone-yellow {
+      --tone: var(--color-yellow-deep);
+    }
+    & h2 {
+      font-size: 1.1rem;
+      margin: 0 0 1rem;
+    }
+    & ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 0.7rem;
+    }
+    & li {
+      position: relative;
+      padding-left: 1.2rem;
+      overflow-wrap: break-word;
+      hyphens: auto;
+
+      &::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0.6em;
+        width: 0.5rem;
+        height: 0.5rem;
+        background: var(--tone);
+      }
+    }
+  }
+  .job-desc {
+    margin-bottom: 0;
+  }
+}

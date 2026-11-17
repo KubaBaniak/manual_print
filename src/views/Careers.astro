@@ -1,22 +1,29 @@
 ---
 import { getEntry } from 'astro:content';
 
+import JobApply from '@/components/sections/JobApply.astro';
+import Icon from '@/components/ui/Icon.astro';
+import type { IconName } from '@/components/ui/icons';
 import PageHeader from '@/components/ui/PageHeader.astro';
+import SubSection from '@/components/ui/SubSection.astro';
 import { url } from '@/i18n/routes';
 import { getUi } from '@/i18n/ui';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { getJobOffers } from '@/lib/content/queries';
+import { getCompany, getJobOffers } from '@/lib/content/queries';
 import type { Alternates } from '@/lib/routing/pages';
 
 interface Props {
   alternates: Alternates;
 }
 
+// Kariera istnieje tylko po polsku. Zgłoszenia przychodzą e-mailem (bez Pracuj.pl).
 const LANG = 'pl';
+const ICONS: IconName[] = ['rollers', 'guillotine'];
 const { alternates } = Astro.props;
 const ui = getUi(LANG);
 const data = (await getEntry('kariera', 'pl/kariera'))?.data;
 const offers = await getJobOffers();
+const company = await getCompany();
 ---
 
 <BaseLayout
@@ -26,22 +33,32 @@ const offers = await getJobOffers();
   description={data?.seo.description || data?.lead}
   noindex={data?.seo.noindex}
 >
-  <PageHeader title={ui.nav.careers} lead={data?.lead} />
-  <h2 class="mb-4 text-2xl font-bold">{ui.jobs}</h2>
-  {offers.length > 0 ? (
-    <ul class="space-y-3">
-      {offers.map((offer) => (
-        <li class="border-ink/15 border p-4">
-          <a href={url(LANG, 'careers', offer.id)} class="text-lg font-bold underline">
-            {offer.data.stanowisko}
-          </a>
-          <p class="text-sm">
-            {offer.data.miejsce} · {ui.jobType[offer.data.wymiar]}
-          </p>
-        </li>
-      ))}
-    </ul>
-  ) : (
-    <p>{data?.brakOfert}</p>
-  )}
+  <PageHeader title={ui.nav.careers} lead={data?.lead} eyebrow={ui.jobs} dot="magenta" />
+  <SubSection class="careers-sec">
+    {offers.length > 0 ? (
+      <ul class="job-list careers-list" data-a="stagger">
+        {offers.map((offer, index) => (
+          <li class="job">
+            <Icon name={ICONS[index % ICONS.length] ?? 'rollers'} size="lg" />
+            <div>
+              <b>
+                <a class="job-link" href={url(LANG, 'careers', offer.id)}>
+                  {offer.data.stanowisko}
+                </a>
+              </b>
+              <span>
+                {offer.data.miejsce} · {ui.jobType[offer.data.wymiar]}
+              </span>
+            </div>
+            <span class="job-go" aria-hidden="true">
+              →
+            </span>
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p class="lead careers-empty">{data?.brakOfert}</p>
+    )}
+    {company && <JobApply email={company.email} lang={LANG} />}
+  </SubSection>
 </BaseLayout>

@@ -14,10 +14,14 @@ interface Props {
 }
 
 const { lang, alternates } = Astro.props;
-const title = getUi(lang).nav.privacy;
+const ui = getUi(lang);
+const title = ui.nav.privacy;
 const entry = await getEntry('polityka', `${lang}/polityka-prywatnosci`);
 const data = entry?.data;
-const Content = entry ? (await render(entry)).Content : undefined;
+const rendered = entry ? await render(entry) : undefined;
+const Content = rendered?.Content;
+// Spis treści: tylko nagłówki główne (## 1. …); podpunkty (###) zostają w treści.
+const toc = (rendered?.headings ?? []).filter((heading) => heading.depth === 2);
 ---
 
 <BaseLayout
@@ -27,11 +31,25 @@ const Content = entry ? (await render(entry)).Content : undefined;
   description={data?.seo.description}
   noindex={data?.seo.noindex}
 >
-  <PageHeader title={title} />
+  <PageHeader title={title} eyebrow={ui.nav.privacy} dot="ink" />
   {Content && (
-    <SubSection>
-      <div class="tresc">
-        <Content />
+    <SubSection class="legal-sec">
+      <div class="legal-grid">
+        {toc.length > 1 && (
+          <nav class="legal-toc" aria-label={ui.toc}>
+            <p class="mono">{ui.toc}</p>
+            <ol>
+              {toc.map((heading) => (
+                <li>
+                  <a href={`#${heading.slug}`}>{heading.text.replace(/^\d+\.\s*/, '')}</a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        )}
+        <div class="tresc legal-text">
+          <Content />
+        </div>
       </div>
     </SubSection>
   )}

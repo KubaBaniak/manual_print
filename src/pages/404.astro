@@ -1,0 +1,53 @@
+---
+// Strona 404 (Astro zapisuje ją jako dist/404.html; Cloudflare serwuje ją ze statusem 404 dla nieznanych adresów).
+// Jest jeden plik na wszystkie adresy, więc wersję językową wybiera mały skrypt po prefiksie adresu (/en/, /de/).
+// Bez JS widać wersję polską (domyślny język). Nagłówek i stopka są polskie (układ ma jeden język).
+import Button from '@/components/ui/Button.astro';
+import CropMarks from '@/components/ui/CropMarks.astro';
+import Eyebrow from '@/components/ui/Eyebrow.astro';
+import { LANGS, url } from '@/i18n/routes';
+import { getUi } from '@/i18n/ui';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+export const prerender = true;
+
+const copy = LANGS.map((lang) => ({ lang, ui: getUi(lang) }));
+---
+
+<BaseLayout lang="pl" alternates={{}} title={`${getUi('pl').notFound.title} | Manual Print`} noindex>
+  <section class="nf-sec">
+    <div class="wrap">
+      <div class="nf-frame">
+        <CropMarks size={14} />
+        <p class="nf-code" aria-hidden="true">
+          404
+        </p>
+        {copy.map(({ lang, ui }) => (
+          <div class="nf-copy" lang={lang} data-nf-lang={lang} hidden={lang !== 'pl'}>
+            <Eyebrow dot="magenta">404</Eyebrow>
+            <h1>{ui.notFound.title}</h1>
+            <p class="lead">{ui.notFound.text}</p>
+            <p class="nf-actions">
+              <Button href={url(lang, 'home')} arrow="→">
+                {ui.notFound.home}
+              </Button>
+              <a class="nf-link" href={url(lang, 'contact')}>
+                {ui.notFound.contact}
+              </a>
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  // Wybór wersji językowej po prefiksie adresu; ustawia też <html lang> (czytniki ekranu).
+  const first = location.pathname.split('/').find(Boolean);
+  const lang = first === 'en' || first === 'de' ? first : 'pl';
+  for (const el of document.querySelectorAll<HTMLElement>('[data-nf-lang]')) {
+    el.hidden = el.dataset.nfLang !== lang;
+  }
+  document.documentElement.lang = lang;
+</script>

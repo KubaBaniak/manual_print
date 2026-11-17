@@ -14,9 +14,11 @@ interface Props {
   quote: CollectionEntry<'home'>['data']['wycena'];
   company: Company | undefined;
   lang: Lang;
+  /** false na stronie Kontakt: dane kontaktowe są wtedy obok, w osobnej karcie. */
+  showContact?: boolean;
 }
 
-const { quote, company, lang } = Astro.props;
+const { quote, company, lang, showContact = true } = Astro.props;
 const ui = getUi(lang);
 const hours = company ? localize(company.godziny, lang) : '';
 const { quote: quoteCopy, errors, api, privacyLink, turnstileLabel } = ui.forms;
@@ -64,7 +66,7 @@ const formCopy = { quote: quoteCopy, errors, api, privacyLink, turnstileLabel };
         <span class="crop br" aria-hidden="true" />
         {/* Karta zlecenia (wyspa wyceny wstawia ją portalem po hydracji). */}
         <div data-quote-ticket-slot />
-        {company && (
+        {company && showContact && (
           <div class="contact-mini">
             <span class="mono">{ui.quoteContactPrompt}</span>
             <a href={`mailto:${company.email}`}>{company.email}</a>

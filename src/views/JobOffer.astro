@@ -1,8 +1,9 @@
 ---
 import { render, type CollectionEntry } from 'astro:content';
 
-import CtaLink from '@/components/ui/CtaLink.astro';
+import JobApply from '@/components/sections/JobApply.astro';
 import PageHeader from '@/components/ui/PageHeader.astro';
+import SubSection from '@/components/ui/SubSection.astro';
 import { url } from '@/i18n/routes';
 import { getUi } from '@/i18n/ui';
 import BaseLayout from '@/layouts/BaseLayout.astro';
@@ -16,6 +17,7 @@ interface Props {
 }
 
 const LANG = 'pl';
+const COLORS = ['cyan', 'magenta', 'yellow'] as const;
 const { alternates, entry } = Astro.props;
 const ui = getUi(LANG);
 const { data } = entry;
@@ -36,25 +38,40 @@ const lists = [
 >
   <PageHeader
     title={data.stanowisko}
-    lead={`${ui.jobPlace}: ${data.miejsce} · ${ui.jobType[data.wymiar]}`}
+    eyebrow={ui.nav.careers}
     crumbs={[{ href: url(LANG, 'careers'), label: ui.nav.careers }]}
-  />
-  {lists.map((list) => (
-    <section class="mt-8">
-      <h2 class="mb-2 text-xl font-bold">{list.title}</h2>
-      <ul class="max-w-3xl list-disc space-y-1 pl-5">
-        {list.items.map((item) => (
-          <li>{item}</li>
-        ))}
-      </ul>
-    </section>
-  ))}
-  <div class="tresc mt-8">
-    <Content />
-  </div>
-  {data.linkPracuj && (
-    <CtaLink href={data.linkPracuj} external class="mt-8">
-      {ui.jobApply}
-    </CtaLink>
-  )}
+  >
+    <dl class="job-meta">
+      <div>
+        <dt>{ui.jobPlace}</dt>
+        <dd>{data.miejsce}</dd>
+      </div>
+      <div>
+        <dt>{ui.jobWorkTime}</dt>
+        <dd>{ui.jobType[data.wymiar]}</dd>
+      </div>
+    </dl>
+    {company && (
+      <Fragment slot="aside">
+        <JobApply email={company.email} lang={LANG} title={data.stanowisko} />
+      </Fragment>
+    )}
+  </PageHeader>
+  <SubSection class="offer-sec">
+    <div class="job-lists" data-a="stagger">
+      {lists.map((list, index) => (
+        <section class={`job-list-card tone-${COLORS[index % COLORS.length]}`}>
+          <h2>{list.title}</h2>
+          <ul>
+            {list.items.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+    <div class="tresc job-desc">
+      <Content />
+    </div>
+  </SubSection>
 </BaseLayout>
