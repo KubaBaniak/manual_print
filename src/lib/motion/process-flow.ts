@@ -1,3 +1,5 @@
+import { whileNearViewport } from '@/lib/motion/near-viewport';
+
 /** Wstęga papieru przesuwa się przez stanowiska procesu (jak scrub w makiecie wariantu 6). */
 
 const START = 0.75; // początek: góra bloku na 75% wysokości okna
@@ -27,10 +29,29 @@ function bind(flow: HTMLElement): void {
       step.classList.toggle('on', stationOn(index, steps.length, progress));
     }
   }
+  let frame = 0;
+  function schedule(): void {
+    if (frame === 0) {
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        update();
+      });
+    }
+  }
+  function attach(): void {
+    update();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule, { passive: true });
+  }
+  function detach(): void {
+    window.removeEventListener('scroll', schedule);
+    window.removeEventListener('resize', schedule);
+    cancelAnimationFrame(frame);
+    frame = 0;
+  }
   flow.classList.add('is-flowing');
   update();
-  window.addEventListener('scroll', update, { passive: true });
-  window.addEventListener('resize', update);
+  whileNearViewport(flow, { onEnter: attach, onLeave: detach });
 }
 
 /** Bez JS i przy prefers-reduced-motion linia jest pełna, a wszystkie stanowiska włączone (CSS). */

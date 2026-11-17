@@ -4,6 +4,8 @@
  * ani na końcu przypięcia. Skrypt tylko zamienia przewinięcie w pionie na przesunięcie listy w poziomie.
  */
 
+import { whileNearViewport } from '@/lib/motion/near-viewport';
+
 /** Ten sam warunek co w history.css (oś pozioma). */
 const PIN_QUERY = '(min-width: 1000px) and (min-height: 640px) and (prefers-reduced-motion: no-preference)';
 const REVEAL_QUERY = '(max-width: 999px) and (prefers-reduced-motion: no-preference)';
@@ -11,6 +13,8 @@ const REVEAL_QUERY = '(max-width: 999px) and (prefers-reduced-motion: no-prefere
 const END_GAP = 32;
 /** Wygładzanie: część drogi do celu pokonywana w jednej klatce (makieta: scrub 0.8). */
 const EASE = 0.18;
+/** Zmiany wysokości okna poniżej tego progu (pasek adresu) nie wymuszają ponownego pomiaru. */
+const HEIGHT_NOISE = 120;
 
 interface Parts {
   section: HTMLElement;
@@ -53,12 +57,15 @@ function stickyTop(stage: HTMLElement): number {
   return Number.parseFloat(getComputedStyle(stage).top) || 0;
 }
 
-function bindPin(parts: Parts): void {
+/** Stan osi przypiętej: pomiary (cache) i przewijanie listy. Zwraca funkcje do podpięcia pod zdarzenia. */
+function createPin(parts: Parts, query: MediaQueryList): { measure: () => void; onScroll: () => void } {
   const { section, pin, stage, track, spacer, bar } = parts;
-  const query = window.matchMedia(PIN_QUERY);
   let current = 0;
   let target = 0;
   let frame = 0;
+  // Pomiary zmieniają się tylko przy zmianie układu, więc czytamy je w `measure`, a nie przy każdym scrollu.
+  let offset = 0;
+  let travel = 0;
 
   function isPinned(): boolean {
     return query.matches && !section.classList.contains('is-unpinned');
@@ -78,9 +85,7 @@ function bindPin(parts: Parts): void {
     frame = current === target ? 0 : requestAnimationFrame(tick);
   }
   function readTarget(): void {
-    target = isPinned()
-      ? pinProgress(stickyTop(stage) - pin.getBoundingClientRect().top, spacer.offsetHeight)
-      : 0;
+    target = isPinned() ? pinProgress(offset - pin.getBoundingClientRect().top, travel) : 0;
   }
   function onScroll(): void {
     readTarget();
@@ -89,20 +94,56 @@ function bindPin(parts: Parts): void {
   /** Scena wyższa niż okno pod nagłówkiem nie może być przypięta (dół byłby niedostępny): wtedy zostaje siatka. */
   function measure(): void {
     section.classList.remove('is-unpinned');
-    const fits = !query.matches || stage.offsetHeight <= window.innerHeight - stickyTop(stage);
+    offset = stickyTop(stage);
+    const fits = !query.matches || stage.offsetHeight <= window.innerHeight - offset;
     section.classList.toggle('is-unpinned', !fits);
+    travel = spacer.offsetHeight;
     readTarget();
     current = target;
     render();
   }
+  return { measure, onScroll };
+}
 
-  measure();
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', measure);
-  window.addEventListener('load', measure);
-  document.fonts.ready.then(measure).catch(() => undefined);
+function bindPin(parts: Parts): void {
+  const query = window.matchMedia(PIN_QUERY);
+  const { measure, onScroll } = createPin(parts, query);
+  let size = { width: window.innerWidth, height: window.innerHeight };
+  let frame = 0;
+
+  function measureNow(): void {
+    size = { width: window.innerWidth, height: window.innerHeight };
+    measure();
+  }
+  function measureSoon(): void {
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(measureNow);
+  }
+  function onResize(): void {
+    // Sama zmiana wysokości o kilkadziesiąt px to pasek adresu w iOS: układ się nie zmienia.
+    const heightOnly = window.innerWidth === size.width;
+    if (heightOnly && Math.abs(window.innerHeight - size.height) < HEIGHT_NOISE) return;
+    measureSoon();
+  }
+
+  measureNow();
+  query.addEventListener('change', measureNow);
+  window.addEventListener('resize', onResize, { passive: true });
+  window.addEventListener('load', measureNow);
+  document.fonts.ready.then(measureNow).catch(() => undefined);
+  // Scroll słuchamy tylko, gdy sekcja jest blisko okna (na wyjściu ostatni odczyt dopina oś do końca).
+  whileNearViewport(parts.section, {
+    onEnter: () => {
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+    },
+    onLeave: () => {
+      window.removeEventListener('scroll', onScroll);
+      onScroll();
+    },
+  });
   // Fokus albo szukanie w stronie może przewinąć ukryty overflow sceny; oś ma zależeć tylko od przewijania strony.
-  stage.addEventListener('scroll', () => stage.scrollTo(0, 0));
+  parts.stage.addEventListener('scroll', () => parts.stage.scrollTo(0, 0));
 }
 
 /** Układ pionowy: karty wjeżdżają po kolei, gdy wchodzą w okno. */

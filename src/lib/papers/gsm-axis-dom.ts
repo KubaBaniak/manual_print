@@ -1,4 +1,5 @@
 // Oś gramatur w DOM: podświetlenie kresek wybranego papieru i wyrastanie kresek po wejściu w widok.
+import { onceInView } from '@/lib/motion/once-in-view';
 import { isTickOn } from '@/lib/papers/gsm-axis';
 import type { GsmRange } from '@/lib/papers/paper-view';
 
@@ -23,18 +24,10 @@ export function highlightAxis(root: HTMLElement, range: GsmRange | null): void {
 /** Kreski startują ze skali 0 i rosną po kolei, gdy oś wejdzie w widok (bez ruchu zostają widoczne). */
 export function growAxis(root: HTMLElement): void {
   const axis = root.querySelector<HTMLElement>('[data-gsm-axis]');
-  if (!axis || !matchMedia(MOTION_QUERY).matches || !('IntersectionObserver' in window)) return;
+  if (!axis || !matchMedia(MOTION_QUERY).matches) return;
   for (const [i, tick] of axis.querySelectorAll<HTMLElement>('.tick').entries()) {
     tick.style.setProperty('--i', String(i));
   }
   axis.classList.add('grow');
-  const observer = new IntersectionObserver(
-    (entries) => {
-      if (!entries.some((entry) => entry.isIntersecting)) return;
-      observer.disconnect();
-      axis.classList.remove('grow');
-    },
-    { rootMargin: '0px 0px -10% 0px' },
-  );
-  observer.observe(axis);
+  onceInView(axis, () => axis.classList.remove('grow'), { rootMargin: '0px 0px -10% 0px' });
 }

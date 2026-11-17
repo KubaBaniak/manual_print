@@ -1,4 +1,5 @@
 // Wzornik papierów: wybór próbnika (WAI-ARIA tabs, roving tabindex) i rozkładanie wachlarza przy wejściu w widok.
+import { onceInView } from '@/lib/motion/once-in-view';
 import { growAxis, highlightAxis, readRange } from '@/lib/papers/gsm-axis-dom';
 import { nextTabIndex } from '@/lib/papers/tabs';
 
@@ -39,22 +40,20 @@ function selectTab({ root, tabs, panels }: Parts, index: number): void {
 
 /** Wachlarz zamknięty w stos, rozkłada się raz, gdy wejdzie w widok; bez ruchu od razu gotowy. */
 function setupUnfold({ fan, tabs }: Parts): void {
-  if (!matchMedia(UNFOLD_QUERY).matches || !('IntersectionObserver' in window)) {
+  if (!matchMedia(UNFOLD_QUERY).matches) {
     fan.classList.add('ready');
     return;
   }
   for (const [i, tab] of tabs.entries()) tab.style.setProperty('--i', String(i));
   fan.classList.add('closed');
-  const observer = new IntersectionObserver(
-    (entries) => {
-      if (!entries.some((entry) => entry.isIntersecting)) return;
-      observer.disconnect();
+  onceInView(
+    fan,
+    () => {
       fan.classList.remove('closed');
       setTimeout(() => fan.classList.add('ready'), UNFOLD_MS);
     },
     { rootMargin: '0px 0px -20% 0px' },
   );
-  observer.observe(fan);
 }
 
 function bindTabs(parts: Parts): void {
