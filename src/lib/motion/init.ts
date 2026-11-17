@@ -1,39 +1,13 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { SplitText } from 'gsap/SplitText';
 
+import { initLazily } from '@/lib/motion/lazy';
+import { animateLines } from '@/lib/motion/lines';
 import { getPreset, type Preset } from '@/lib/motion/presets';
+import { tweenScroll } from '@/lib/motion/tween';
 
-function tweenScroll(targets: Element[], el: Element, preset: Preset): gsap.core.Tween {
-  return gsap.from(targets, {
-    ...preset.from,
-    lazy: false,
-    scrollTrigger: { trigger: el, start: preset.start },
-  });
-}
-
-/**
- * Linie w maskach (.split-line-mask w global.css). autoSplit dzieli ponownie po załadowaniu fontów
- * i zmianie szerokości, a zwrócona animacja jest sprzątana przed kolejnym splitem.
- */
-function animateLines(el: Element, preset: Preset): void {
-  SplitText.create(el, {
-    type: 'lines',
-    mask: 'lines',
-    linesClass: 'split-line',
-    autoSplit: true,
-    onSplit: (self) => {
-      // Nagłówek jest ukryty przez motion.css do chwili splitu (bez migotania pełnego tekstu).
-      gsap.set(el, { visibility: 'visible' });
-      return tweenScroll(self.lines as Element[], el, preset);
-    },
-  });
-}
-
-function animateScrollPreset(el: Element, preset: Preset): void {
-  if (preset.target === 'lines') return animateLines(el, preset);
-  tweenScroll(preset.target === 'children' ? Array.from(el.children) : [el], el, preset);
-}
+/** Znacznik odsłaniający element spod ukrycia z motion.css tuż przed ustawieniem jego stanu początkowego. */
+const READY_ATTR = 'data-a-ready';
 
 /** Presety bez triggera (fade) animujemy razem, w kolejności DOM, ze staggerem. */
 function animateOnLoad(elements: Element[], preset: Preset): void {
@@ -41,27 +15,65 @@ function animateOnLoad(elements: Element[], preset: Preset): void {
   gsap.from(elements, { ...preset.from, lazy: false });
 }
 
-/** Zdejmuje klasę `js-motion` (ukrycie przed pierwszym malowaniem, motion.css). */
-function releaseMotionHide(): void {
-  document.documentElement.classList.remove('js-motion');
+/**
+ * Przejmuje ukrycie od bezpiecznika z <head>: klasa `js-motion` znika po 3 s, a elementy poniżej ekranu
+ * dostają animację dopiero przy przewijaniu, więc od teraz trzyma je `html[data-motion]` (motion.css).
+ * Gdy bezpiecznik zdążył zadziałać wcześniej, treść jest już widoczna i nie animujemy jej od ukrycia.
+ */
+function takeOverHide(): boolean {
+  const root = document.documentElement;
+  if (!root.classList.contains('js-motion')) return false;
+  root.setAttribute('data-motion', '');
+  return true;
 }
 
-/** Rejestruje wtyczki i podpina presety pod elementy [data-a] (warunki startu sprawdza loader w Motion.astro). */
+/** Odsłania element w CSS tuż przed gsap.from: GSAP odczytuje stan końcowy z CSS, a początkowy ustawia od razu. */
+function reveal(el: Element): void {
+  el.setAttribute(READY_ATTR, '');
+}
+
+function animateScrollPreset(el: Element, preset: Preset): void {
+  if (preset.target === 'lines') return animateLines(el, preset);
+  reveal(el);
+  tweenScroll(preset.target === 'children' ? Array.from(el.children) : [el], el, preset);
+}
+
+/** Błąd jednego elementu nie może zostawić go ukrytego. */
+function animateSafely(el: Element, preset: Preset): void {
+  try {
+    animateScrollPreset(el, preset);
+  } catch (error) {
+    reveal(el);
+    console.warn('Motion: animacja elementu nie wystartowała', error);
+  }
+}
+
+/**
+ * Podpina presety pod elementy [data-a] (warunki startu sprawdza loader w Motion.astro).
+ * Fade startuje od razu, presety ze ScrollTriggerem dopiero blisko widoku, żeby start strony był lekki.
+ */
 export function initMotion(elements: Element[]): void {
-  // Najpierw zdejmujemy ukrycie z motion.css: gsap.from odczytuje stan końcowy z CSS, a stan początkowy ustawia od razu (bez klatki pośredniej).
-  releaseMotionHide();
-  gsap.registerPlugin(ScrollTrigger, SplitText);
+  if (!takeOverHide()) return;
+  gsap.registerPlugin(ScrollTrigger);
   const onLoad: Element[] = [];
+  const onScroll = new Map<Element, Preset>();
   let fadePreset: Preset | undefined;
   for (const el of elements) {
     const preset = getPreset(el.getAttribute('data-a'));
     if (!preset) continue;
     if (preset.start) {
-      animateScrollPreset(el, preset);
+      onScroll.set(el, preset);
     } else {
       onLoad.push(el);
       fadePreset = preset;
     }
   }
-  if (fadePreset) animateOnLoad(onLoad, fadePreset);
+  if (fadePreset) {
+    for (const el of onLoad) reveal(el);
+    animateOnLoad(onLoad, fadePreset);
+  }
+  initLazily(Array.from(onScroll.keys()), (el) => {
+    const preset = onScroll.get(el);
+    if (preset) animateSafely(el, preset);
+  });
 }

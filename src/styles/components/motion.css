@@ -1,18 +1,20 @@
 /* Stan początkowy presetów ruchu (src/lib/motion/presets.ts), bez migotania.
    Klasę js-motion dodaje skrypt w <head> BaseLayout (tylko z JS i bez prefers-reduced-motion), więc bez JS i przy
-   ograniczonym ruchu treść jest zwykła. Zdejmuje ją initMotion tuż przed tweenami, a po 3 s bezpiecznik w <head>. */
+   ograniczonym ruchu treść jest zwykła. Po 3 s zdejmuje ją bezpiecznik w <head>; initMotion przejmuje wtedy ukrycie
+   przez html[data-motion], a każdy element odsłania sobie atrybutem data-a-ready tuż przed animacją (init
+   dzieje się leniwie, blisko widoku). Błąd ładowania animacji zdejmuje oba znaczniki (Motion.astro). */
 @layer components {
   @media (prefers-reduced-motion: no-preference) {
-    .js-motion [data-a='fade'],
-    .js-motion [data-a='rise'],
-    .js-motion [data-a='stagger'] > * {
+    :is(.js-motion, [data-motion]) [data-a='fade']:not([data-a-ready]),
+    :is(.js-motion, [data-motion]) [data-a='rise']:not([data-a-ready]),
+    :is(.js-motion, [data-motion]) [data-a='stagger']:not([data-a-ready]) > * {
       opacity: 0;
     }
     /* wipe: GSAP ustawia scaleX inline (domyślny środek elementu, jak tu); lines: widoczność przywraca init po splicie. */
-    .js-motion [data-a='wipe'] {
+    :is(.js-motion, [data-motion]) [data-a='wipe']:not([data-a-ready]) {
       transform: scaleX(0);
     }
-    .js-motion [data-a='lines'] {
+    :is(.js-motion, [data-motion]) [data-a='lines'] {
       visibility: hidden;
     }
   }

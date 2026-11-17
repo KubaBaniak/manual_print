@@ -9,9 +9,10 @@
     return document.querySelector('[data-a]') !== null;
   }
 
-  // Ukrycie początkowe (motion.css) musi zniknąć, gdy animacji nie będzie; przy udanym starcie zdejmuje je initMotion.
+  // Ukrycie początkowe (motion.css) musi zniknąć, gdy animacji nie będzie (reduced motion, brak [data-a], błąd ładowania).
   function releaseHide(): void {
     document.documentElement.classList.remove('js-motion');
+    document.documentElement.removeAttribute('data-motion');
   }
 
   async function loadMotion(): Promise<void> {
