@@ -39,3 +39,12 @@ describe('createMailProvider', () => {
     ).not.toThrow();
   });
 });
+
+describe('createMailProvider: resend', () => {
+  it('z kluczem zwraca dostawcę, bez klucza rzuca błąd konfiguracji (także poza dev)', () => {
+    expect(() =>
+      createMailProvider({ MAIL_PROVIDER: 'resend', RESEND_API_KEY: 're_x' }, { dev: false }),
+    ).not.toThrow();
+    expect(() => createMailProvider({ MAIL_PROVIDER: 'resend' }, { dev: false })).toThrow(/RESEND_API_KEY/);
+  });
+});

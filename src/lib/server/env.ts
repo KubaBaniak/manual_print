@@ -13,6 +13,7 @@ export interface AppEnv {
   MAIL_PROVIDER: string;
   MAIL_TO: string;
   MAIL_FROM: string;
+  RESEND_API_KEY: string;
   TURNSTILE_SECRET_KEY: string;
   PUBLIC_TURNSTILE_SITE_KEY: string;
   ALLOW_DEV_SERVICES: string;
@@ -49,6 +50,7 @@ function importMetaSource(): EnvSource {
     MAIL_PROVIDER: import.meta.env.MAIL_PROVIDER,
     MAIL_TO: import.meta.env.MAIL_TO,
     MAIL_FROM: import.meta.env.MAIL_FROM,
+    RESEND_API_KEY: import.meta.env.RESEND_API_KEY,
     TURNSTILE_SECRET_KEY: import.meta.env.TURNSTILE_SECRET_KEY,
     PUBLIC_TURNSTILE_SITE_KEY: import.meta.env.PUBLIC_TURNSTILE_SITE_KEY,
     ALLOW_DEV_SERVICES: import.meta.env.ALLOW_DEV_SERVICES,
@@ -86,6 +88,7 @@ export function getEnv(source?: EnvSource, options: EnvOptions = {}): AppEnv {
     MAIL_PROVIDER: readString(merged, 'MAIL_PROVIDER', dev ? DEFAULT_MAIL_PROVIDER : ''),
     MAIL_TO: readString(merged, 'MAIL_TO'),
     MAIL_FROM: readString(merged, 'MAIL_FROM'),
+    RESEND_API_KEY: readString(merged, 'RESEND_API_KEY'),
     TURNSTILE_SECRET_KEY: readString(merged, 'TURNSTILE_SECRET_KEY'),
     PUBLIC_TURNSTILE_SITE_KEY: readString(merged, 'PUBLIC_TURNSTILE_SITE_KEY'),
     ALLOW_DEV_SERVICES: readString(merged, 'ALLOW_DEV_SERVICES'),

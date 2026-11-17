@@ -10,3 +10,6 @@ MAIL_FROM=formularze@manualprint.pl
 # TURNSTILE_SECRET_KEY i MAIL_* z .env (bez tego POST /api/kontakt/ zwraca 403 turnstile).
 PUBLIC_TURNSTILE_SITE_KEY=1x00000000000000000000AA
 TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA
+
+# Produkcja: MAIL_PROVIDER=resend; RESEND_API_KEY to sekret (wrangler secret put RESEND_API_KEY), nie vars.
+RESEND_API_KEY=

@@ -1,4 +1,5 @@
 import { createDevMailProvider } from '@/lib/server/mail/dev-provider';
+import { createResendProvider } from '@/lib/server/mail/resend-provider';
 import { buildContactMail, buildQuoteMail } from '@/lib/server/mail/templates';
 import type { MailMessage, MailProvider } from '@/lib/server/mail/types';
 import { devServicesAllowed, isDevRuntime, type DevServicesEnv } from '@/lib/server/runtime';
@@ -8,6 +9,7 @@ export { buildContactMail, buildQuoteMail };
 
 export interface MailProviderEnv extends DevServicesEnv {
   MAIL_PROVIDER?: string;
+  RESEND_API_KEY?: string;
 }
 
 export interface MailProviderOptions {
@@ -29,5 +31,6 @@ export function createMailProvider(env: MailProviderEnv, options: MailProviderOp
     }
     return createDevMailProvider();
   }
-  throw new Error(`Nieznany MAIL_PROVIDER: „${provider}”. Obsługiwany na razie tylko „dev”.`);
+  if (provider === 'resend') return createResendProvider({ apiKey: env.RESEND_API_KEY ?? '' });
+  throw new Error(`Nieznany MAIL_PROVIDER: „${provider}”. Obsługiwani: „dev”, „resend”.`);
 }
