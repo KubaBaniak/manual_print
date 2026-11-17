@@ -1,0 +1,8 @@
+# Skopiuj do .dev.vars (wrangler) lub .env (npm run dev) i uzupełnij.
+# Pliki .dev.vars i .env są ignorowane przez git.
+MAIL_PROVIDER=dev
+MAIL_TO=biuro@manualprint.pl
+MAIL_FROM=formularze@manualprint.pl
+# Publiczne klucze testowe Cloudflare Turnstile — tylko dev/preview.
+PUBLIC_TURNSTILE_SITE_KEY=1x00000000000000000000AA
+TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA

@@ -28,7 +28,7 @@ export default defineConfig({
   integrations: [
     react(),
     markdoc(),
-    sitemap({ filter: (page) => !page.includes('/keystatic') }),
+    sitemap({ filter: (page) => !page.includes('/keystatic') && !page.includes('/api/') }),
     ...(isDev ? [keystatic()] : []),
   ],
   vite: {

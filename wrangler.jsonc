@@ -11,4 +11,18 @@
   "observability": {
     "enabled": true,
   },
+  // Formularze. MAIL_FROM to placeholder — przed uruchomieniem ustaw adres nadawcy
+  // zweryfikowany u dostawcy poczty. Klucze Turnstile są publicznymi kluczami testowymi
+  // Cloudflare (zawsze przechodzą weryfikację); produkcyjne ustaw przez `wrangler secret put`.
+  "vars": {
+    "MAIL_PROVIDER": "dev",
+    "MAIL_TO": "biuro@manualprint.pl",
+    "MAIL_FROM": "formularze@manualprint.pl",
+    "PUBLIC_TURNSTILE_SITE_KEY": "1x00000000000000000000AA",
+    "TURNSTILE_SECRET_KEY": "1x0000000000000000000000000000000AA",
+  },
+  // R2 nie ma jeszcze bucketu na koncie Cloudflare (backlog B4), a deploy z bindingiem do
+  // nieistniejącego bucketu kończy się błędem. Po `wrangler r2 bucket create mp-uploads`
+  // odkomentuj poniższe i dodaj regułę usuwania po 12 miesiącach.
+  // "r2_buckets": [{ "binding": "UPLOADS", "bucket_name": "mp-uploads" }]
 }
