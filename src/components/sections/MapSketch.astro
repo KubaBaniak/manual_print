@@ -19,9 +19,7 @@ interface Props {
 const { lang, street, city, href } = Astro.props;
 const ui = getUi(lang);
 const Tag = href ? 'a' : 'div';
-const linkProps = href
-  ? { href, target: '_blank', rel: 'noopener', 'aria-label': `${ui.mapOpen}: ${street}, ${city}` }
-  : {};
+const linkProps = href ? { href, target: '_blank', rel: 'noopener' } : {};
 const cols = [60, 120, 180, 240, 300, 360, 420, 480, 540];
 const rows = [60, 120, 180, 240, 300, 360];
 ---
@@ -59,11 +57,7 @@ const rows = [60, 120, 180, 240, 300, 360];
       <b>{street}</b>
       <span>{city}</span>
     </span>
-    {href && (
-      <span class="map-open" aria-hidden="true">
-        {ui.mapOpen} ↗
-      </span>
-    )}
+    {href && <span class="map-open">{ui.mapOpen} ↗</span>}
   </Tag>
   <figcaption>{ui.mapSketchNote}</figcaption>
 </figure>

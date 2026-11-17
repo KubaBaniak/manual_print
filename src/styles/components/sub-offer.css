@@ -130,6 +130,13 @@
   }
 
   /* --- Zobacz też --- */
+  @media (pointer: coarse) {
+    .svc-related a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+    }
+  }
   .svc-related {
     display: grid;
     gap: 1.25rem;

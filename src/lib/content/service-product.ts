@@ -2,9 +2,10 @@
 import { url, type Lang } from '@/i18n/routes';
 import type { ProductKey } from '@/lib/forms/specs/shared';
 
+/** Klucze to wartości pola `klucz` z plików `src/content/uslugi/*` (nie slugi adresów). */
 const SERVICE_PRODUCTS: Record<string, ProductKey> = {
-  'instrukcje-obslugi': 'broszura',
-  'druki-cmr': 'cmr',
+  instrukcje: 'broszura',
+  cmr: 'cmr',
   opakowania: 'opak',
 };
 

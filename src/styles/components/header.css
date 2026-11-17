@@ -50,6 +50,11 @@
     height: 30px;
     display: block;
   }
+  @media (pointer: coarse) {
+    .logo {
+      min-height: 44px;
+    }
+  }
   .nav {
     display: flex;
     gap: 1.35rem;
