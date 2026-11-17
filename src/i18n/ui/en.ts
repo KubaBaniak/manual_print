@@ -32,7 +32,11 @@ export const en: Dictionary = {
   absorbency: 'Ink absorbency',
   absorbencyLevels: { niska: 'low', srednia: 'medium', wysoka: 'high' },
   uses: 'Used for',
-  paperFan: { tablist: 'Paper types', loupe: 'Under the loupe: K 50% screen, 45° angle' },
+  paperFan: {
+    tablist: 'Paper types',
+    loupe: 'Under the loupe: K 50% screen, 45° angle',
+    note: 'The swatches and previews on screen are illustrative visualisations, not photographs of the actual papers. Texture and colour may differ.',
+  },
   paperAxis: {
     title: 'Weight: from thin manuals to board',
     hint: 'Line thickness = sheet thickness · gsm',

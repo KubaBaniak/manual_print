@@ -32,7 +32,11 @@ export const de: Dictionary = {
   absorbency: 'Farbaufnahme',
   absorbencyLevels: { niska: 'niedrig', srednia: 'mittel', wysoka: 'hoch' },
   uses: 'Einsatz',
-  paperFan: { tablist: 'Papierarten', loupe: 'Unter der Lupe: Raster K 50 %, Winkel 45°' },
+  paperFan: {
+    tablist: 'Papierarten',
+    loupe: 'Unter der Lupe: Raster K 50 %, Winkel 45°',
+    note: 'Die Muster und Vorschauen auf dem Bildschirm sind anschauliche Visualisierungen, keine Fotos der tatsächlichen Papiere. Struktur und Farbe können abweichen.',
+  },
   paperAxis: {
     title: 'Grammatur: von dünnen Anleitungen bis Karton',
     hint: 'Strichstärke = Blattstärke · g/m²',

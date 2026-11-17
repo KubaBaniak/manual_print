@@ -60,6 +60,7 @@ const papers = (await getPapers()).map((entry) => toPaperView(entry, lang));
         </div>
       </div>
       <PaperAxis selected={papers[0]} lang={lang} />
+      <p class="papers-note">{ui.paperFan.note}</p>
     </div>
     <script>
       import { initSwatchFan } from '@/lib/papers/swatch-fan';

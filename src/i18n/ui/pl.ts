@@ -36,7 +36,11 @@ export const pl = {
   absorbency: 'Chłonność farby',
   absorbencyLevels: { niska: 'niska', srednia: 'średnia', wysoka: 'wysoka' },
   uses: 'Zastosowanie',
-  paperFan: { tablist: 'Rodzaje papieru', loupe: 'Pod lupą: raster K 50%, kąt 45°' },
+  paperFan: {
+    tablist: 'Rodzaje papieru',
+    loupe: 'Pod lupą: raster K 50%, kąt 45°',
+    note: 'Próbki i podglądy na ekranie to wizualizacje poglądowe, a nie zdjęcia rzeczywistych papierów. Faktura i kolor mogą się różnić.',
+  },
   paperAxis: {
     title: 'Gramatura: od cienkiej instrukcji do kartonu',
     hint: 'Grubość kreski = grubość arkusza · g/m²',

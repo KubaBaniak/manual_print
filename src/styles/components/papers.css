@@ -262,4 +262,13 @@
       transition: none;
     }
   }
+  /* Informacja, że próbki to wizualizacje: tusz na żółtym tle (kontrast), mała czcionka mono jak inne podpisy. */
+  .papers-note {
+    margin-top: 1.4rem;
+    max-width: 60ch;
+    font: 400 0.78rem/1.5 var(--font-mono);
+    color: var(--color-ink);
+    padding-left: 0.7rem;
+    border-left: 3px solid var(--color-ink);
+  }
 }
