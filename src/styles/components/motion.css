@@ -10,12 +10,35 @@
     :is(.js-motion, [data-motion]) [data-a='stagger']:not([data-a-ready]) > * {
       opacity: 0;
     }
-    /* wipe: GSAP ustawia scaleX inline (domyślny środek elementu, jak tu); lines: widoczność przywraca init po splicie. */
+    /* wipe: GSAP ustawia scaleX inline (domyślny środek elementu, jak tu); lines: krycie (opacity, nie visibility, żeby Ctrl+F i fragmenty tekstu znajdowały nagłówek) zdejmuje init po splicie. */
     :is(.js-motion, [data-motion]) [data-a='wipe']:not([data-a-ready]) {
       transform: scaleX(0);
     }
     :is(.js-motion, [data-motion]) [data-a='lines'] {
-      visibility: hidden;
+      opacity: 0;
+    }
+  }
+  /* Druk: stany końcowe, statyczne i czytelne (bez względu na to, czy animacja już ruszyła). */
+  @media print {
+    [data-a],
+    [data-a] > * {
+      opacity: 1 !important;
+      visibility: visible !important;
+      transform: none !important;
+    }
+    .feats .draw {
+      stroke-dashoffset: 0 !important;
+    }
+    .history .hist-spacer,
+    .history .hist-progress {
+      display: none !important;
+    }
+    .sw-panel[data-on],
+    html.js .sw-panel {
+      display: block !important;
+    }
+    .fan {
+      display: none !important;
     }
   }
 }

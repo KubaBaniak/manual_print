@@ -26,7 +26,7 @@ const { lang, alternates } = seoProps;
 <html lang={HTML_LANG[lang]}>
   <head>
     <SeoHead {...seoProps} />
-    <FontPreload lang={lang} />
+    <FontPreload />
     <!-- Menu mobilne chowa nawigację tylko z JS; klasa ustawiana przed renderem, żeby nie było migotania.
          Gdy moduł menu się nie załaduje (zablokowany chunk, stara przeglądarka), po 3 s klasa znika i nawigacja wraca. -->
     <script is:inline>

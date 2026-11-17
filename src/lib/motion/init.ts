@@ -2,7 +2,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 import { initLazily } from '@/lib/motion/lazy';
-import { animateLines } from '@/lib/motion/lines';
+import { animateLines, loadSplitText } from '@/lib/motion/lines';
 import { getPreset, type Preset } from '@/lib/motion/presets';
 import { tweenScroll } from '@/lib/motion/tween';
 
@@ -72,6 +72,9 @@ export function initMotion(elements: Element[]): void {
     for (const el of onLoad) reveal(el);
     animateOnLoad(onLoad, fadePreset);
   }
+  // Chunk SplitText pobieramy równolegle z resztą, żeby nie czekał w kolejce za pierwszym nagłówkiem.
+  if ([...onScroll.values()].some((preset) => preset.target === 'lines'))
+    loadSplitText().catch(() => undefined);
   initLazily(Array.from(onScroll.keys()), (el) => {
     const preset = onScroll.get(el);
     if (preset) animateSafely(el, preset);

@@ -147,7 +147,7 @@
   }
 
   /* Wejście kart w układzie pionowym (makieta: y 40, opacity 0); klasy ustawia history-pin.ts. */
-  @media (max-width: 999px) and (prefers-reduced-motion: no-preference) {
+  @media screen and (max-width: 999px) and (prefers-reduced-motion: no-preference) {
     .hist-track.is-reveal .yr-card {
       transition:
         opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
@@ -161,7 +161,7 @@
   }
 
   /* Oś pozioma, przypięta pod nagłówkiem. Ten sam warunek ma PIN_QUERY w history-pin.ts. */
-  @media (min-width: 1000px) and (min-height: 640px) and (prefers-reduced-motion: no-preference) {
+  @media screen and (min-width: 1000px) and (min-height: 640px) and (prefers-reduced-motion: no-preference) {
     .js .history:not(.is-unpinned) {
       --hist-card: clamp(280px, 30vw, 430px);
       --hist-gap: clamp(1rem, 2vw, 1.6rem);
@@ -215,7 +215,7 @@
   }
 
   /* Niski ekran (laptop): ciaśniejsza scena, żeby cała mieściła się pod nagłówkiem i mogła zostać przypięta. */
-  @media (min-width: 1000px) and (min-height: 640px) and (max-height: 859px) and (prefers-reduced-motion: no-preference) {
+  @media screen and (min-width: 1000px) and (min-height: 640px) and (max-height: 859px) and (prefers-reduced-motion: no-preference) {
     .js .history:not(.is-unpinned) {
       --hist-card: clamp(260px, 24vw, 340px);
 

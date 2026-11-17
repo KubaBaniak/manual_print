@@ -1,21 +1,14 @@
 ---
 // Wstępne ładowanie fontów widocznych od razu (nagłówki, tekst). Te same pliki co w src/styles/fonts.css,
 // więc Vite nadaje im ten sam hash i przeglądarka nie pobiera ich dwa razy.
-// Pliki *-ext (polskie litery, kilka KB) tylko dla PL; EN i DE mieszczą się w *-latin. Mono nie jest wstępnie ładowany.
+// Pliki *-ext (polskie litery, kilka KB) dla wszystkich języków: strony EN i DE też mają polskie znaki
+// (adres w stopce, nazwy własne). Mono nie jest wstępnie ładowany.
 import figtreeExt from '@/assets/fonts/figtree-ext.woff2?url';
 import figtreeLatin from '@/assets/fonts/figtree-latin.woff2?url';
 import unboundedExt from '@/assets/fonts/unbounded-ext.woff2?url';
 import unboundedLatin from '@/assets/fonts/unbounded-latin.woff2?url';
-import type { Lang } from '@/i18n/routes';
 
-interface Props {
-  lang: Lang;
-}
-
-const files =
-  Astro.props.lang === 'pl'
-    ? [unboundedLatin, unboundedExt, figtreeLatin, figtreeExt]
-    : [unboundedLatin, figtreeLatin];
+const files = [unboundedLatin, unboundedExt, figtreeLatin, figtreeExt];
 ---
 
 {files.map((href) => (
