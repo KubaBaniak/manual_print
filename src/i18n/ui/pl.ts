@@ -38,7 +38,6 @@ export const pl = {
     hint: 'Grubość kreski = grubość arkusza · g/m²',
     bands: { instructions: 'Instrukcje i środki', covers: 'Okładki', board: 'Karton' },
   },
-  inkBehaviour: 'Jak zachowuje się farba',
   requirements: 'Wymagania techniczne',
   rejectReasons: 'Najczęstsze powody odrzucenia pliku',
   filePrepFull: 'Pełna instrukcja przygotowania plików',
@@ -70,7 +69,6 @@ export const pl = {
   jobType: { pelny: 'pełny etat', czesc: 'część etatu', zmianowa: 'praca zmianowa' },
   video: 'Film',
   videoPlay: 'Odtwórz film',
-  videoNote: 'Film otworzy się w serwisie YouTube.',
   address: 'Adres drukarni',
   seat: 'Siedziba',
   phone: 'Telefon',
@@ -81,7 +79,6 @@ export const pl = {
   form: 'Formularz zapytania',
   formSoon: 'Formularz wyceny pojawi się tutaj. Do tego czasu napisz lub zadzwoń.',
   quoteContactPrompt: 'Wolisz napisać lub zadzwonić?',
-  articles: 'Artykuły',
   footerNote: 'Drukarnia offsetowa w Jarocinie',
   // Etykieta lupy na zdjęciu w hero; ×4 to ZOOM z src/lib/hero/halftone.ts
   lensTag: '×4 · raster CMYK',

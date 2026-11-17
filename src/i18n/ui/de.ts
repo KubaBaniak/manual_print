@@ -35,7 +35,6 @@ export const de: Dictionary = {
     hint: 'Strichstärke = Blattstärke · g/m²',
     bands: { instructions: 'Anleitungen und Innenteile', covers: 'Umschläge', board: 'Karton' },
   },
-  inkBehaviour: 'Wie sich die Farbe verhält',
   requirements: 'Technische Anforderungen',
   rejectReasons: 'Häufigste Gründe für abgelehnte Druckdaten',
   filePrepFull: 'Vollständige Anleitung zur Dateivorbereitung',
@@ -67,7 +66,6 @@ export const de: Dictionary = {
   jobType: { pelny: 'Vollzeit', czesc: 'Teilzeit', zmianowa: 'Schichtarbeit' },
   video: 'Film',
   videoPlay: 'Film abspielen',
-  videoNote: 'Der Film wird auf YouTube geöffnet.',
   address: 'Adresse der Druckerei',
   seat: 'Firmensitz',
   phone: 'Telefon',
@@ -78,7 +76,6 @@ export const de: Dictionary = {
   form: 'Anfrageformular',
   formSoon: 'Hier erscheint das Angebotsformular. Bis dahin schreiben Sie uns oder rufen Sie an.',
   quoteContactPrompt: 'Lieber schreiben oder anrufen?',
-  articles: 'Artikel',
   footerNote: 'Offsetdruckerei in Jarocin, Polen',
   // Etykieta lupy na zdjęciu w hero; ×4 to ZOOM z src/lib/hero/halftone.ts
   lensTag: '×4 · CMYK-Raster',

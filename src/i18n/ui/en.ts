@@ -35,7 +35,6 @@ export const en: Dictionary = {
     hint: 'Line thickness = sheet thickness · gsm',
     bands: { instructions: 'Manuals and inner pages', covers: 'Covers', board: 'Board' },
   },
-  inkBehaviour: 'How the ink behaves',
   requirements: 'Technical requirements',
   rejectReasons: 'Most common reasons a file is rejected',
   filePrepFull: 'Full file preparation guide',
@@ -67,7 +66,6 @@ export const en: Dictionary = {
   jobType: { pelny: 'full time', czesc: 'part time', zmianowa: 'shift work' },
   video: 'Video',
   videoPlay: 'Play video',
-  videoNote: 'The video opens on YouTube.',
   address: 'Print shop address',
   seat: 'Registered office',
   phone: 'Phone',
@@ -78,7 +76,6 @@ export const en: Dictionary = {
   form: 'Enquiry form',
   formSoon: 'The quote form will appear here. Until then, email or call us.',
   quoteContactPrompt: 'Prefer to write or call?',
-  articles: 'Articles',
   footerNote: 'Offset print shop in Jarocin, Poland',
   // Etykieta lupy na zdjęciu w hero; ×4 to ZOOM z src/lib/hero/halftone.ts
   lensTag: '×4 · CMYK halftone',
