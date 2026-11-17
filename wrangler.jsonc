@@ -22,8 +22,6 @@
     "MAIL_FROM": "formularze@manualprint.pl",
     "PUBLIC_TURNSTILE_SITE_KEY": "1x00000000000000000000AA",
   },
-  // R2 nie ma jeszcze bucketu na koncie Cloudflare (backlog B4), a deploy z bindingiem do
-  // nieistniejącego bucketu kończy się błędem. Po `wrangler r2 bucket create mp-uploads`
-  // odkomentuj poniższe i dodaj regułę usuwania po 12 miesiącach.
-  // "r2_buckets": [{ "binding": "UPLOADS", "bucket_name": "mp-uploads" }]
+  // Bucket mp-uploads (reguła: usuwanie po 365 dniach, założony 17.11.2026).
+  "r2_buckets": [{ "binding": "UPLOADS", "bucket_name": "mp-uploads" }],
 }
