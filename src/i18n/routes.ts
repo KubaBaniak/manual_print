@@ -27,6 +27,12 @@ export const ROUTES: Record<PageKey, Partial<Record<Lang, string>>> = {
   privacy: { pl: 'polityka-prywatnosci', en: 'privacy-policy', de: 'datenschutz' },
 };
 
+/** Język z adresu strony (pierwszy segment „en”/„de”, inaczej PL), np. dla komponentów bez propsa `lang`. */
+export function langFromPath(pathname: string): Lang {
+  const first = pathname.split('/').find(Boolean);
+  return LANGS.find((lang) => lang !== DEFAULT_LANG && lang === first) ?? DEFAULT_LANG;
+}
+
 export function hasPage(lang: Lang, key: PageKey): boolean {
   return ROUTES[key][lang] !== undefined;
 }

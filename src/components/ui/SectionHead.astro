@@ -5,7 +5,8 @@ import Eyebrow from '@/components/ui/Eyebrow.astro';
 import type { IconName } from '@/components/ui/icons';
 
 interface Props {
-  eyebrow: string;
+  /** Bez eyebrow nagłówek stoi sam (np. sekcje podstron). */
+  eyebrow?: string;
   dot?: ComponentProps<typeof Eyebrow>['dot'];
   icon?: IconName;
   title: string;
@@ -23,9 +24,11 @@ const Heading = `h${level}` as 'h2' | 'h3';
 ---
 
 <div class:list={['sec-head', className]}>
-  <Eyebrow dot={dot} icon={icon}>
-    {eyebrow}
-  </Eyebrow>
+  {eyebrow && (
+    <Eyebrow dot={dot} icon={icon}>
+      {eyebrow}
+    </Eyebrow>
+  )}
   <Heading id={titleId} data-a={animate ? 'lines' : undefined}>
     <slot name="title">{title}</slot>
   </Heading>

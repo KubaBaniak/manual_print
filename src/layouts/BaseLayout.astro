@@ -55,7 +55,7 @@ const { lang, alternates } = seoProps;
       {getUi(lang).skip}
     </a>
     <SiteHeader lang={lang} alternates={alternates} />
-    <main id="tresc" tabindex="-1" class:list={['flex-1', !bleed && 'mx-auto w-full max-w-6xl px-4 py-10']}>
+    <main id="tresc" tabindex="-1" class:list={['flex-1', !bleed && 'wrap w-full pb-16 sm:pb-24']}>
       <slot />
     </main>
     <SiteFooter lang={lang} />

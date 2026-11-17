@@ -22,6 +22,9 @@
 @import './components/owner.css';
 @import './components/forms.css';
 @import './components/quick-contact.css';
+@import './components/page-header.css';
+@import './components/subsection.css';
+@import './components/prose.css';
 
 /* Tokeny z makiety wariantu 6 (design/makiety/wariant-6.html, :root). Nazwy klas: bg-paper, text-ink-soft, border-rule, bg-cyan, font-display… */
 @theme {
@@ -163,6 +166,12 @@
     padding-left: var(--gutter-l);
     padding-right: var(--gutter-r);
   }
+  /* Zwykły układ podstrony (BaseLayout bez bleed) to już .wrap; .wrap w środku (PageHeader, SubSection) nie dubluje marginesów. */
+  main.wrap .wrap {
+    max-width: none;
+    padding-left: 0;
+    padding-right: 0;
+  }
   .mono {
     font-family: var(--font-mono);
     font-size: 0.75rem;
@@ -217,49 +226,6 @@
     @media (max-width: 860px) {
       grid-template-columns: minmax(0, 1fr);
     }
-  }
-}
-
-/* Treść z Keystatic (Markdoc). Tymczasowo, do czasu przeniesienia wyglądu makiety. */
-.tresc {
-  max-width: 70ch;
-  line-height: 1.65;
-
-  & > * + * {
-    margin-top: 1em;
-  }
-  & h2 {
-    font-size: 1.5rem;
-    font-weight: 700;
-    margin-top: 2em;
-  }
-  & h3 {
-    font-size: 1.2rem;
-    font-weight: 700;
-    margin-top: 1.5em;
-  }
-  & ul {
-    list-style: disc;
-    padding-left: 1.25em;
-  }
-  & ol {
-    list-style: decimal;
-    padding-left: 1.25em;
-  }
-  & a {
-    text-decoration: underline;
-    text-underline-offset: 2px;
-  }
-  & table {
-    border-collapse: collapse;
-    width: 100%;
-  }
-  & th,
-  & td {
-    border: 1px solid color-mix(in srgb, var(--color-ink) 20%, transparent);
-    padding: 0.4em 0.6em;
-    text-align: left;
-    vertical-align: top;
   }
 }
 

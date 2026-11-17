@@ -1,13 +1,79 @@
 ---
+/**
+ * Nagłówek podstrony w stylu wariantu 6 (styl: src/styles/components/page-header.css).
+ * Ma własny `.wrap`, więc działa w układzie `bleed` i w zwykłym (BaseLayout zeruje zagnieżdżony `.wrap`).
+ *
+ * API (wszystko poza `title` opcjonalne):
+ * - `title`: H1 (font display, płynny rozmiar, dzielenie wyrazów).
+ * - `lead`: akapit pod H1 (zachowuje znaki nowej linii z CMS).
+ * - `eyebrow`, `dot` (domyślnie 'magenta'), `icon`: etykieta mono nad H1 (Eyebrow.astro).
+ * - `crumbs`: strony nadrzędne do okruszków (strona główna i `title` dochodzą same); `false` ukrywa okruszki.
+ * - `current`: etykieta bieżącej strony w okruszkach, gdy ma być krótsza niż `title`.
+ * - `marks` (domyślnie true): znaczniki cięcia w narożnikach; `colorbar` (domyślnie true): cienki pasek CMYK na dole.
+ * - `titleId` (domyślnie 'page-title'): id H1 (np. dla aria-labelledby).
+ * - slot `aside`: prawa kolumna od 960 px (CTA, zdjęcie, fakty); na wąskich ekranach pod leadem.
+ * - slot domyślny: dodatkowa treść pod leadem (np. przyciski, meta).
+ * H1 i lead są statyczne (LCP, dzielenie wyrazów); animują się tylko pasek (wipe) i aside (fade).
+ */
+import type { ComponentProps } from 'astro/types';
+
+import Breadcrumb, { type Crumb } from '@/components/ui/Breadcrumb.astro';
+import ColorBar from '@/components/ui/ColorBar.astro';
+import CropMarks from '@/components/ui/CropMarks.astro';
+import Eyebrow from '@/components/ui/Eyebrow.astro';
+import type { IconName } from '@/components/ui/icons';
+
 interface Props {
   title: string;
   lead?: string;
+  eyebrow?: string;
+  dot?: ComponentProps<typeof Eyebrow>['dot'];
+  icon?: IconName;
+  crumbs?: Crumb[] | false;
+  current?: string;
+  marks?: boolean;
+  colorbar?: boolean;
+  titleId?: string;
+  class?: string;
 }
 
-const { title, lead } = Astro.props;
+const {
+  title,
+  lead,
+  eyebrow,
+  dot = 'magenta',
+  icon,
+  crumbs = [],
+  current,
+  marks = true,
+  colorbar = true,
+  titleId = 'page-title',
+  class: className,
+} = Astro.props;
+const hasAside = Astro.slots.has('aside');
 ---
 
-<header class="mb-10">
-  <h1 class="max-w-3xl text-3xl font-bold sm:text-4xl">{title}</h1>
-  {lead && <p class="mt-4 max-w-3xl text-lg whitespace-pre-line">{lead}</p>}
+<header class:list={['page-head', className]}>
+  <div class="wrap">
+    <div class:list={['page-head-frame', hasAside && 'has-aside']}>
+      {marks && <CropMarks size={14} />}
+      <div class="page-head-main">
+        {crumbs !== false && <Breadcrumb items={crumbs} current={current ?? title} />}
+        {eyebrow && (
+          <Eyebrow dot={dot} icon={icon}>
+            {eyebrow}
+          </Eyebrow>
+        )}
+        <h1 id={titleId}>{title}</h1>
+        {lead && <p class="lead page-head-lead">{lead}</p>}
+        <slot />
+      </div>
+      {hasAside && (
+        <div class="page-head-aside" data-a="fade">
+          <slot name="aside" />
+        </div>
+      )}
+    </div>
+    {colorbar && <ColorBar thin class="page-head-bar" />}
+  </div>
 </header>

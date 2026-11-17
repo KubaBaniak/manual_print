@@ -1,0 +1,76 @@
+---
+/**
+ * Sekcja podstrony: `<section>` z własnym `.wrap`, rytmem pionowym i opcjonalnym nagłówkiem `sec-head` (SectionHead).
+ * Styl: src/styles/components/subsection.css. Działa w układzie `bleed` i w zwykłym (zagnieżdżony `.wrap` się zeruje).
+ *
+ * API (wszystko opcjonalne):
+ * - `title`, `eyebrow`, `dot`, `icon`, `lead`, `level` (2|3, domyślnie 2), `animate` (domyślnie true, data-a="lines"):
+ *   przekazywane do SectionHead; bez `title` sekcja nie ma nagłówka.
+ * - `titleId`: id nagłówka (aria-labelledby sekcji); domyślnie z `id` sekcji albo z tytułu.
+ * - `id`: id sekcji (kotwice).
+ * - `tone`: 'paper' (domyślnie) | 'white' (jasne pasmo z liniami na pełną szerokość).
+ * - `rule` (domyślnie false): cienka linia nad sekcją.
+ * - `tight` (domyślnie false): mniejszy odstęp pionowy (np. kilka sekcji pod rząd).
+ * - `class`: klasa sekcji (style konkretnej strony w sub-*.css).
+ * - slot domyślny: treść sekcji (np. <div class="tresc"> z Markdoc).
+ */
+import type { ComponentProps } from 'astro/types';
+
+import SectionHead from '@/components/ui/SectionHead.astro';
+
+type HeadProps = ComponentProps<typeof SectionHead>;
+
+interface Props {
+  title?: string;
+  eyebrow?: string;
+  dot?: HeadProps['dot'];
+  icon?: HeadProps['icon'];
+  lead?: string;
+  level?: HeadProps['level'];
+  animate?: boolean;
+  titleId?: string;
+  id?: string;
+  tone?: 'paper' | 'white';
+  rule?: boolean;
+  tight?: boolean;
+  class?: string;
+}
+
+const {
+  title,
+  titleId,
+  id,
+  tone = 'paper',
+  rule = false,
+  tight = false,
+  class: className,
+  ...head
+} = Astro.props;
+
+function slugify(text: string): string {
+  return text
+    .toLowerCase()
+    .normalize('NFKD')
+    .replaceAll(/[^a-z0-9]+/g, '-')
+    .replaceAll(/^-|-$/g, '');
+}
+
+const headingId = title ? (titleId ?? (id ? `${id}-t` : `s-${slugify(title)}`)) : undefined;
+---
+
+<section
+  id={id}
+  aria-labelledby={headingId}
+  class:list={[
+    'subsec',
+    tone === 'white' && 'subsec-white',
+    rule && 'subsec-rule',
+    tight && 'subsec-tight',
+    className,
+  ]}
+>
+  <div class="wrap">
+    {title && headingId && <SectionHead {...head} title={title} titleId={headingId} />}
+    <slot />
+  </div>
+</section>

@@ -10,6 +10,7 @@ export const pl = {
   skip: 'Przejdź do treści',
   menu: 'Menu',
   mainNav: 'Główna',
+  breadcrumb: 'Ścieżka nawigacji',
   nav: {
     home: 'Start',
     offer: 'Oferta',

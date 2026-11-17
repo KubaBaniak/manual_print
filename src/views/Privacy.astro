@@ -2,6 +2,7 @@
 import { getEntry, render } from 'astro:content';
 
 import PageHeader from '@/components/ui/PageHeader.astro';
+import SubSection from '@/components/ui/SubSection.astro';
 import type { Lang } from '@/i18n/routes';
 import { getUi } from '@/i18n/ui';
 import BaseLayout from '@/layouts/BaseLayout.astro';
@@ -28,8 +29,10 @@ const Content = entry ? (await render(entry)).Content : undefined;
 >
   <PageHeader title={title} />
   {Content && (
-    <div class="tresc">
-      <Content />
-    </div>
+    <SubSection>
+      <div class="tresc">
+        <Content />
+      </div>
+    </SubSection>
   )}
 </BaseLayout>

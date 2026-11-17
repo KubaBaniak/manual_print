@@ -2,7 +2,6 @@
 import { Image } from 'astro:assets';
 import { render, type CollectionEntry } from 'astro:content';
 
-import Breadcrumb from '@/components/ui/Breadcrumb.astro';
 import PageHeader from '@/components/ui/PageHeader.astro';
 import { url, type Lang } from '@/i18n/routes';
 import { getUi } from '@/i18n/ui';
@@ -29,11 +28,15 @@ const { Content } = await render(entry);
   ogImageAlt={data.tytul}
   noindex={data.seo.noindex}
 >
-  <Breadcrumb href={url(lang, 'guide')} label={getUi(lang).nav.guide} />
-  <PageHeader title={data.tytul} lead={data.lead} />
-  <p class="text-ink/70 -mt-6 mb-8 text-sm">
-    <time datetime={data.data.toISOString().slice(0, 10)}>{data.data.toLocaleDateString(lang)}</time>
-  </p>
+  <PageHeader
+    title={data.tytul}
+    lead={data.lead}
+    crumbs={[{ href: url(lang, 'guide'), label: getUi(lang).nav.guide }]}
+  >
+    <p class="mono text-ink-soft">
+      <time datetime={data.data.toISOString().slice(0, 10)}>{data.data.toLocaleDateString(lang)}</time>
+    </p>
+  </PageHeader>
   {data.okladka && <Image src={data.okladka} alt="" width={1200} class="mb-8 h-auto w-full" />}
   <div class="tresc">
     <Content />

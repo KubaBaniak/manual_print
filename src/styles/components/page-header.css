@@ -1,0 +1,120 @@
+/* Nagłówek podstron (PageHeader.astro) i okruszki (Breadcrumb.astro), język wariantu 6:
+   arkusz z znacznikami cięcia, okruszki mono, H1 w foncie display, lead, cienki pasek CMYK. */
+@layer components {
+  .page-head {
+    padding-top: clamp(1rem, 3vw, 2.5rem);
+    margin-bottom: clamp(2rem, 5vw, 3.5rem);
+  }
+
+  .page-head-frame {
+    position: relative;
+    display: grid;
+    gap: 2rem 3.5rem;
+    padding: clamp(1.75rem, 4.5vw, 3.5rem) clamp(1rem, 3vw, 2.5rem);
+
+    /* Telefon: tekst w linii z treścią strony, bez wcięcia i znaczników cięcia (nie mieszczą się w marginesie). */
+    @media (max-width: 639px) {
+      padding-inline: 0;
+      padding-bottom: 1.5rem;
+
+      & > .crop {
+        display: none;
+      }
+    }
+
+    @media (min-width: 960px) {
+      &.has-aside {
+        grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem);
+        align-items: end;
+      }
+    }
+  }
+
+  .page-head-main {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    min-width: 0;
+
+    & > .eyebrow {
+      margin-top: 0.4rem;
+    }
+  }
+
+  /* Rozmiar o stopień niżej niż hero strony głównej; Unbounded jest szeroki, więc długie słowa (DE) dzielimy. */
+  .page-head h1 {
+    font-size: clamp(1.85rem, 1.15rem + 3.2vw, 3.5rem);
+    line-height: 1.06;
+    max-width: 20ch;
+    hyphens: auto;
+    overflow-wrap: anywhere;
+  }
+
+  .page-head-lead {
+    white-space: pre-line;
+    max-width: 58ch;
+  }
+
+  .page-head-aside {
+    min-width: 0;
+  }
+
+  .page-head-bar {
+    margin-top: 0;
+  }
+
+  /* Okruszki: mono jak eyebrow, separatory z CSS (czytnik ekranu ich nie czyta). */
+  .crumbs {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-ink-soft);
+
+    & ol {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0 0.55rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    & li {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    & li + li::before {
+      content: '/' / '';
+      color: var(--color-magenta);
+    }
+    & a {
+      text-decoration: none;
+      padding-block: 0.25rem;
+      background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+      transition: background-size 0.25s;
+
+      &:hover {
+        color: var(--color-ink);
+        background-size: 100% 1px;
+      }
+      @media (pointer: coarse) {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+      }
+    }
+    & [aria-current='page'] {
+      color: var(--color-ink);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      & a {
+        transition: none;
+      }
+    }
+  }
+}

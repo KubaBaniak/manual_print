@@ -1,0 +1,22 @@
+/* Sekcja podstrony (SubSection.astro): rytm pionowy, opcjonalna linia i jasne pasmo. */
+@layer components {
+  .subsec {
+    padding-block: clamp(2.5rem, 6vw, 4.5rem);
+  }
+  .subsec-tight {
+    padding-block: clamp(1.5rem, 3.5vw, 2.5rem);
+  }
+  /* Pierwsza sekcja tuż pod nagłówkiem strony: odstęp daje margines .page-head. */
+  .page-head + .subsec:not(.subsec-rule, .subsec-white) {
+    padding-top: 0;
+  }
+  .subsec-rule {
+    border-top: 1px solid var(--color-rule);
+  }
+  /* Pasmo na pełną szerokość także w zwykłym (wąskim) układzie: tło wychodzi poza kontener cieniem. */
+  .subsec-white {
+    background: var(--color-white);
+    box-shadow: 0 0 0 100vmax var(--color-white);
+    clip-path: inset(0 -100vmax);
+  }
+}

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { hasPage, pathOf, url } from '@/i18n/routes';
+import { hasPage, langFromPath, pathOf, url } from '@/i18n/routes';
 
 describe('url', () => {
   it('builds PL paths without a language prefix', () => {
@@ -37,5 +37,19 @@ describe('hasPage', () => {
   it('reports careers only in PL', () => {
     expect(hasPage('pl', 'careers')).toBe(true);
     expect(hasPage('en', 'careers')).toBe(false);
+  });
+});
+
+describe('langFromPath', () => {
+  it('reads EN and DE from the first segment', () => {
+    expect(langFromPath('/en/offer/')).toBe('en');
+    expect(langFromPath('/de/')).toBe('de');
+  });
+
+  it('falls back to PL for unprefixed and look-alike paths', () => {
+    expect(langFromPath('/')).toBe('pl');
+    expect(langFromPath('/oferta/')).toBe('pl');
+    expect(langFromPath('/english/')).toBe('pl');
+    expect(langFromPath('/pl/')).toBe('pl');
   });
 });

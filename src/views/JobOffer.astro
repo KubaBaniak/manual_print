@@ -1,7 +1,6 @@
 ---
 import { render, type CollectionEntry } from 'astro:content';
 
-import Breadcrumb from '@/components/ui/Breadcrumb.astro';
 import CtaLink from '@/components/ui/CtaLink.astro';
 import PageHeader from '@/components/ui/PageHeader.astro';
 import { url } from '@/i18n/routes';
@@ -35,8 +34,11 @@ const lists = [
   title={`${data.stanowisko} – ${ui.nav.careers}`}
   jsonLd={company && jobPosting(entry, company)}
 >
-  <Breadcrumb href={url(LANG, 'careers')} label={ui.nav.careers} />
-  <PageHeader title={data.stanowisko} lead={`${ui.jobPlace}: ${data.miejsce} · ${ui.jobType[data.wymiar]}`} />
+  <PageHeader
+    title={data.stanowisko}
+    lead={`${ui.jobPlace}: ${data.miejsce} · ${ui.jobType[data.wymiar]}`}
+    crumbs={[{ href: url(LANG, 'careers'), label: ui.nav.careers }]}
+  />
   {lists.map((list) => (
     <section class="mt-8">
       <h2 class="mb-2 text-xl font-bold">{list.title}</h2>

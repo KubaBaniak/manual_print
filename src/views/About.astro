@@ -7,6 +7,7 @@ import CertificateNote from '@/components/sections/CertificateNote.astro';
 import HistoryTimeline from '@/components/sections/HistoryTimeline.astro';
 import MachineList from '@/components/sections/MachineList.astro';
 import PageHeader from '@/components/ui/PageHeader.astro';
+import SubSection from '@/components/ui/SubSection.astro';
 import type { Lang } from '@/i18n/routes';
 import { getUi } from '@/i18n/ui';
 import BaseLayout from '@/layouts/BaseLayout.astro';
@@ -34,17 +35,19 @@ const certificates = await getValidCertificates();
   noindex={data?.seo.noindex}
 >
   <PageHeader title={ui.nav.about} lead={data?.lead} />
-  <div class="grid gap-10 lg:grid-cols-[1fr_20rem]">
-    {Content && (
-      <div class="tresc">
-        <Content />
-      </div>
-    )}
-    <figure>
-      <Image src={ownerPhoto} alt="Maciej Czechak" width={600} class="h-auto w-full" />
-      <figcaption class="mt-2 text-sm">Maciej Czechak</figcaption>
-    </figure>
-  </div>
+  <SubSection>
+    <div class="grid gap-10 lg:grid-cols-[1fr_20rem]">
+      {Content && (
+        <div class="tresc">
+          <Content />
+        </div>
+      )}
+      <figure>
+        <Image src={ownerPhoto} alt="Maciej Czechak" width={600} class="h-auto w-full" />
+        <figcaption class="mt-2 text-sm">Maciej Czechak</figcaption>
+      </figure>
+    </div>
+  </SubSection>
 
   <HistoryTimeline lang={lang} />
 

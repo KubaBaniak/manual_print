@@ -3,7 +3,6 @@ import { Image } from 'astro:assets';
 import { render, type CollectionEntry } from 'astro:content';
 
 import PortfolioGrid from '@/components/sections/PortfolioGrid.astro';
-import Breadcrumb from '@/components/ui/Breadcrumb.astro';
 import CtaLink from '@/components/ui/CtaLink.astro';
 import Faq from '@/components/ui/Faq.astro';
 import PageHeader from '@/components/ui/PageHeader.astro';
@@ -45,8 +44,11 @@ const jsonLd = [breadcrumbs(site, trail), ...(data.faq.length > 0 ? [faqPage(dat
   noindex={data.seo.noindex}
   jsonLd={jsonLd}
 >
-  <Breadcrumb href={url(lang, 'offer')} label={ui.nav.offer} />
-  <PageHeader title={data.tytul} lead={data.lead} />
+  <PageHeader
+    title={data.tytul}
+    lead={data.lead}
+    crumbs={[{ href: url(lang, 'offer'), label: ui.nav.offer }]}
+  />
   <div class="grid gap-10 lg:grid-cols-[1fr_minmax(0,24rem)]">
     <div class="tresc">
       <Content />

@@ -1,12 +1,49 @@
 ---
-interface Props {
+/**
+ * Okruszki (ścieżka nawigacji) w stylu wariantu 6: mono, wersaliki, separatory rysuje CSS (page-header.css).
+ * Zwykle renderuje je PageHeader (prop `crumbs`); samodzielnie też działa.
+ *
+ * API:
+ * - `items?: { href: string; label: string }[]`: strony nadrzędne między stroną główną a bieżącą.
+ * - `current?: string`: bieżąca strona (ostatni element, bez linku, aria-current="page").
+ * - `home?: boolean` (domyślnie true): na początku link do strony głównej w języku z adresu.
+ * - `href?`, `label?`: dawne API (jeden link nadrzędny), dopisywane do `items`.
+ * Etykieta nawigacji i język strony głównej pochodzą z adresu (langFromPath), więc komponent nie potrzebuje `lang`.
+ */
+import { langFromPath, url } from '@/i18n/routes';
+import { getUi } from '@/i18n/ui';
+
+export interface Crumb {
   href: string;
   label: string;
 }
 
-const { href, label } = Astro.props;
+interface Props {
+  items?: Crumb[];
+  current?: string;
+  home?: boolean;
+  href?: string;
+  label?: string;
+  class?: string;
+}
+
+const { items = [], current, home = true, href, label, class: className } = Astro.props;
+const lang = langFromPath(Astro.url.pathname);
+const ui = getUi(lang);
+const trail: Crumb[] = [
+  ...(home ? [{ href: url(lang, 'home'), label: ui.nav.home }] : []),
+  ...items,
+  ...(href && label ? [{ href, label }] : []),
+];
 ---
 
-<nav aria-label="breadcrumb" class="mb-4 text-sm">
-  <a href={href}>{label}</a> /
+<nav aria-label={ui.breadcrumb} class:list={['crumbs', className]}>
+  <ol>
+    {trail.map((crumb) => (
+      <li>
+        <a href={crumb.href}>{crumb.label}</a>
+      </li>
+    ))}
+    {current && <li aria-current="page">{current}</li>}
+  </ol>
 </nav>

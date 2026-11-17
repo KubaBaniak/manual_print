@@ -1,0 +1,214 @@
+/* Treść z Keystatic (Markdoc), klasa .tresc. Owiń nią każde <Content />.
+   Nagłówki w rozmiarach do czytania (nie jak sekcje strony głównej), szpalta ~65 znaków, znaczniki list w kolorach CMYK.
+   Warstwa components: wygrywa z bazowym h2/h3, przegrywa z utility Tailwinda. */
+@layer components {
+  .tresc {
+    max-width: 68ch;
+    font-size: 1.0625rem;
+    line-height: 1.68;
+    color: var(--color-ink);
+    overflow-wrap: break-word;
+
+    /* Markdoc owija treść w <article>, więc reguły „dziecka” działają na obu poziomach. */
+    & > * + *,
+    & > article > * + * {
+      margin-top: 1.05em;
+    }
+    & > :first-child,
+    & > article > :first-child {
+      margin-top: 0;
+    }
+
+    /* Nagłówki: h2 z linią i krótkim znacznikiem magenty, h3 mniejszy, h4 mono */
+    & h2 {
+      position: relative;
+      font-size: clamp(1.3rem, 1.05rem + 1vw, 1.7rem);
+      line-height: 1.2;
+      margin-top: 2.6rem;
+      padding-top: 1.1rem;
+      border-top: 1px solid var(--color-rule);
+      hyphens: auto;
+
+      &::before {
+        content: '';
+        position: absolute;
+        top: -2px;
+        left: 0;
+        width: 2.5rem;
+        height: 3px;
+        background: var(--color-magenta);
+      }
+    }
+    & > h2:first-child,
+    & > article > h2:first-child {
+      padding-top: 0;
+      border-top: 0;
+
+      &::before {
+        display: none;
+      }
+    }
+    & h3 {
+      font-size: clamp(1.05rem, 1rem + 0.3vw, 1.15rem);
+      line-height: 1.3;
+      margin-top: 2rem;
+      hyphens: auto;
+    }
+    & h4 {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-top: 1.6rem;
+    }
+    & :is(h2, h3, h4) + * {
+      margin-top: 0.7em;
+    }
+
+    & strong {
+      font-weight: 700;
+    }
+    & em {
+      font-style: italic;
+    }
+
+    /* Linki: atrament z podkreśleniem w magencie (kolor tylko na kresce, nie na tekście) */
+    & a {
+      color: var(--color-ink);
+      text-decoration: underline;
+      text-decoration-color: var(--color-magenta);
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 0.18em;
+      transition: text-decoration-color 0.2s;
+
+      &:hover {
+        text-decoration-color: var(--color-ink);
+      }
+    }
+
+    /* Listy punktowane: kwadraty w kolejności C, M, Y, K */
+    & ul,
+    & ol {
+      margin-bottom: 0;
+      padding: 0;
+      list-style: none;
+    }
+    & li {
+      position: relative;
+      padding-left: 1.6em;
+    }
+    & li + li,
+    & li > :is(ul, ol) {
+      margin-top: 0.45em;
+    }
+    & ul > li::before {
+      content: '';
+      position: absolute;
+      left: 0.15em;
+      top: 0.62em;
+      width: 0.48em;
+      height: 0.48em;
+      background: var(--li-ink, var(--color-cyan));
+    }
+    & ul > li:nth-child(4n + 2) {
+      --li-ink: var(--color-magenta);
+    }
+    & ul > li:nth-child(4n + 3) {
+      --li-ink: var(--color-yellow-deep);
+    }
+    & ul > li:nth-child(4n + 4) {
+      --li-ink: var(--color-ink);
+    }
+    /* Lista zagnieżdżona: pusty kwadrat w atramencie */
+    & li ul > li::before {
+      background: transparent;
+      border: 1.5px solid var(--color-ink-soft);
+      width: 0.42em;
+      height: 0.42em;
+    }
+
+    /* Listy numerowane: numer mono w cyan-ink (dopuszczalny jako tekst) */
+    & ol {
+      counter-reset: tresc-ol;
+    }
+    & ol > li {
+      counter-increment: tresc-ol;
+      padding-left: 2.1em;
+    }
+    & ol > li::before {
+      content: counter(tresc-ol, decimal-leading-zero);
+      position: absolute;
+      left: 0;
+      top: 0.3em;
+      font-family: var(--font-mono);
+      font-size: 0.78em;
+      font-weight: 600;
+      color: var(--color-cyan-ink);
+    }
+
+    & blockquote {
+      margin-inline: 0;
+      padding: 0.2em 0 0.2em 1.2em;
+      border-left: 3px solid var(--color-cyan);
+      font-size: 1.08em;
+      color: var(--color-ink-soft);
+    }
+
+    /* Linia pozioma jako krótki pasek CMYK */
+    & hr {
+      height: 4px;
+      width: 6rem;
+      border: 0;
+      margin-block: 2.5rem;
+      background: linear-gradient(
+        90deg,
+        var(--color-cyan) 0 25%,
+        var(--color-magenta) 25% 50%,
+        var(--color-yellow) 50% 75%,
+        var(--color-ink) 75%
+      );
+    }
+
+    & code {
+      font-family: var(--font-mono);
+      font-size: 0.86em;
+      padding: 0.1em 0.35em;
+      background: var(--color-cyan-tint);
+      border-radius: 2px;
+    }
+
+    & table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95em;
+    }
+    & th,
+    & td {
+      padding: 0.6em 0.75em 0.6em 0;
+      border-bottom: 1px solid var(--color-rule);
+      text-align: left;
+      vertical-align: top;
+      overflow-wrap: anywhere;
+    }
+    & th {
+      font-family: var(--font-mono);
+      font-size: 0.78em;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--color-ink-soft);
+      border-bottom: 1.5px solid var(--color-ink);
+    }
+
+    & img {
+      height: auto;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      & a {
+        transition: none;
+      }
+    }
+  }
+}
