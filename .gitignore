@@ -34,3 +34,10 @@ design/.wrangler
 design/deploy
 .claude/worktrees/
 .serena/
+
+# Dokumentacja, know-how i materiały robocze: tylko lokalnie (kopia w ~/manual_print-private)
+/docs/
+/design/
+/AGENTS.md
+/CLAUDE.md
+/.claude/
