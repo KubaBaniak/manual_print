@@ -56,8 +56,8 @@
     white-space: nowrap;
 
     & img {
-      width: 30px;
-      height: 30px;
+      width: 132px;
+      height: auto;
       display: block;
     }
   }
