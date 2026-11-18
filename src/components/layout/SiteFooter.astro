@@ -1,5 +1,7 @@
 ---
-import logo from '@/assets/images/marka/logo-wordmark.svg';
+import { Image } from 'astro:assets';
+
+import logo from '@/assets/images/marka/logo.png';
 import ColorBar from '@/components/ui/ColorBar.astro';
 import Icon from '@/components/ui/Icon.astro';
 import { hasPage, url, type Lang, type PageKey } from '@/i18n/routes';
@@ -59,7 +61,8 @@ const year = new Date().getFullYear();
     <div class="foot-grid">
       <div>
         <a class="foot-logo" href={url(lang, 'home')}>
-          <img src={logo.src} alt="Manual Print" width="132" height="31" loading="lazy" />
+          <Image src={logo} alt="" width={30} height={30} densities={[2, 3]} />
+          manual_print
         </a>
         {company && (
           <p class="foot-about">

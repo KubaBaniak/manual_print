@@ -59,8 +59,8 @@
     white-space: nowrap;
   }
   .logo img {
-    width: 150px;
-    height: auto;
+    width: 30px;
+    height: 30px;
     display: block;
   }
   @media (pointer: coarse) {

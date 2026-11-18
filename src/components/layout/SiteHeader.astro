@@ -1,5 +1,7 @@
 ---
-import logo from '@/assets/images/marka/logo-wordmark.svg';
+import { Image } from 'astro:assets';
+
+import logo from '@/assets/images/marka/logo.png';
 import Button from '@/components/ui/Button.astro';
 import { LANGS, hasPage, url, type Lang, type PageKey } from '@/i18n/routes';
 import { getUi } from '@/i18n/ui';
@@ -37,7 +39,10 @@ const switcher = LANGS.map((target) => ({
 <header class="site-head" data-site-header>
   <div class="wrap">
     <a class="logo" href={url(lang, 'home')} aria-label={ui.homeLabel}>
-      <img src={logo.src} alt="" width="150" height="35" />
+      <Image src={logo} alt="" width={30} height={30} densities={[2, 3]} loading="eager" />
+      manual_
+      <wbr />
+      print
     </a>
     <button class="menu-btn" type="button" id="menu-btn" aria-expanded="false" aria-controls="nav">
       {ui.menu}
