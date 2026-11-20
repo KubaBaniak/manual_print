@@ -8,6 +8,13 @@
     "directory": "./dist",
     "binding": "ASSETS",
   },
+  // Domeny produkcyjne. Kanoniczna jest www (astro.config.mjs: site); apex przekierowuje reguła w panelu Cloudflare.
+  "routes": [
+    { "pattern": "www.manualprint.pl", "custom_domain": true },
+    { "pattern": "manualprint.pl", "custom_domain": true },
+  ],
+  "workers_dev": false,
+  "preview_urls": false,
   "observability": {
     "enabled": true,
   },
