@@ -38,6 +38,7 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "tailwindcss": "^4.3.5",
+    "vanilla-cookieconsent": "^3.3.0",
     "wrangler": "^4.162.0",
     "zod": "^4.6.7"
   },

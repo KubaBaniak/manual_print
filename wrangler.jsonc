@@ -21,6 +21,8 @@
   // Formularze (wartości produkcyjne). Sekrety (TURNSTILE_SECRET_KEY, RESEND_API_KEY) ustawia się przez
   // `wrangler secret put`, NIE w tym pliku. PUBLIC_TURNSTILE_SITE_KEY to klucz publiczny, ale jest wbudowany
   // w stronę przy buildzie (zmienna środowiskowa PUBLIC_TURNSTILE_SITE_KEY), a nie czytany z tych vars.
+  // PUBLIC_GTM_ID (kontener GTM, baner zgód) działa tak samo: wartość GTM-XXXX ustawia się w .env / zmiennej CI
+  // przy buildzie produkcyjnym, NIE tutaj. Bez niej baner i GTM się nie renderują. Szczegóły: SPEC.md.
   // Podgląd (inny Worker) nadpisuje to flagami --var: MAIL_PROVIDER:dev, ALLOW_DEV_SERVICES:1 i testowy sekret.
   "vars": {
     "MAIL_PROVIDER": "resend",

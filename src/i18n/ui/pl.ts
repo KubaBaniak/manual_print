@@ -103,7 +103,7 @@ export const pl = {
   email: 'E-mail',
   hours: 'Godziny pracy',
   map: 'Pokaż na mapie',
-  legal: { capital: 'Kapitał zakładowy' },
+  legal: { capital: 'Kapitał zakładowy', cookieSettings: 'Ustawienia cookies' },
   form: 'Formularz zapytania',
   mapSketchNote: 'Schemat poglądowy, nie mapa. Dojazd pokaże Mapy Google.',
   mapSketchAlt: 'Schemat poglądowy położenia drukarni w Jarocinie',

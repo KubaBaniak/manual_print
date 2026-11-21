@@ -1,0 +1,81 @@
+/* Baner zgód (vanilla-cookieconsent) w stylu strony.
+   Biblioteka jest importowana z JS (ConsentScripts.astro), więc jej CSS jest unlayered.
+   Dlatego nadpisania są też unlayered i mają podwójne #cc-main (większa swoistość niż reguły biblioteki),
+   niezależnie od kolejności arkuszy w <head>. Kolory wyłącznie z tokenów strony. */
+#cc-main#cc-main {
+  --cc-font-family: var(--font-body);
+  --cc-bg: var(--color-paper);
+  --cc-primary-color: var(--color-ink);
+  --cc-secondary-color: var(--color-ink-soft);
+  --cc-link-color: var(--color-cyan-ink);
+  --cc-btn-primary-bg: var(--color-cyan);
+  --cc-btn-primary-color: var(--color-ink);
+  --cc-btn-primary-border-color: var(--color-cyan);
+  --cc-btn-primary-hover-bg: var(--color-magenta-deep);
+  --cc-btn-primary-hover-color: var(--color-on-dark);
+  --cc-btn-primary-hover-border-color: var(--color-magenta-deep);
+  --cc-btn-secondary-bg: var(--color-white);
+  --cc-btn-secondary-color: var(--color-ink);
+  --cc-btn-secondary-border-color: var(--color-rule-strong);
+  --cc-btn-secondary-hover-bg: var(--color-cyan-tint);
+  --cc-btn-secondary-hover-color: var(--color-ink);
+  --cc-btn-secondary-hover-border-color: var(--color-cyan);
+  --cc-btn-border-radius: 0;
+  --cc-modal-border-radius: 0;
+  --cc-modal-margin: 1rem;
+  --cc-toggle-on-bg: var(--color-cyan-ink);
+  --cc-toggle-off-bg: var(--color-rule-strong);
+  --cc-toggle-on-knob-bg: var(--color-white);
+  --cc-toggle-off-knob-bg: var(--color-white);
+  --cc-toggle-readonly-bg: var(--color-rule);
+  --cc-toggle-readonly-knob-bg: var(--color-rule-strong);
+  --cc-cookie-category-block-bg: var(--color-white);
+  --cc-cookie-category-block-border: var(--color-rule);
+  --cc-cookie-category-block-hover-bg: var(--color-cyan-tint);
+  --cc-cookie-category-block-hover-border: var(--color-cyan);
+  --cc-cookie-category-expanded-block-bg: var(--color-white);
+  --cc-cookie-category-expanded-block-hover-bg: var(--color-cyan);
+  --cc-separator-border-color: var(--color-rule);
+  --cc-footer-bg: var(--color-white);
+  --cc-footer-color: var(--color-ink-soft);
+  --cc-footer-border-color: var(--color-rule);
+  --cc-overlay-bg: rgb(30 26 32 / 0.55);
+
+  font-family: var(--font-body);
+  color: var(--color-ink);
+}
+
+/* Typografia jak na stronie: nagłówki display, treść body. */
+#cc-main#cc-main .cm__title,
+#cc-main#cc-main .pm__title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+#cc-main#cc-main .cm__desc,
+#cc-main#cc-main .pm__section-desc,
+#cc-main#cc-main .pm__section-title {
+  line-height: 1.55;
+}
+
+#cc-main#cc-main .cm__btn,
+#cc-main#cc-main .pm__btn {
+  font-family: var(--font-body);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+/* Fokus: magenta jak w reszcie serwisu (obrys, nie kolor tekstu). */
+#cc-main#cc-main :is(a, button, input, label):focus-visible {
+  outline: 2px solid var(--color-magenta);
+  outline-offset: 3px;
+}
+
+/* Cele dotyku: pod wskaźnikiem dotykowym przyciski mają min. 44 px. */
+@media (pointer: coarse) {
+  #cc-main#cc-main .cm__btn,
+  #cc-main#cc-main .pm__btn {
+    min-height: 44px;
+  }
+}

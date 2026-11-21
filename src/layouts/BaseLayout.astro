@@ -8,6 +8,7 @@ import QuickContactDialog from '@/components/layout/QuickContactDialog.astro';
 import SeoHead, { type SeoProps } from '@/components/layout/SeoHead.astro';
 import SiteFooter from '@/components/layout/SiteFooter.astro';
 import SiteHeader from '@/components/layout/SiteHeader.astro';
+import ConsentScripts from '@/components/ui/ConsentScripts.astro';
 import { HTML_LANG, type Lang } from '@/i18n/routes';
 import { getUi } from '@/i18n/ui';
 import type { Alternates } from '@/lib/routing/pages';
@@ -28,6 +29,7 @@ const { lang, alternates } = seoProps;
   <head>
     <SeoHead {...seoProps} />
     <FontPreload />
+    <ConsentScripts />
     <!-- Menu mobilne chowa nawigację tylko z JS; klasa ustawiana przed renderem, żeby nie było migotania.
          Gdy moduł menu się nie załaduje (zablokowany chunk, stara przeglądarka), po 3 s klasa znika i nawigacja wraca. -->
     <script is:inline>

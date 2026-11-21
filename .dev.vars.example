@@ -11,5 +11,11 @@ MAIL_FROM=formularze@manualprint.pl
 PUBLIC_TURNSTILE_SITE_KEY=1x00000000000000000000AA
 TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA
 
+# Baner zgód (vanilla-cookieconsent) + GTM. Wczytywane przy BUILDZIE (import.meta.env), nie z `vars` Workera.
+# Bez PUBLIC_GTM_ID baner i przycisk w stopce się nie renderują. PUBLIC_CONSENT_DEMO=1 pokazuje je bez GTM
+# (także na preview z PUBLIC_NOINDEX=1) — używaj tylko do demo.
+PUBLIC_GTM_ID=
+PUBLIC_CONSENT_DEMO=
+
 # Produkcja: MAIL_PROVIDER=resend; RESEND_API_KEY to sekret (wrangler secret put RESEND_API_KEY), nie vars.
 RESEND_API_KEY=

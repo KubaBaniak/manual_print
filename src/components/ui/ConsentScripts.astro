@@ -1,0 +1,82 @@
+---
+// Zgody cookies + GTM. Kolejność w <head> jest istotna:
+// 1. inline Consent Mode default (denied), 2. CMP (vanilla-cookieconsent), 3. GTM.
+// Bez PUBLIC_GTM_ID (i bez demo) komponent nie renderuje niczego.
+import cookieConsentCss from 'vanilla-cookieconsent/dist/cookieconsent.css?raw';
+
+import { LANGS, url, type Lang } from '@/i18n/routes';
+import { consentEnabledFromEnv } from '@/lib/consent/enabled';
+
+const consentEnabled = consentEnabledFromEnv();
+// Na preview (noindex) nigdy nie ładujemy prawdziwego kontenera GTM, żeby nie zanieczyszczać analityki.
+const isPreview = import.meta.env.PUBLIC_NOINDEX === '1';
+const gtmId = isPreview ? '' : ((import.meta.env.PUBLIC_GTM_ID as string | undefined) ?? '').trim();
+// Linki do polityki prywatności buduje Astro (trailingSlash 'always'); klient tylko je odbiera.
+const privacyUrls = Object.fromEntries(LANGS.map((lang) => [lang, url(lang, 'privacy')])) as Record<
+  Lang,
+  string
+>;
+const bootstrap = { privacyUrls, gtmId };
+---
+
+{consentEnabled && (
+  <>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      // Uwaga: musi być obiekt `arguments`, nie tablica - tylko tak Google rozpoznaje komendy gtag.
+      function gtag() {
+        // eslint-disable-next-line prefer-rest-params -- gtag wymaga obiektu Arguments
+        window.dataLayer.push(arguments);
+      }
+      window.gtag = gtag;
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        analytics_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        functionality_storage: 'denied',
+        personalization_storage: 'denied',
+        security_storage: 'granted',
+        wait_for_update: 500,
+      });
+      gtag('set', 'ads_data_redaction', true);
+      gtag('set', 'url_passthrough', true);
+    </script>
+    <script
+      type="application/json"
+      id="consent-bootstrap"
+      is:inline
+      set:html={JSON.stringify(bootstrap)}
+    ></script>
+    <style is:inline set:html={cookieConsentCss}></style>
+    <script>
+      import CookieConsent from 'vanilla-cookieconsent';
+
+      import type { Lang } from '@/i18n/routes';
+      import { buildConsentConfig } from '@/lib/consent/config';
+      import { loadGtm } from '@/lib/consent/gtm';
+
+      interface ConsentBootstrap {
+        privacyUrls: Record<Lang, string>;
+        gtmId: string;
+      }
+
+      function readBootstrap(): ConsentBootstrap | undefined {
+        const raw = document.getElementById('consent-bootstrap')?.textContent;
+        if (!raw) return undefined;
+        try {
+          return JSON.parse(raw) as ConsentBootstrap;
+        } catch {
+          return undefined;
+        }
+      }
+
+      const bootstrap = readBootstrap();
+      if (bootstrap) {
+        CookieConsent.run(buildConsentConfig({ privacyUrls: bootstrap.privacyUrls })).then(() => {
+          if (bootstrap.gtmId) loadGtm(bootstrap.gtmId);
+        });
+      }
+    </script>
+  </>
+)}

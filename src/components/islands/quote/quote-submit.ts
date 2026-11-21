@@ -11,6 +11,7 @@ import {
   validateStep,
 } from '@/components/islands/quote/validate-quote';
 import type { Lang } from '@/i18n/routes';
+import { trackFormSubmit } from '@/lib/analytics/track';
 import { submitForm } from '@/lib/forms/client/submit-form';
 
 const ENDPOINT = '/api/wycena/';
@@ -55,6 +56,7 @@ async function send(options: SubmitOptions, extra: { token: string; website: str
   turnstile.reset(); // token działa raz, także po nieudanej próbie
   if (result.ok) {
     dispatch({ type: 'sent' });
+    trackFormSubmit('quote');
     return;
   }
   const { fields } = result;

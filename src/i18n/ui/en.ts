@@ -99,7 +99,7 @@ export const en: Dictionary = {
   email: 'E-mail',
   hours: 'Opening hours',
   map: 'Show on map',
-  legal: { capital: 'Share capital' },
+  legal: { capital: 'Share capital', cookieSettings: 'Cookie settings' },
   form: 'Enquiry form',
   mapSketchNote: 'Illustrative sketch, not a map. Google Maps shows the route.',
   mapSketchAlt: 'Illustrative sketch of the print shop location in Jarocin',

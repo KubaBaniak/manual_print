@@ -7,6 +7,7 @@ import {
   type ContactState,
 } from '@/components/islands/quick-contact/contact-form-state';
 import type { Lang } from '@/i18n/routes';
+import { trackFormSubmit } from '@/lib/analytics/track';
 import { submitForm } from '@/lib/forms/client/submit-form';
 import {
   buildContactPayload,
@@ -47,8 +48,10 @@ export function useContactForm(lang: Lang, turnstile: TokenSource): ContactForm 
     dispatch({ type: 'sending' });
     const result = await submitForm(ENDPOINT, buildContactPayload(state.values, { lang, turnstile: token }));
     turnstile.reset(); // token działa raz, także po nieudanej próbie
-    if (result.ok) dispatch({ type: 'sent' });
-    else dispatch({ type: 'failed', error: result.error, fields: result.fields });
+    if (result.ok) {
+      dispatch({ type: 'sent' });
+      trackFormSubmit('quick_contact');
+    } else dispatch({ type: 'failed', error: result.error, fields: result.fields });
   }
 
   function submit(event: SubmitEvent<HTMLFormElement>): void {

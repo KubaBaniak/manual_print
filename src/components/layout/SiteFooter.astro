@@ -4,6 +4,7 @@ import ColorBar from '@/components/ui/ColorBar.astro';
 import Icon from '@/components/ui/Icon.astro';
 import { hasPage, url, type Lang, type PageKey } from '@/i18n/routes';
 import { getUi, localize } from '@/i18n/ui';
+import { consentEnabledFromEnv } from '@/lib/consent/enabled';
 import { slugOf } from '@/lib/content/ids';
 import { getArticles, getCompany, getServices } from '@/lib/content/queries';
 import { telHref } from '@/lib/format';
@@ -47,6 +48,7 @@ const columns = [
 
 const hours = company ? localize(company.godziny, lang) : '';
 const year = new Date().getFullYear();
+const consentEnabled = consentEnabledFromEnv();
 ---
 
 <footer class="foot">
@@ -136,6 +138,11 @@ const year = new Date().getFullYear();
           .filter(Boolean)
           .join(' · ')}
       </p>
+    )}{' '}
+    {consentEnabled && (
+      <button type="button" class="foot-cookie" data-cc="show-preferencesModal">
+        {ui.legal.cookieSettings}
+      </button>
     )}
     <p class="foot-meta">
       <span>

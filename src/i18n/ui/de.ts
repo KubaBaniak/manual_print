@@ -99,7 +99,7 @@ export const de: Dictionary = {
   email: 'E-Mail',
   hours: 'Öffnungszeiten',
   map: 'Auf der Karte zeigen',
-  legal: { capital: 'Stammkapital' },
+  legal: { capital: 'Stammkapital', cookieSettings: 'Cookie-Einstellungen' },
   form: 'Anfrageformular',
   mapSketchNote: 'Schematische Skizze, keine Karte. Die Route zeigt Google Maps.',
   mapSketchAlt: 'Schematische Skizze der Lage der Druckerei in Jarocin',
