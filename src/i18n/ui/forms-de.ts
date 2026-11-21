@@ -73,7 +73,7 @@ export const formsDe: FormsDictionary = {
     legendSpec: 'Spezifikation: {product}',
     legendContact: 'Wohin senden wir das Angebot?',
     specHint:
-      'Sie kennen nicht alle Parameter? Lassen Sie die Voreinstellungen, wir klären sie bei der Kalkulation.',
+      'Sie kennen nicht alle Parameter? Lassen Sie die Voreinstellungen, wir klären sie bei der Kalkulation. Im nächsten Schritt können Sie das in den Anmerkungen erwähnen.',
     name: 'Vor- und Nachname',
     company: 'Firma',
     companyPlaceholder: 'z. B. Name des Herstellers',
@@ -106,7 +106,7 @@ export const formsDe: FormsDictionary = {
     },
     sentTitle: 'Anfrage gesendet',
     sentText:
-      'Vielen Dank. Die vierte Platte, K, schließt den Bogen. Das Angebot senden wir an {mail}. Eine Kopie der Auftragskarte finden Sie auf dieser Seite.',
+      'Vielen Dank. Das Angebot senden wir an {mail}. Eine Kopie der Auftragskarte finden Sie auf dieser Seite.',
     newQuote: 'Neue Anfrage',
     ticket: {
       label: 'Auftragskarte',

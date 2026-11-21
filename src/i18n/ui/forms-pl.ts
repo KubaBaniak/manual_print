@@ -69,7 +69,8 @@ export const formsPl = {
     legendProduct: 'Co drukujemy?',
     legendSpec: 'Specyfikacja: {product}',
     legendContact: 'Gdzie odesłać wycenę?',
-    specHint: 'Nie znasz wszystkich parametrów? Zostaw domyślne, doprecyzujemy je przy wycenie.',
+    specHint:
+      'Nie znasz wszystkich parametrów? Zostaw domyślne, doprecyzujemy je przy wycenie. W następnym kroku możesz wspomnieć o tym w uwagach.',
     name: 'Imię i nazwisko',
     company: 'Firma',
     companyPlaceholder: 'np. nazwa producenta',
@@ -100,8 +101,7 @@ export const formsPl = {
       'mail.invalid': 'Podaj poprawny e-mail, żebyśmy mogli odesłać wycenę.',
     },
     sentTitle: 'Zapytanie wysłane',
-    sentText:
-      'Dziękujemy. Czwarta płyta, K, zamyka arkusz. Wycenę odeślemy na {mail}. Kopię karty zlecenia masz na tej stronie.',
+    sentText: 'Dziękujemy. Wycenę odeślemy na {mail}. Kopię karty zlecenia masz na tej stronie.',
     newQuote: 'Nowe zapytanie',
     ticket: {
       label: 'Karta zlecenia',

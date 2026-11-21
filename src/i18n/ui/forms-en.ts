@@ -67,7 +67,8 @@ export const formsEn: FormsDictionary = {
     legendProduct: 'What are we printing?',
     legendSpec: 'Specification: {product}',
     legendContact: 'Where should we send the quote?',
-    specHint: 'Not sure about every parameter? Leave the defaults and we will clarify them when quoting.',
+    specHint:
+      'Not sure about every parameter? Leave the defaults and we will clarify them when quoting. You can mention it in the notes in the next step.',
     name: 'Full name',
     company: 'Company',
     companyPlaceholder: 'e.g. manufacturer name',
@@ -98,8 +99,7 @@ export const formsEn: FormsDictionary = {
       'mail.invalid': 'Enter a valid e-mail so that we can send the quote.',
     },
     sentTitle: 'Enquiry sent',
-    sentText:
-      'Thank you. The fourth plate, K, closes the sheet. We will send the quote to {mail}. A copy of the job ticket is on this page.',
+    sentText: 'Thank you. We will send the quote to {mail}. A copy of the job ticket is on this page.',
     newQuote: 'New enquiry',
     ticket: {
       label: 'Job ticket',
