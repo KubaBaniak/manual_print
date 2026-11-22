@@ -10,7 +10,6 @@ export const formsPl = {
     required: 'Uzupełnij to pole.',
     too_long: 'Tekst jest za długi.',
     'mail.invalid': 'Podaj poprawny e-mail.',
-    'consent.required': 'Zaznacz zgodę na przetwarzanie danych.',
     'termin.invalid': 'Podaj poprawną datę.',
     'termin.past': 'Termin nie może być z przeszłości.',
     'spec.invalid': 'Wybierz produkt i uzupełnij specyfikację.',
@@ -45,7 +44,8 @@ export const formsPl = {
     phone: 'Telefon',
     phonePlaceholder: '+48',
     company: 'Firma (opcjonalnie)',
-    consent: 'Zgadzam się na przetwarzanie danych w celu odpowiedzi na wiadomość. Szczegóły w {link}.',
+    privacyNote:
+      'Administratorem danych jest Manual Print Sp. z o.o. Dane przetwarzamy, aby odpowiedzieć na zapytanie (art. 6 ust. 1 lit. b i f RODO). Szczegóły w {link}.',
     toQuote: 'Dokładna wycena',
     send: 'Wyślij',
     sending: 'Wysyłam…',
@@ -53,7 +53,6 @@ export const formsPl = {
     waitingTurnstile: 'Poczekaj chwilę na weryfikację antyspamową…',
     errors: {
       'wiadomosc.required': 'Napisz kilka słów wiadomości.',
-      'consent.required': 'Zaznacz zgodę, żebyśmy mogli odpowiedzieć.',
     },
     sentTitle: 'Dziękujemy, wiadomość wysłana.',
     sentText: 'Odpowiemy na {mail} albo oddzwonimy.',
@@ -82,8 +81,8 @@ export const formsPl = {
     notesPlaceholder: 'Np. kolory Pantone, nadruk firmowy, sposób dostawy',
     file: 'Plik lub specyfikacja (opcjonalnie)',
     fileHint: 'PDF do druku lub projekt, do 20 MB',
-    consent:
-      'Zgadzam się na przetwarzanie danych w celu przygotowania wyceny. Administratorem danych jest Manual Print Sp. z o.o. Szczegóły w {link}.',
+    privacyNote:
+      'Administratorem danych jest Manual Print Sp. z o.o. Dane przetwarzamy, aby przygotować wycenę i odpowiedzieć na zapytanie (art. 6 ust. 1 lit. b i f RODO). Szczegóły w {link}.',
     back: '← Wstecz',
     next: { spec: 'Dalej: specyfikacja', contact: 'Dalej: kontakt', send: 'Wyślij zapytanie' },
     sending: 'Wysyłam…',

@@ -3,7 +3,6 @@
 import { z, type RefinementCtx } from 'zod';
 
 import {
-  consent,
   contactSchema,
   firma,
   imie,
@@ -78,7 +77,6 @@ export const quoteSchema = z
     mail,
     termin,
     uwagi: z.string({ message: 'required' }).max(3000, { message: 'too_long' }).optional(),
-    zgoda: consent,
     turnstile,
     lang,
     website,

@@ -23,19 +23,24 @@ describe('validateStep', () => {
     expect(validateStep(state, 'pl')).toEqual({ 'spec.naklad': 'spec.number', 'spec.oprawa': 'spec.option' });
   });
 
-  it('requires e-mail and consent on step 3', () => {
-    expect(validateStep(withStep(3), 'pl')).toEqual({ mail: 'mail.invalid', zgoda: 'consent.required' });
+  it('requires e-mail on step 3', () => {
+    expect(validateStep(withStep(3), 'pl')).toEqual({ mail: 'mail.invalid' });
+  });
+
+  it('does not require consent on step 3', () => {
+    const values = { ...INITIAL_QUOTE_STATE.values, mail: 'a@example.com' };
+    expect(validateStep(withStep(3, { values }), 'pl')).toEqual({});
   });
 
   it('checks the attached file on step 3', () => {
-    const values = { ...INITIAL_QUOTE_STATE.values, mail: 'a@example.com', zgoda: true };
+    const values = { ...INITIAL_QUOTE_STATE.values, mail: 'a@example.com' };
     const file = new File(['x'], 'wirus.exe');
     expect(validateStep(withStep(3, { values, file }), 'pl')).toEqual({ plik: 'file.type' });
     expect(validateStep(withStep(3, { values }), 'pl')).toEqual({});
   });
 
   it('never reports the honeypot', () => {
-    const values = { ...INITIAL_QUOTE_STATE.values, mail: 'a@example.com', zgoda: true, website: 'bot' };
+    const values = { ...INITIAL_QUOTE_STATE.values, mail: 'a@example.com', website: 'bot' };
     expect(validateStep(withStep(3, { values }), 'pl')).toEqual({});
   });
 });
@@ -65,7 +70,7 @@ describe('error routing', () => {
   });
 
   it('finds the first invalid field in form order', () => {
-    expect(firstInvalidKey({ zgoda: 'x', mail: 'y' }, 'broszura')).toBe('mail');
+    expect(firstInvalidKey({ mail: 'y', uwagi: 'x' }, 'broszura')).toBe('mail');
     expect(firstInvalidKey({ 'spec.oprawa': 'x', 'spec.naklad': 'y' }, 'broszura')).toBe('spec.naklad');
   });
 

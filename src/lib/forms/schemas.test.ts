@@ -20,7 +20,6 @@ function messages(result: { success: boolean; error?: { issues: Failure[] } }): 
 const contact: ContactInput = {
   wiadomosc: 'Proszę o wycenę 5000 instrukcji A5.',
   mail: 'anna@example.com',
-  zgoda: true,
   turnstile: 'token',
   lang: 'pl',
   website: '',
@@ -30,7 +29,6 @@ const quote: QuoteInput = {
   produkt: 'broszura',
   spec: defaultSpec('broszura'),
   mail: 'anna@example.com',
-  zgoda: true,
   turnstile: 'token',
   lang: 'pl',
   website: '',
@@ -39,17 +37,22 @@ const quote: QuoteInput = {
 describe('contactSchema', () => {
   it('accepts a full and a minimal message', () => {
     expect(contactSchema.safeParse(contact).success).toBe(true);
-    const minimal = { wiadomosc: 'Dzień dobry', mail: 'a@b.pl', zgoda: true, turnstile: 't', lang: 'en' };
+    const minimal = { wiadomosc: 'Dzień dobry', mail: 'a@b.pl', turnstile: 't', lang: 'en' };
     expect(contactSchema.safeParse(minimal).success).toBe(true);
+  });
+
+  it('accepts a request without the consent field and ignores a legacy one', () => {
+    expect(contactSchema.safeParse(contact).success).toBe(true);
+    expect(contactSchema.safeParse({ ...contact, zgoda: false }).success).toBe(true);
+    expect(contactSchema.safeParse({ ...contact, zgoda: true }).success).toBe(true);
   });
 
   it('rejects a bad e-mail', () => {
     expect(messages(contactSchema.safeParse({ ...contact, mail: 'anna' }))).toContain('mail.invalid');
   });
 
-  it('requires a message, consent and a turnstile token', () => {
+  it('requires a message and a turnstile token', () => {
     expect(messages(contactSchema.safeParse({ ...contact, wiadomosc: '' }))).toContain('required');
-    expect(messages(contactSchema.safeParse({ ...contact, zgoda: false }))).toContain('consent.required');
     expect(messages(contactSchema.safeParse({ ...contact, turnstile: '' }))).toContain('required');
   });
 
@@ -114,8 +117,13 @@ describe('quoteSchema', () => {
     expect(messages(quoteSchema.safeParse({ ...quote, termin: '2000-01-01' }))).toContain('termin.past');
   });
 
-  it('requires consent, a valid e-mail and limits notes', () => {
-    expect(messages(quoteSchema.safeParse({ ...quote, zgoda: false }))).toContain('consent.required');
+  it('accepts a request without the consent field and ignores a legacy one', () => {
+    expect(quoteSchema.safeParse(quote).success).toBe(true);
+    expect(quoteSchema.safeParse({ ...quote, zgoda: false }).success).toBe(true);
+    expect(quoteSchema.safeParse({ ...quote, zgoda: true }).success).toBe(true);
+  });
+
+  it('requires a valid e-mail and limits notes', () => {
     expect(messages(quoteSchema.safeParse({ ...quote, mail: 'brak' }))).toContain('mail.invalid');
     expect(messages(quoteSchema.safeParse({ ...quote, uwagi: 'x'.repeat(3001) }))).toContain('too_long');
   });

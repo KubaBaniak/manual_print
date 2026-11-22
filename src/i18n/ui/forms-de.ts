@@ -9,7 +9,6 @@ export const formsDe: FormsDictionary = {
     required: 'Bitte füllen Sie dieses Feld aus.',
     too_long: 'Der Text ist zu lang.',
     'mail.invalid': 'Geben Sie eine gültige E-Mail-Adresse ein.',
-    'consent.required': 'Bitte stimmen Sie der Datenverarbeitung zu.',
     'termin.invalid': 'Geben Sie ein gültiges Datum ein.',
     'termin.past': 'Der Termin darf nicht in der Vergangenheit liegen.',
     'spec.invalid': 'Wählen Sie ein Produkt und ergänzen Sie die Spezifikation.',
@@ -47,8 +46,8 @@ export const formsDe: FormsDictionary = {
     phone: 'Telefon',
     phonePlaceholder: '+48',
     company: 'Firma (optional)',
-    consent:
-      'Ich stimme der Verarbeitung meiner Daten zur Beantwortung der Nachricht zu. Details in der {link}.',
+    privacyNote:
+      'Verantwortlicher ist Manual Print Sp. z o.o. Wir verarbeiten Ihre Daten, um Ihre Anfrage zu beantworten (Art. 6 Abs. 1 lit. b und f DSGVO). Einzelheiten in der {link}.',
     toQuote: 'Genaues Angebot',
     send: 'Senden',
     sending: 'Wird gesendet…',
@@ -56,7 +55,6 @@ export const formsDe: FormsDictionary = {
     waitingTurnstile: 'Bitte warten Sie einen Moment auf die Spam-Prüfung…',
     errors: {
       'wiadomosc.required': 'Bitte schreiben Sie ein paar Worte.',
-      'consent.required': 'Bitte stimmen Sie zu, damit wir antworten können.',
     },
     sentTitle: 'Vielen Dank, die Nachricht wurde gesendet.',
     sentText: 'Wir antworten an {mail} oder rufen Sie zurück.',
@@ -85,8 +83,8 @@ export const formsDe: FormsDictionary = {
     notesPlaceholder: 'Z. B. Pantone-Farben, Firmenaufdruck, Art der Lieferung',
     file: 'Datei oder Spezifikation (optional)',
     fileHint: 'Druck-PDF oder Projektdatei, bis 20 MB',
-    consent:
-      'Ich stimme der Verarbeitung meiner Daten zur Erstellung eines Angebots zu. Verantwortlich ist die Manual Print Sp. z o.o. Details in der {link}.',
+    privacyNote:
+      'Verantwortlicher ist Manual Print Sp. z o.o. Wir verarbeiten Ihre Daten, um ein Angebot zu erstellen und Ihre Anfrage zu beantworten (Art. 6 Abs. 1 lit. b und f DSGVO). Einzelheiten in der {link}.',
     back: '← Zurück',
     next: { spec: 'Weiter: Spezifikation', contact: 'Weiter: Kontakt', send: 'Anfrage senden' },
     sending: 'Wird gesendet…',

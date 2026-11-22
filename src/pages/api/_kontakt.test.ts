@@ -13,7 +13,6 @@ const ENV = {
 const VALID = {
   wiadomosc: 'Proszę o ofertę na ulotki.',
   mail: 'klient@example.com',
-  zgoda: true,
   turnstile: 'token',
   lang: 'pl',
   website: '',
@@ -96,6 +95,17 @@ describe('POST /api/kontakt — sukces', () => {
     expect(mail.messages).toHaveLength(1);
     expect(mail.messages[0]?.text).toContain('Proszę o ofertę na ulotki.');
     expect(mail.messages[0]?.replyTo).toBe('klient@example.com');
+  });
+
+  it('przyjmuje żądanie bez zgody oraz stare pole zgody z cache', async () => {
+    stubTurnstile(true);
+    const mail = captureMail();
+    const response = await handleContact(contactRequest({ ...VALID, zgoda: false }), {
+      env: ENV,
+      mail: mail.provider,
+    });
+    expect(response.status).toBe(200);
+    expect(await response.json()).toEqual({ ok: true });
   });
 
   it('cicho akceptuje honeypot, bez Turnstile i wysyłki', async () => {

@@ -17,7 +17,7 @@ export function errorId(id: string): string {
   return `${id}-err`;
 }
 
-export function FieldError({ id, message }: { id: string; message: string | undefined }): ReactNode {
+function FieldError({ id, message }: { id: string; message: string | undefined }): ReactNode {
   if (!message) return null;
   return (
     <p className="f-err" id={errorId(id)}>

@@ -16,7 +16,6 @@ function quoteData(overrides: Record<string, unknown> = {}): Record<string, unkn
     produkt: 'broszura',
     spec: defaultSpec('broszura'),
     mail: 'klient@example.com',
-    zgoda: true,
     turnstile: 'token',
     lang: 'pl',
     website: '',
@@ -86,6 +85,21 @@ describe('POST /api/wycena — wysyłka', () => {
     expect(mail.messages[0]?.text).toContain('Format po złożeniu: A5');
     expect(mail.messages[0]?.text).toContain('/api/plik/');
     expect(mail.messages[0]?.text).toMatch(/\/api\/plik\/[\da-f-]{36}\/Broszura-A5\.pdf\//);
+  });
+
+  it('przyjmuje żądanie bez zgody oraz stare pole zgody z cache', async () => {
+    stubTurnstile();
+    const mail = captureMail();
+    const withoutConsent = await handleQuote(quoteRequest(quoteForm(quoteData())), {
+      env: ENV,
+      mail: mail.provider,
+    });
+    expect(withoutConsent.status).toBe(200);
+    const legacy = await handleQuote(quoteRequest(quoteForm(quoteData({ zgoda: false }))), {
+      env: ENV,
+      mail: mail.provider,
+    });
+    expect(legacy.status).toBe(200);
   });
 
   it('wysyła wycenę bez pliku', async () => {

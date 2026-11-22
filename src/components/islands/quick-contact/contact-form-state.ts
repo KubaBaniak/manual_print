@@ -17,7 +17,7 @@ export interface ContactState {
 }
 
 export type ContactAction =
-  | { type: 'set'; name: keyof ContactValues; value: string | boolean }
+  | { type: 'set'; name: keyof ContactValues; value: string }
   | { type: 'open' }
   | { type: 'invalid'; errors: Record<string, string> }
   | { type: 'waiting' }

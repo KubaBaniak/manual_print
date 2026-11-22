@@ -1,7 +1,6 @@
 // Pola formularza szybkiego kontaktu (kolejność i klasy 1:1 z makiety wariantu 6).
 import type { ReactNode } from 'react';
 
-import { ConsentField } from '@/components/islands/parts/ConsentField';
 import { Field, errorId } from '@/components/islands/parts/Field';
 import type { QuickContactCopy } from '@/components/islands/quick-contact/copy';
 import type { ContactForm } from '@/components/islands/quick-contact/use-contact-form';
@@ -10,7 +9,6 @@ import { fieldError } from '@/lib/forms/client/messages';
 interface ContactFieldsProps {
   copy: QuickContactCopy;
   form: ContactForm;
-  privacyHref: string;
 }
 
 const STATUS_ID = 'qc-status';
@@ -77,53 +75,40 @@ function MessageField({ copy, form }: Pick<ContactFieldsProps, 'copy' | 'form'>)
   );
 }
 
-export function ContactFields({ copy, form, privacyHref }: ContactFieldsProps): ReactNode {
+export function ContactFields({ copy, form }: ContactFieldsProps): ReactNode {
   const { quick } = copy;
   return (
-    <>
-      <div className="fields">
-        <MessageField copy={copy} form={form} />
-        <InputField
-          copy={copy}
-          form={form}
-          name="mail"
-          id="qc-mail"
-          label={quick.mail}
-          type="email"
-          autoComplete="email"
-          required
-        />
-        <InputField
-          copy={copy}
-          form={form}
-          name="tel"
-          id="qc-tel"
-          label={quick.phone}
-          type="tel"
-          autoComplete="tel"
-          placeholder={quick.phonePlaceholder}
-        />
-        <InputField
-          copy={copy}
-          form={form}
-          name="firma"
-          id="qc-firma"
-          label={quick.company}
-          autoComplete="organization"
-          wide
-        />
-      </div>
-      <ConsentField
-        id="qc-zgoda"
-        text={quick.consent}
-        linkText={copy.privacyLink}
-        linkHref={privacyHref}
-        checked={form.values.zgoda}
-        invalid={'zgoda' in form.errors}
-        error={messageFor(copy, form, 'zgoda')}
-        describedBy={STATUS_ID}
-        onChange={(checked) => form.setValue('zgoda', checked)}
+    <div className="fields">
+      <MessageField copy={copy} form={form} />
+      <InputField
+        copy={copy}
+        form={form}
+        name="mail"
+        id="qc-mail"
+        label={quick.mail}
+        type="email"
+        autoComplete="email"
+        required
       />
-    </>
+      <InputField
+        copy={copy}
+        form={form}
+        name="tel"
+        id="qc-tel"
+        label={quick.phone}
+        type="tel"
+        autoComplete="tel"
+        placeholder={quick.phonePlaceholder}
+      />
+      <InputField
+        copy={copy}
+        form={form}
+        name="firma"
+        id="qc-firma"
+        label={quick.company}
+        autoComplete="organization"
+        wide
+      />
+    </div>
   );
 }

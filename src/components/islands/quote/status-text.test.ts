@@ -30,13 +30,13 @@ describe('quoteStatus', () => {
     });
   });
 
-  it('translates file and consent errors', () => {
+  it('translates file and e-mail errors', () => {
     expect(quoteStatus({ ...INITIAL_QUOTE_STATE, errors: { plik: 'file.too_large' } }, pl).text).toBe(
       formsPl.quote.errors['plik.file.too_large'],
     );
     expect(
-      quoteStatus({ ...INITIAL_QUOTE_STATE, errors: { zgoda: 'consent.required' } }, copyOf(formsDe)).text,
-    ).toBe(formsDe.errors['consent.required']);
+      quoteStatus({ ...INITIAL_QUOTE_STATE, errors: { mail: 'mail.invalid' } }, copyOf(formsDe)).text,
+    ).toBe(formsDe.quote.errors['mail.invalid']);
   });
 
   it('shows API errors and the Turnstile wait', () => {

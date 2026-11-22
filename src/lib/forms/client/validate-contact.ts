@@ -10,7 +10,6 @@ export interface ContactValues {
   mail: string;
   tel: string;
   firma: string;
-  zgoda: boolean;
   /** Honeypot: człowiek nigdy go nie widzi ani nie wypełnia. */
   website: string;
 }
@@ -20,12 +19,11 @@ export const EMPTY_CONTACT: ContactValues = {
   mail: '',
   tel: '',
   firma: '',
-  zgoda: false,
   website: '',
 };
 
 /** Kolejność pól w formularzu: pierwszy błąd dostaje fokus. */
-const CONTACT_FIELD_ORDER = ['wiadomosc', 'mail', 'tel', 'firma', 'zgoda'] as const;
+const CONTACT_FIELD_ORDER = ['wiadomosc', 'mail', 'tel', 'firma'] as const;
 
 const clientSchema = contactSchema.omit({ turnstile: true });
 
@@ -54,7 +52,6 @@ export function buildContactPayload(
     mail: values.mail.trim(),
     tel: optional(values.tel),
     firma: optional(values.firma),
-    zgoda: values.zgoda,
     website: values.website,
     lang: extra.lang,
     turnstile: extra.turnstile,

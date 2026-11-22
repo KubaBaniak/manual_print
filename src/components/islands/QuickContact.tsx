@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
 
 import { Honeypot } from '@/components/islands/parts/Honeypot';
+import { PrivacyNote } from '@/components/islands/parts/PrivacyNote';
 import { TurnstileBox } from '@/components/islands/parts/TurnstileBox';
 import { useTurnstile } from '@/components/islands/parts/use-turnstile';
 import { ContactFields } from '@/components/islands/quick-contact/ContactFields';
@@ -43,7 +44,7 @@ function Head({ copy, close }: { copy: QuickContactCopy; close: () => void }): R
   );
 }
 
-function Foot({ copy, form, quoteHref, close }: FootProps): ReactNode {
+function Foot({ copy, form, privacyHref, quoteHref, close }: FootProps): ReactNode {
   const { quick } = copy;
   return (
     <div className="qc-foot">
@@ -51,13 +52,16 @@ function Foot({ copy, form, quoteHref, close }: FootProps): ReactNode {
         {quick.toQuote}
       </a>
       {form.status !== 'sent' && (
-        <button className="btn" type="submit" id="qc-send" disabled={form.status === 'sending'}>
-          {submitLabel(form, quick)}
-          <span className="arr" aria-hidden="true">
-            →
-          </span>
-          <span className="marks" aria-hidden="true" />
-        </button>
+        <>
+          <button className="btn" type="submit" id="qc-send" disabled={form.status === 'sending'}>
+            {submitLabel(form, quick)}
+            <span className="arr" aria-hidden="true">
+              →
+            </span>
+            <span className="marks" aria-hidden="true" />
+          </button>
+          <PrivacyNote text={quick.privacyNote} linkText={copy.privacyLink} linkHref={privacyHref} />
+        </>
       )}
     </div>
   );
@@ -71,6 +75,7 @@ function submitLabel(form: ContactForm, quick: QuickContactCopy['quick']): strin
 interface FootProps {
   copy: QuickContactCopy;
   form: ContactForm;
+  privacyHref: string;
   quoteHref: string;
   close: () => void;
 }
@@ -131,7 +136,7 @@ export function QuickContact({
         <Head copy={copy} close={close} />
         <div hidden={sent}>
           <p className="qc-intro">{copy.intro}</p>
-          <ContactFields copy={copy} form={form} privacyHref={privacyHref} />
+          <ContactFields copy={copy} form={form} />
           <Honeypot />
           <TurnstileBox containerRef={turnstile.containerRef} label={copy.turnstileLabel} />
           <p
@@ -144,7 +149,7 @@ export function QuickContact({
           </p>
         </div>
         {sent && <SentNote copy={copy} mail={form.sentMail} noteRef={sentRef} />}
-        <Foot copy={copy} form={form} quoteHref={quoteHref} close={close} />
+        <Foot copy={copy} form={form} privacyHref={privacyHref} quoteHref={quoteHref} close={close} />
       </form>
     </dialog>
   );

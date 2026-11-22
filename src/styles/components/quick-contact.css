@@ -60,9 +60,6 @@
     color: var(--color-ink-soft);
     margin-bottom: 1rem;
   }
-  .qc .consent {
-    margin-top: 1rem;
-  }
   /* Linia statusu: tusz, nie magenta (magenta ma za mały kontrast jako kolor tekstu); błąd oznacza magentowy znacznik. */
   .qc-status {
     min-height: 1.2em;

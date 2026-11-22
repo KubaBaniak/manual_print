@@ -13,10 +13,9 @@ interface QuoteStepsProps {
   form: QuoteFormApi;
   lang: Lang;
   copy: QuoteFormCopy;
-  privacyHref: string;
 }
 
-export function QuoteSteps({ form, lang, copy, privacyHref }: QuoteStepsProps): ReactNode {
+export function QuoteSteps({ form, lang, copy }: QuoteStepsProps): ReactNode {
   const { state, dispatch } = form;
   const { quote } = copy;
   return (
@@ -43,12 +42,10 @@ export function QuoteSteps({ form, lang, copy, privacyHref }: QuoteStepsProps): 
         values={state.values}
         errors={state.errors}
         copy={copy}
-        privacyHref={privacyHref}
         fileKey={state.fileKey}
         minDate={form.minDate}
         turnstileRef={form.turnstile.containerRef}
         onText={(name, value) => dispatch({ type: 'set', name, value })}
-        onConsent={(value) => dispatch({ type: 'consent', value })}
         onFile={form.setFile}
       />
       <SentStep

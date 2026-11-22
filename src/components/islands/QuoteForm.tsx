@@ -3,6 +3,7 @@
 // Montowany w QuoteSection.astro (`client:visible`); bez JS sekcja pokazuje notkę i dane kontaktowe.
 import { useRef, type ReactNode } from 'react';
 
+import { PrivacyNote } from '@/components/islands/parts/PrivacyNote';
 import type { QuoteFormCopy } from '@/components/islands/quote/copy';
 import { FormNav } from '@/components/islands/quote/FormNav';
 import { QuoteSteps } from '@/components/islands/quote/QuoteSteps';
@@ -37,7 +38,7 @@ export function QuoteForm({ lang, siteKey, copy, privacyHref, labelledBy }: Quot
         onSubmit={form.submit}
       >
         <StepsBar step={state.step} copy={copy.quote} />
-        <QuoteSteps form={form} lang={lang} copy={copy} privacyHref={privacyHref} />
+        <QuoteSteps form={form} lang={lang} copy={copy} />
         <FormNav
           step={state.step}
           copy={copy.quote}
@@ -46,6 +47,13 @@ export function QuoteForm({ lang, siteKey, copy, privacyHref, labelledBy }: Quot
           retry={state.apiError !== undefined}
           ready={form.ready}
           onBack={() => dispatch({ type: 'go', step: state.step === 3 ? 2 : 1, focus: true })}
+        />
+        {/* Informacja pod przyciskiem wysyłki; ukryta poza krokiem kontaktowym, ale w HTML od razu. */}
+        <PrivacyNote
+          hidden={state.step !== 3}
+          text={copy.quote.privacyNote}
+          linkText={copy.privacyLink}
+          linkHref={privacyHref}
         />
       </form>
       <Ticket state={state} lang={lang} copy={copy.quote.ticket} />

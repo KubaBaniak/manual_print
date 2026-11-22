@@ -10,18 +10,15 @@ const copy: QuickContactCopy = { eyebrow: 'x', intro: 'y', quick, errors, api, p
 describe('statusText', () => {
   it('pokazuje komunikat pierwszego pola wg kolejności formularza', () => {
     const text = statusText(
-      { errors: { zgoda: 'consent.required', mail: 'mail.invalid' }, apiError: undefined, waiting: false },
+      { errors: { tel: 'too_long', mail: 'mail.invalid' }, apiError: undefined, waiting: false },
       copy,
     );
     expect(text).toBe(errors['mail.invalid']);
   });
 
   it('używa tekstu specyficznego dla formularza szybkiego kontaktu', () => {
-    const text = statusText(
-      { errors: { zgoda: 'consent.required' }, apiError: undefined, waiting: false },
-      copy,
-    );
-    expect(text).toBe(quick.errors['consent.required']);
+    const text = statusText({ errors: { wiadomosc: 'required' }, apiError: undefined, waiting: false }, copy);
+    expect(text).toBe(quick.errors['wiadomosc.required']);
   });
 
   it('bez błędów pól pokazuje błąd API, potem oczekiwanie, potem nic', () => {

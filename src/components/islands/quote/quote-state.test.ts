@@ -6,8 +6,7 @@ import { defaultSpec } from '@/lib/forms/products';
 function filled(): QuoteState {
   let state = quoteReducer(INITIAL_QUOTE_STATE, { type: 'set', name: 'mail', value: ' anna@example.com ' });
   state = quoteReducer(state, { type: 'set', name: 'imie', value: 'Anna' });
-  state = quoteReducer(state, { type: 'set', name: 'uwagi', value: 'Pantone' });
-  return quoteReducer(state, { type: 'consent', value: true });
+  return quoteReducer(state, { type: 'set', name: 'uwagi', value: 'Pantone' });
 }
 
 describe('quoteReducer', () => {
@@ -77,7 +76,7 @@ describe('quoteReducer: sending', () => {
     expect(sent.values.uwagi).toBe('Pantone');
     const fresh = quoteReducer(sent, { type: 'reset' });
     expect(fresh).toMatchObject({ step: 1, sentMail: '', fileKey: sent.fileKey + 1 });
-    expect(fresh.values).toMatchObject({ imie: 'Anna', mail: ' anna@example.com ', uwagi: '', zgoda: false });
+    expect(fresh.values).toMatchObject({ imie: 'Anna', mail: ' anna@example.com ', uwagi: '' });
   });
 
   it('starts a new quote when an offer link is used after sending', () => {

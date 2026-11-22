@@ -14,7 +14,6 @@ export interface QuoteValues {
   mail: string;
   termin: string;
   uwagi: string;
-  zgoda: boolean;
   /** Honeypot: człowiek nigdy go nie widzi ani nie wypełnia. */
   website: string;
 }
@@ -45,14 +44,13 @@ export interface QuoteState {
   errorFocus: number;
 }
 
-type TextName = Exclude<keyof QuoteValues, 'zgoda'>;
+type TextName = keyof QuoteValues;
 
 export type QuoteAction =
   | { type: 'product'; key: ProductKey }
   | { type: 'preselect'; key: ProductKey }
   | { type: 'spec'; id: string; value: string }
   | { type: 'set'; name: TextName; value: string }
-  | { type: 'consent'; value: boolean }
   | { type: 'file'; file: File | null; error?: string }
   | { type: 'go'; step: QuoteStep; focus: boolean; from?: QuoteStep }
   | { type: 'invalid'; errors: Record<string, string> }
@@ -69,7 +67,6 @@ const EMPTY_VALUES: QuoteValues = {
   mail: '',
   termin: '',
   uwagi: '',
-  zgoda: false,
   website: '',
 };
 
@@ -175,12 +172,6 @@ function reduceEdit(state: QuoteState, action: QuoteAction): QuoteState {
       };
     case 'set':
       return setField(state, action);
-    case 'consent':
-      return {
-        ...state,
-        values: { ...state.values, zgoda: action.value },
-        errors: withoutKey(state.errors, 'zgoda'),
-      };
     case 'file': {
       const errors = withoutKey(state.errors, 'plik');
       return {

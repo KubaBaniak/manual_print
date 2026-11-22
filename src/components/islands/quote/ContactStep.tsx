@@ -1,13 +1,11 @@
-// Krok 3 (płyta Y): dane kontaktowe, termin, uwagi, plik, zgoda RODO i Turnstile.
+// Krok 3 (płyta Y): dane kontaktowe, termin, uwagi, plik i Turnstile.
 import type { ReactNode, RefObject } from 'react';
 
-import { ConsentField } from '@/components/islands/parts/ConsentField';
 import { Field, errorId } from '@/components/islands/parts/Field';
 import { Honeypot } from '@/components/islands/parts/Honeypot';
 import { TurnstileBox } from '@/components/islands/parts/TurnstileBox';
 import type { QuoteFormCopy } from '@/components/islands/quote/copy';
 import { FileField } from '@/components/islands/quote/FileField';
-import { STATUS_ID } from '@/components/islands/quote/ids';
 import type { QuoteValues } from '@/components/islands/quote/quote-state';
 import { fieldError } from '@/lib/forms/client/messages';
 
@@ -18,13 +16,11 @@ export interface ContactStepProps {
   values: QuoteValues;
   errors: Record<string, string>;
   copy: QuoteFormCopy;
-  privacyHref: string;
   fileKey: number;
   /** Najwcześniejszy termin (dziś); ustawiany po montażu, żeby HTML z buildu się nie zestarzał. */
   minDate: string | undefined;
   turnstileRef: RefObject<HTMLDivElement | null>;
   onText: (name: TextName, value: string) => void;
-  onConsent: (checked: boolean) => void;
   onFile: (file: File | null) => void;
 }
 
@@ -81,27 +77,18 @@ function Notes({ step }: { step: ContactStepProps }): ReactNode {
   );
 }
 
-function ContactFooter({ step }: { step: ContactStepProps }): ReactNode {
-  const { copy, errors } = step;
-  const invalid = 'zgoda' in errors;
-  const error = messageFor(step, 'zgoda');
+function ContactFooter({ copy, turnstileRef }: ContactFooterProps): ReactNode {
   return (
     <>
-      <ConsentField
-        id="q-zgoda"
-        text={copy.quote.consent}
-        linkText={copy.privacyLink}
-        linkHref={step.privacyHref}
-        checked={step.values.zgoda}
-        invalid={invalid}
-        error={error}
-        describedBy={invalid ? STATUS_ID : undefined}
-        onChange={step.onConsent}
-      />
       <Honeypot />
-      <TurnstileBox containerRef={step.turnstileRef} label={copy.turnstileLabel} />
+      <TurnstileBox containerRef={turnstileRef} label={copy.turnstileLabel} />
     </>
   );
+}
+
+interface ContactFooterProps {
+  copy: QuoteFormCopy;
+  turnstileRef: RefObject<HTMLDivElement | null>;
 }
 
 export function ContactStep(props: ContactStepProps): ReactNode {
@@ -147,7 +134,7 @@ export function ContactStep(props: ContactStepProps): ReactNode {
           onFile={props.onFile}
         />
       </div>
-      <ContactFooter step={props} />
+      <ContactFooter copy={copy} turnstileRef={props.turnstileRef} />
     </fieldset>
   );
 }

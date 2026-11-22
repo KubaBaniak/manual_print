@@ -9,7 +9,6 @@ export const formsEn: FormsDictionary = {
     required: 'Please fill in this field.',
     too_long: 'The text is too long.',
     'mail.invalid': 'Enter a valid e-mail address.',
-    'consent.required': 'Please tick the consent to data processing.',
     'termin.invalid': 'Enter a valid date.',
     'termin.past': 'The deadline cannot be in the past.',
     'spec.invalid': 'Choose a product and complete the specification.',
@@ -43,7 +42,8 @@ export const formsEn: FormsDictionary = {
     phone: 'Phone',
     phonePlaceholder: '+48',
     company: 'Company (optional)',
-    consent: 'I agree to the processing of my data in order to receive a reply. Details in the {link}.',
+    privacyNote:
+      'The data controller is Manual Print Sp. z o.o. We process your data to reply to your enquiry (Art. 6(1)(b) and (f) GDPR). Details in the {link}.',
     toQuote: 'Detailed quote',
     send: 'Send',
     sending: 'Sending…',
@@ -51,7 +51,6 @@ export const formsEn: FormsDictionary = {
     waitingTurnstile: 'Please wait a moment for the anti-spam check…',
     errors: {
       'wiadomosc.required': 'Please write a few words.',
-      'consent.required': 'Please tick the consent so that we can reply.',
     },
     sentTitle: 'Thank you, your message has been sent.',
     sentText: 'We will reply to {mail} or call you back.',
@@ -80,8 +79,8 @@ export const formsEn: FormsDictionary = {
     notesPlaceholder: 'E.g. Pantone colours, company imprint, delivery method',
     file: 'File or specification (optional)',
     fileHint: 'Print-ready PDF or a project file, up to 20 MB',
-    consent:
-      'I agree to the processing of my data in order to prepare a quote. The data controller is Manual Print Sp. z o.o. Details in the {link}.',
+    privacyNote:
+      'The data controller is Manual Print Sp. z o.o. We process your data to prepare a quote and reply to your enquiry (Art. 6(1)(b) and (f) GDPR). Details in the {link}.',
     back: '← Back',
     next: { spec: 'Next: specification', contact: 'Next: contact', send: 'Send enquiry' },
     sending: 'Sending…',

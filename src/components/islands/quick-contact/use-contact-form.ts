@@ -25,7 +25,7 @@ interface TokenSource {
 }
 
 export interface ContactForm extends ContactState {
-  setValue: (name: keyof ContactValues, value: string | boolean) => void;
+  setValue: (name: keyof ContactValues, value: string) => void;
   submit: (event: SubmitEvent<HTMLFormElement>) => void;
   /** Wywołaj przy każdym otwarciu okna. */
   prepare: () => void;

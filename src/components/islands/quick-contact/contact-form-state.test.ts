@@ -15,10 +15,10 @@ function filled(): ContactState {
 describe('contactReducer', () => {
   it('edycja pola czyści błąd tego pola', () => {
     const state = contactReducer(
-      { ...filled(), errors: { mail: 'mail.invalid', zgoda: 'consent.required' } },
+      { ...filled(), errors: { mail: 'mail.invalid', wiadomosc: 'required' } },
       { type: 'set', name: 'mail', value: 'x' },
     );
-    expect(state.errors).toEqual({ zgoda: 'consent.required' });
+    expect(state.errors).toEqual({ wiadomosc: 'required' });
   });
 
   it('sukces czyści formularz i zapamiętuje adres, ponowne otwarcie wraca do pustego stanu', () => {

@@ -9,10 +9,15 @@ import {
   validateContact,
 } from '@/lib/forms/client/validate-contact';
 
-const valid = { ...EMPTY_CONTACT, wiadomosc: ' Cześć ', mail: 'a@b.pl', zgoda: true };
+const valid = { ...EMPTY_CONTACT, wiadomosc: ' Cześć ', mail: 'a@b.pl' };
 
 describe('validateContact', () => {
   it('poprawne dane (bez tokenu Turnstile) nie dają błędów', () => {
+    expect(validateContact(valid, 'pl')).toEqual({});
+  });
+
+  it('nie wymaga pola zgody (żądanie bez zgody przechodzi walidację)', () => {
+    expect(validateContact(valid, 'pl').zgoda).toBeUndefined();
     expect(validateContact(valid, 'pl')).toEqual({});
   });
 
@@ -20,7 +25,6 @@ describe('validateContact', () => {
     expect(validateContact(EMPTY_CONTACT, 'pl')).toEqual({
       wiadomosc: 'required',
       mail: 'mail.invalid',
-      zgoda: 'consent.required',
     });
   });
 
@@ -49,7 +53,7 @@ describe('buildContactPayload', () => {
 
 describe('firstInvalidField', () => {
   it('wybiera pole wg kolejności formularza', () => {
-    expect(firstInvalidField({ zgoda: 'x', mail: 'y' })).toBe('mail');
+    expect(firstInvalidField({ firma: 'x', mail: 'y' })).toBe('mail');
     expect(firstInvalidField({})).toBeUndefined();
   });
 });

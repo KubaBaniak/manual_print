@@ -24,7 +24,6 @@ function quoteRequest(): Request {
       produkt: 'broszura',
       spec: defaultSpec('broszura'),
       mail: 'klient@example.com',
-      zgoda: true,
       turnstile: 'token',
       lang: 'pl',
       website: '',

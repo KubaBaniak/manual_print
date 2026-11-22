@@ -10,7 +10,7 @@ import { quoteSchema } from '@/lib/forms/schemas';
 type QuoteData = Pick<QuoteState, 'produkt' | 'spec' | 'values'>;
 
 /** Pola kroku 3 w kolejności z formularza (pierwszy błąd dostaje fokus). */
-const CONTACT_ORDER = ['imie', 'firma', 'tel', 'mail', 'termin', 'uwagi', 'plik', 'zgoda'] as const;
+const CONTACT_ORDER = ['imie', 'firma', 'tel', 'mail', 'termin', 'uwagi', 'plik'] as const;
 
 /** Pola techniczne: nie pokazujemy ich błędów (honeypot nie może zdradzać się botom). */
 const IGNORED = new Set(['turnstile', 'lang', 'website', 'produkt']);
@@ -22,7 +22,6 @@ const PLACEHOLDER_CONTACT: QuoteState['values'] = {
   mail: 'walidacja@example.com',
   termin: '',
   uwagi: '',
-  zgoda: true,
   website: '',
 };
 
@@ -49,7 +48,6 @@ export function buildQuotePayload(
     mail: values.mail.trim(),
     termin: optional(values.termin),
     uwagi: optional(values.uwagi),
-    zgoda: values.zgoda,
     website: values.website,
     lang: extra.lang,
     turnstile: extra.turnstile,
