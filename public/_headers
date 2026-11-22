@@ -1,6 +1,7 @@
 # Nagłówki bezpieczeństwa (Workers Static Assets). Dotyczą statycznych odpowiedzi, NIE odpowiedzi Workera (/api/...).
-# CSP jest w trybie Report-Only: nic nie blokuje, naruszenia widać w konsoli przeglądarki (DevTools > Console).
-# Po sprawdzeniu bez naruszeń zmień nazwę nagłówka na Content-Security-Policy.
+# CSP jest WYMUSZANA (przełączona z Report-Only 22.11.2026 po przeglądzie konsoli: jedyne zgłoszenie to `eval` z
+# biblioteki walidacji, dla którego nie dodajemy 'unsafe-eval'). Gdyby coś przestało działać, wróć do nazwy
+# Content-Security-Policy-Report-Only i sprawdź DevTools > Console.
 # 'unsafe-inline' w script-src jest potrzebne dla GTM i naszych inline skryptów. Z hashem lub nonce'em przeglądarka
 # ignorowałaby 'unsafe-inline', a nonce per żądanie nie jest możliwy na statycznych plikach.
 /*
@@ -10,4 +11,4 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
   Cross-Origin-Opener-Policy: same-origin-allow-popups
   Strict-Transport-Security: max-age=31536000
-  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://challenges.cloudflare.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com https://*.google.pl https://*.g.doubleclick.net; font-src 'self' data:; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.google.com https://*.google.pl https://*.g.doubleclick.net https://pagead2.googlesyndication.com https://cloudflareinsights.com; frame-src https://challenges.cloudflare.com https://www.youtube-nocookie.com https://www.google.com https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://challenges.cloudflare.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com https://*.google.pl https://*.g.doubleclick.net; font-src 'self' data:; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.google.com https://*.google.pl https://*.g.doubleclick.net https://pagead2.googlesyndication.com https://cloudflareinsights.com; frame-src https://challenges.cloudflare.com https://www.youtube-nocookie.com https://www.google.com https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
