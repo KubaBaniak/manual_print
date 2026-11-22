@@ -1,4 +1,4 @@
-/* Strona Kontakt: karta danych (ContactDetails.astro), szkic lokalizacji (MapSketch.astro), klauzula pod formularzem. */
+/* Strona Kontakt: karta danych (ContactDetails.astro), szkic/mapa (MapEmbed.astro, MapSketch.astro), klauzula pod formularzem. */
 @layer components {
   .contact-grid {
     display: grid;
@@ -173,6 +173,101 @@
       display: inline-flex;
       align-items: center;
     }
+  }
+
+  /* Mapa Google za zgodą: szkic zastępczy i iframe w tej samej ramce (bez skoku układu) */
+  .map-embed {
+    display: grid;
+    gap: 0.6rem;
+    align-content: start;
+    min-width: 0;
+  }
+  .map-embed-media {
+    display: grid;
+  }
+  .map-embed-media > * {
+    grid-area: 1 / 1;
+  }
+  .map-embed-placeholder {
+    position: relative;
+    min-width: 0;
+    & .map-sketch {
+      margin: 0;
+    }
+    & .map-sketch > figcaption {
+      display: none;
+    }
+  }
+  .map-embed-consent {
+    position: absolute;
+    inset: auto 1rem 1rem;
+    display: grid;
+    gap: 0.7rem;
+    justify-items: start;
+    padding: 0.9rem 1rem;
+    background: var(--color-paper);
+    border: 1.5px solid var(--color-ink);
+    box-shadow: 4px 4px 0 var(--color-cyan);
+
+    &[hidden] {
+      display: none;
+    }
+  }
+  .map-embed-note {
+    margin: 0;
+    font-size: 0.82rem;
+    line-height: 1.45;
+    color: var(--color-ink-soft);
+  }
+  .map-embed-btn {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    padding: 0.55rem 0.95rem;
+    background: var(--color-ink);
+    color: var(--color-on-dark);
+    border: 1.5px solid var(--color-ink);
+    font: 600 0.72rem var(--font-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+
+    &:hover,
+    &:focus-visible {
+      background: var(--color-cyan-ink);
+      border-color: var(--color-cyan-ink);
+    }
+    &:focus-visible {
+      outline: 3px solid var(--color-ink);
+      outline-offset: 3px;
+    }
+  }
+  .map-embed-frame {
+    aspect-ratio: 600 / 420;
+    overflow: hidden;
+    background: var(--color-cyan-tint);
+    border: 1.5px solid var(--color-ink);
+
+    @media (max-width: 560px) {
+      aspect-ratio: 4 / 3;
+    }
+    & iframe {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+  }
+  .map-embed-caption {
+    min-height: 2.6em;
+    margin: 0;
+    font-size: 0.85rem;
+    line-height: 1.45;
+    color: var(--color-ink-soft);
+  }
+  .map-embed[data-map-state='placeholder'] .map-embed-caption-embed,
+  .map-embed[data-map-state='embed'] .map-embed-caption-sketch {
+    display: none;
   }
 
   .contact-clause {

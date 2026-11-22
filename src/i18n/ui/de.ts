@@ -104,6 +104,12 @@ export const de: Dictionary = {
   mapSketchNote: 'Schematische Skizze, keine Karte. Die Route zeigt Google Maps.',
   mapSketchAlt: 'Schematische Skizze der Lage der Druckerei in Jarocin',
   mapOpen: 'In Google Maps öffnen',
+  mapEmbedEnable: 'Google-Karte aktivieren',
+  mapEmbedNote:
+    'Beim Aktivieren der Karte wird die Einwilligung für externe Inhalte gespeichert. ' +
+    'Google kann Cookies speichern und Daten verarbeiten, einschließlich Ihrer IP-Adresse.',
+  mapEmbedTitle: 'Google-Karte: MANUAL PRINT, Jarocin',
+  mapEmbedCaption: 'Google-Karte',
   toc: 'Inhalt',
   notFound: {
     title: 'Seite nicht gefunden',

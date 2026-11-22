@@ -40,6 +40,13 @@ export function deTranslation(privacyUrl: string): ConsentTranslation {
           description: 'Werbe-Messung und Google Ads. Sie helfen, Werbung auf Zielgruppen abzustimmen.',
           linkedCategory: 'marketing',
         },
+        {
+          title: 'Externe Inhalte',
+          description:
+            'Die eingebettete Google-Karte auf der Kontaktseite. Google kann Cookies speichern ' +
+            'und Daten verarbeiten, einschließlich Ihrer IP-Adresse.',
+          linkedCategory: 'external',
+        },
       ],
     },
   };

@@ -1,0 +1,53 @@
+---
+/**
+ * Mapa Google ładowana tylko po zgodzie na kategorię `external` (treści zewnętrzne).
+ * Bez zgody i bez JS widoczny jest szkic MapSketch z linkiem do Map Google.
+ * Iframe tworzy skrypt klienta dopiero po zaakceptowaniu `external`.
+ * Gdy CMP jest wyłączony na buildzie, renderujemy sam szkic - nic nie ładuje się z Google.
+ */
+import MapSketch from '@/components/sections/MapSketch.astro';
+import type { Lang } from '@/i18n/routes';
+import { getUi } from '@/i18n/ui';
+import { consentEnabledFromEnv } from '@/lib/consent/enabled';
+
+interface Props {
+  lang: Lang;
+  street: string;
+  city: string;
+  href?: string | undefined;
+}
+
+const { lang, street, city, href } = Astro.props;
+const ui = getUi(lang);
+const consentEnabled = consentEnabledFromEnv();
+const sketch = { lang, street, city, href };
+---
+
+{consentEnabled ? (
+  <div class="map-embed" data-map-embed data-map-state="placeholder" data-map-title={ui.mapEmbedTitle}>
+    <div class="map-embed-media">
+      <div class="map-embed-placeholder" data-map-placeholder>
+        <MapSketch {...sketch} />
+        <div class="map-embed-consent" data-map-consent hidden>
+          <p class="map-embed-note">{ui.mapEmbedNote}</p>
+          <button type="button" class="map-embed-btn" data-map-enable>
+            {ui.mapEmbedEnable}
+          </button>
+        </div>
+      </div>
+      <div class="map-embed-frame" data-map-frame hidden />
+    </div>
+    <p class="map-embed-caption">
+      <span class="map-embed-caption-sketch">{ui.mapSketchNote}</span>
+      <span class="map-embed-caption-embed">{ui.mapEmbedCaption}</span>
+    </p>
+  </div>
+) : (
+  <MapSketch {...sketch} />
+)}
+
+{consentEnabled && <script>
+  import { initMapEmbeds } from '@/lib/consent/map-embed';
+
+  initMapEmbeds();
+</script>}

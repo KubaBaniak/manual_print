@@ -108,6 +108,12 @@ export const pl = {
   mapSketchNote: 'Schemat poglądowy, nie mapa. Dojazd pokaże Mapy Google.',
   mapSketchAlt: 'Schemat poglądowy położenia drukarni w Jarocinie',
   mapOpen: 'Otwórz w Mapach Google',
+  mapEmbedEnable: 'Włącz mapę Google',
+  mapEmbedNote:
+    'Włączenie mapy zapisze zgodę na treści zewnętrzne. Google może zapisać pliki cookie ' +
+    'i przetworzyć dane, w tym adres IP.',
+  mapEmbedTitle: 'Mapa Google: MANUAL PRINT, Jarocin',
+  mapEmbedCaption: 'Mapa Google',
   toc: 'Spis treści',
   notFound: {
     title: 'Nie ma takiej strony',

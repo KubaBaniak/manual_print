@@ -39,6 +39,13 @@ export function plTranslation(privacyUrl: string): ConsentTranslation {
           description: 'Pomiar reklam i Google Ads. Pozwalają dopasować reklamy do odbiorców.',
           linkedCategory: 'marketing',
         },
+        {
+          title: 'Treści zewnętrzne',
+          description:
+            'Osadzona mapa Google na stronie Kontakt. Google może zapisywać pliki cookie ' +
+            'i przetwarzać dane, w tym adres IP.',
+          linkedCategory: 'external',
+        },
       ],
     },
   };

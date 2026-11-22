@@ -92,11 +92,12 @@ describe('consent translations content completeness', () => {
 });
 
 describe('consent translations category and tool claims', () => {
-  it('maps sections to the same three categories in every language', () => {
+  it('maps sections to the same four categories in every language', () => {
     for (const { lang, build } of CASES) {
       const sections = asTranslation(build(url(lang, 'privacy'))).preferencesModal.sections;
       expect(sections.map((section) => section.linkedCategory).sort()).toEqual([
         'analytics',
+        'external',
         'marketing',
         'necessary',
       ]);

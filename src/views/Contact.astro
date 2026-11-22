@@ -2,7 +2,7 @@
 import { getEntry } from 'astro:content';
 
 import ContactDetails from '@/components/sections/ContactDetails.astro';
-import MapSketch from '@/components/sections/MapSketch.astro';
+import MapEmbed from '@/components/sections/MapEmbed.astro';
 import QuoteSection from '@/components/sections/QuoteSection.astro';
 import PageHeader from '@/components/ui/PageHeader.astro';
 import SubSection from '@/components/ui/SubSection.astro';
@@ -44,7 +44,7 @@ const jsonLd = [
     <SubSection class="contact-sec">
       <div class="contact-grid">
         <ContactDetails company={company} lang={lang} />
-        <MapSketch
+        <MapEmbed
           lang={lang}
           street={company.drukarnia.ulica}
           city={company.drukarnia.kodMiasto}

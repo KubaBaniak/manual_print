@@ -23,6 +23,8 @@ export function buildConsentConfig(options: ConsentConfigOptions): CookieConsent
       // autoClear usuwa cookies Google po wycofaniu zgody (sam Consent Mode tylko blokuje nowe zapisy).
       analytics: { autoClear: { cookies: [{ name: /^_ga/ }, { name: '_gid' }] } },
       marketing: { autoClear: { cookies: [{ name: /^_gcl/ }] } },
+      // Treści zewnętrzne (osadzona mapa Google). Nie jest tagiem Google, więc nie trafia do Consent Mode.
+      external: {},
     },
     language: {
       default: 'pl',

@@ -39,6 +39,13 @@ export function enTranslation(privacyUrl: string): ConsentTranslation {
           description: 'Ad measurement and Google Ads. They help us match ads to audiences.',
           linkedCategory: 'marketing',
         },
+        {
+          title: 'External content',
+          description:
+            'The embedded Google map on the Contact page. Google may store cookies ' +
+            'and process data, including your IP address.',
+          linkedCategory: 'external',
+        },
       ],
     },
   };

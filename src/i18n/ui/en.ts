@@ -104,6 +104,12 @@ export const en: Dictionary = {
   mapSketchNote: 'Illustrative sketch, not a map. Google Maps shows the route.',
   mapSketchAlt: 'Illustrative sketch of the print shop location in Jarocin',
   mapOpen: 'Open in Google Maps',
+  mapEmbedEnable: 'Enable Google map',
+  mapEmbedNote:
+    'Enabling the map saves consent for external content. Google may store cookies ' +
+    'and process data, including your IP address.',
+  mapEmbedTitle: 'Google map: MANUAL PRINT, Jarocin',
+  mapEmbedCaption: 'Google map',
   toc: 'Contents',
   notFound: {
     title: 'Page not found',

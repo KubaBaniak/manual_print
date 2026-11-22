@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { LANGS, url } from '@/i18n/routes';
 
 import { buildConsentConfig } from './config';
-import { updateConsent } from './consent-mode';
+import { buildConsentState, updateConsent } from './consent-mode';
 
 const PRIVACY_URLS = {
   pl: url('pl', 'privacy'),
@@ -76,19 +76,30 @@ describe('buildConsentConfig mode and cookie', () => {
 });
 
 describe('buildConsentConfig categories', () => {
-  it('declares necessary, analytics and marketing categories only', () => {
+  it('declares necessary, analytics, marketing and external categories only', () => {
     const categories = makeConfig().categories ?? {};
-    expect(Object.keys(categories).sort()).toEqual(['analytics', 'marketing', 'necessary']);
+    expect(Object.keys(categories).sort()).toEqual(['analytics', 'external', 'marketing', 'necessary']);
   });
 
   it('makes only the necessary category enabled and read-only', () => {
     const categories = makeConfig().categories ?? {};
     expect(categories.necessary?.enabled).toBe(true);
     expect(categories.necessary?.readOnly).toBe(true);
-    for (const key of ['analytics', 'marketing']) {
+    for (const key of ['analytics', 'marketing', 'external']) {
       expect(categories[key]?.enabled).toBeFalsy();
       expect(categories[key]?.readOnly).toBeFalsy();
     }
+  });
+
+  it('declares external content without auto-clear cookies', () => {
+    expect(makeConfig().categories?.external?.autoClear).toBeUndefined();
+    expect(makeConfig().categories?.external).toEqual({});
+  });
+
+  it('keeps external content out of the Google Consent Mode mapping', () => {
+    const base = { analytics: true, marketing: false };
+    const withExternal = { ...base, external: true };
+    expect(buildConsentState(withExternal)).toEqual(buildConsentState(base));
   });
 });
 
