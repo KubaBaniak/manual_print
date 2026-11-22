@@ -24,6 +24,15 @@ function focusTarget(target: HTMLElement): void {
 
 const scrolls = createLatestTracker();
 
+/**
+ * Strona główna: `content-visibility: auto` (home-fold.css) daje sekcjom wysokość zastępczą, więc gsap policzyłby
+ * cel z przybliżenia. Klasa renderuje wszystkie sekcje na stałe (do końca życia strony), dzięki czemu pomiar
+ * w chwili czytania getBoundingClientRect i samo przewinięcie trafiają w prawdziwą pozycję kotwicy.
+ */
+function renderSkippedSections(): void {
+  document.documentElement.classList.add('is-anchor-scrolling');
+}
+
 function finish(target: HTMLElement, hash: string, userTookOver: boolean): void {
   if (location.hash !== hash) history.pushState(null, '', hash);
   // Gdy użytkownik sam przejął przewijanie (kółko/dotyk), hash się aktualizuje, ale fokus zostaje tam, gdzie jest.
@@ -88,6 +97,7 @@ function onClick(event: MouseEvent): void {
   if (id === null) return;
   const target = document.getElementById(id);
   if (!target) return;
+  renderSkippedSections();
   event.preventDefault();
   scrollToTarget(target, anchor.hash).catch((error: unknown) => console.warn('anchor-scroll', error));
 }

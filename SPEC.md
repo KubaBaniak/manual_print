@@ -1,6 +1,6 @@
 # SPEC: zgody na cookies, GTM, GA4, Google Ads
 
-Status: zaimplementowane lokalnie, niezacommitowane, czeka na test w GTM i włączenie na produkcji. Aktualizacja: 2026-11-22.
+Status: wdrożone na produkcji (commity eb4eb52, be34b50); zmiany A (GTM po zgodzie), wydajność i dostępność czekają na commit i wdrożenie. Aktualizacja: 2026-11-22.
 
 ## Cel
 
@@ -10,7 +10,7 @@ Baner zgody na cookies i bezpieczne wdrożenie narzędzi Google: Google Tag Mana
 
 - CMP: **vanilla-cookieconsent 3.3.0** (MIT, własny kod w repo), nie CookieYes. Powód: pełna kontrola wyglądu, brak abonamentu i zewnętrznego skryptu CMP. Użytkownik reklamuje własną firmę (nie wyświetla reklam na stronie), więc certyfikat Google CMP nie jest wymagany.
 - Tylko narzędzia **Google**. Meta Pixel poza zakresem (na razie).
-- **Consent Mode v2, tryb basic**: domyślnie wszystko `denied`; GTM ładuje się po `run()` biblioteki (jeszcze przed wyborem), a tagi czekają na zgodę.
+- **Consent Mode v2, tryb basic**: domyślnie wszystko `denied`; **GTM ładuje się dopiero po zgodzie** na analitykę lub marketing (zdarzenia `cc:onConsent` i `cc:onChange`), w chwili bezczynności przeglądarki (`requestIdleCallback`), najwyżej raz. Przed zgodą i po odrzuceniu nie ma żadnych żądań do Google. Zmieniono z poprzedniej decyzji (ładowanie przed wyborem), bo pomiar pokazał ping do google-analytics.com przed zgodą i koszt ok. 500-1100 ms TBT.
 - **CSP dopiero po launchu** (domeny do dopuszczenia: GTM, Google Analytics, Google Ads/doubleclick, Cloudflare Turnstile, youtube-nocookie).
 - Cloudflare Web Analytics: opisany w polityce jako używany (bez cookies); włączenie w panelu Cloudflare należy do użytkownika.
 - Kategorie zgód: `necessary`, `analytics`, `marketing`. Brak kategorii `functional` (`functionality_storage` i `personalization_storage` zostają `denied`).
@@ -27,9 +27,9 @@ Baner zgody na cookies i bezpieczne wdrożenie narzędzi Google: Google Tag Mana
 
 `src/components/ui/ConsentScripts.astro` w `<head>` (`BaseLayout.astro`), kolejność:
 
-1. Inline: `dataLayer`, `gtag` (pushuje obiekt `arguments`), `consent default` (denied, `security_storage: granted`, `wait_for_update: 500`), `ads_data_redaction`, `url_passthrough`.
+1. Inline: `dataLayer`, `gtag` (pushuje obiekt `arguments`), `consent default` (denied, `security_storage: granted`, `wait_for_update: 500`), `ads_data_redaction` (bez `url_passthrough`, żeby nie przekazywać identyfikatorów kliknięć bez zgody).
 2. JSON z adresami polityki prywatności i ID GTM, CSS biblioteki inline.
-3. Skrypt-moduł: `CookieConsent.run(buildConsentConfig(...))`, a po nim `loadGtm(gtmId)`.
+3. Skrypt-moduł: `CookieConsent.run(buildConsentConfig(...))`, przy czym `watchConsentForGtm(gtmId)` (`src/lib/consent/gtm-gate.ts`) jest zarejestrowane PRZED `run()` i ładuje GTM po zgodzie.
 
 `src/lib/consent/`: `config.ts` (kategorie, tryb opt-in, cookie `cc_cookie` 182 dni, `revision`, `autoClear` dla `_ga*`, `_gid`, `_gcl*`, język z `<html lang>`), `consent-mode.ts` (mapowanie: analytics → `analytics_storage`; marketing → `ad_storage`, `ad_user_data`, `ad_personalization`; `onConsent`/`onChange` wołają `consent update` i `cookie_consent_update`), `gtm.ts`, `enabled.ts`, `translations-{pl,en,de}.ts`, testy (w tym `adversarial_*`).
 

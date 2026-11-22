@@ -142,6 +142,10 @@
       align-items: center;
       min-height: 44px;
     }
+    /* Krótkie etykiety („O nas”, „About”) mają pod dotykiem min. 44 px również w poziomie. */
+    .foot-grid ul a {
+      min-width: 44px;
+    }
   }
 
   @media (max-width: 1060px) {

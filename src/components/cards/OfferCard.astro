@@ -39,7 +39,7 @@ const splitSpecs = card.specyfikacje.length > 1;
   {description && <p>{description}</p>}
 
   {card.kopie.length > 0 && (
-    <div class="ncr" aria-label={ui.copiesLabel}>
+    <div class="ncr" role="group" aria-label={ui.copiesLabel}>
       {card.kopie.map((color) => (
         <div data-copy={color}>{color === 'bialy' ? ui.original : ui.copy}</div>
       ))}

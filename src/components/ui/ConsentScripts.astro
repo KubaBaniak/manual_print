@@ -1,6 +1,7 @@
 ---
 // Zgody cookies + GTM. Kolejność w <head> jest istotna:
-// 1. inline Consent Mode default (denied), 2. CMP (vanilla-cookieconsent), 3. GTM.
+// 1. inline Consent Mode default (denied), 2. CMP (vanilla-cookieconsent), 3. GTM (dopiero po zgodzie
+// na analitykę lub marketing, w chwili bezczynności przeglądarki; patrz src/lib/consent/gtm-gate.ts).
 // Bez PUBLIC_GTM_ID (i bez demo) komponent nie renderuje niczego.
 import cookieConsentCss from 'vanilla-cookieconsent/dist/cookieconsent.css?raw';
 
@@ -40,7 +41,6 @@ const bootstrap = { privacyUrls, gtmId };
         wait_for_update: 500,
       });
       gtag('set', 'ads_data_redaction', true);
-      gtag('set', 'url_passthrough', true);
     </script>
     <script
       type="application/json"
@@ -54,7 +54,7 @@ const bootstrap = { privacyUrls, gtmId };
 
       import type { Lang } from '@/i18n/routes';
       import { buildConsentConfig } from '@/lib/consent/config';
-      import { loadGtm } from '@/lib/consent/gtm';
+      import { watchConsentForGtm } from '@/lib/consent/gtm-gate';
 
       interface ConsentBootstrap {
         privacyUrls: Record<Lang, string>;
@@ -73,9 +73,9 @@ const bootstrap = { privacyUrls, gtmId };
 
       const bootstrap = readBootstrap();
       if (bootstrap) {
-        CookieConsent.run(buildConsentConfig({ privacyUrls: bootstrap.privacyUrls })).then(() => {
-          if (bootstrap.gtmId) loadGtm(bootstrap.gtmId);
-        });
+        // GTM (Google) ładuje się dopiero po zgodzie na analitykę lub marketing; nasłuch musi być przed run().
+        if (bootstrap.gtmId) watchConsentForGtm(bootstrap.gtmId);
+        CookieConsent.run(buildConsentConfig({ privacyUrls: bootstrap.privacyUrls }));
       }
     </script>
   </>

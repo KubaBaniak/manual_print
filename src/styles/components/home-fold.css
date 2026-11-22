@@ -1,0 +1,36 @@
+/* Strona główna: sekcje poniżej pierwszego ekranu renderują się leniwie (content-visibility), więc przy starcie
+   przeglądarka nie liczy układu całego dokumentu. contain-intrinsic-size (auto …) daje rozmiar zastępczy do
+   pierwszego renderu i zapamiętuje prawdziwy po nim, żeby pasek przewijania nie skakał. */
+@layer components {
+  .home-below-fold > section {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 1000px;
+  }
+  .home-below-fold > #oferta,
+  .home-below-fold > #papiery {
+    contain-intrinsic-size: auto 1200px;
+  }
+  .home-below-fold > #realizacje {
+    contain-intrinsic-size: auto 1400px;
+  }
+  /* Bez kontenera: oś czasu mierzy własny układ (#historia), a #iso i #wycena są celami kotwic — rozmiar
+     zastępczy mógłby przesunąć skok do nich, zanim sekcja się wyrenderuje. */
+  .home-below-fold > #historia,
+  .home-below-fold > #iso,
+  .home-below-fold > #wycena {
+    content-visibility: visible;
+    contain-intrinsic-size: none;
+  }
+  /* Przed skokiem do kotwicy (anchor-scroll.ts) renderujemy sekcje na stałe: potrzebny jest prawdziwy, a nie
+     zastępczy rozmiar, inaczej płynne przewijanie policzyłoby cel z przybliżenia. */
+  html.is-anchor-scrolling .home-below-fold > section {
+    content-visibility: visible;
+    contain-intrinsic-size: none;
+  }
+  @media print {
+    .home-below-fold > section {
+      content-visibility: visible;
+      contain-intrinsic-size: none;
+    }
+  }
+}

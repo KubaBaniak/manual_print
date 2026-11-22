@@ -1,24 +1,11 @@
 import { gsap } from 'gsap';
-import type { SplitText } from 'gsap/SplitText';
 
 import type { Preset } from '@/lib/motion/presets';
+import { loadSplitText } from '@/lib/motion/split-text';
 import { tweenScroll } from '@/lib/motion/tween';
-
-type SplitTextClass = typeof SplitText;
-
-let splitTextLoader: Promise<SplitTextClass> | undefined;
 
 /** Po tym czasie bez SplitText pokazujemy nagłówek bez animacji. */
 const LOAD_TIMEOUT_MS = 2500;
-
-/** SplitText ładujemy dopiero, gdy jakiś nagłówek `lines` zaraz wejdzie w widok (osobny chunk). */
-export function loadSplitText(): Promise<SplitTextClass> {
-  splitTextLoader ??= import('gsap/SplitText').then(({ SplitText: Plugin }) => {
-    gsap.registerPlugin(Plugin);
-    return Plugin;
-  });
-  return splitTextLoader;
-}
 
 /**
  * Linie w maskach (.split-line-mask w global.css). autoSplit dzieli ponownie po załadowaniu fontów

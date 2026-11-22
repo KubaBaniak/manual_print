@@ -39,7 +39,7 @@ function bind(flow: HTMLElement): void {
     }
   }
   function attach(): void {
-    update();
+    schedule();
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('resize', schedule, { passive: true });
   }
@@ -49,8 +49,10 @@ function bind(flow: HTMLElement): void {
     cancelAnimationFrame(frame);
     frame = 0;
   }
+  // Pomiar (getBoundingClientRect) dopiero w klatce, więc zapis klasy nie wymusza synchronicznego przeliczenia
+  // układu całego (dużego) dokumentu przy starcie; rAF biegnie przed malowaniem, więc pierwszy widok jest już poprawny.
   flow.classList.add('is-flowing');
-  update();
+  schedule();
   whileNearViewport(flow, { onEnter: attach, onLeave: detach });
 }
 

@@ -78,4 +78,8 @@
   #cc-main#cc-main .pm__btn {
     min-height: 44px;
   }
+  /* Przycisk „Zamknij” ma w bibliotece 42 px szerokości; pod dotykiem wyrównujemy do 44 px. */
+  #cc-main#cc-main .cm__btn--close {
+    min-width: 44px;
+  }
 }

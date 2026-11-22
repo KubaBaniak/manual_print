@@ -106,6 +106,8 @@
         display: inline-flex;
         align-items: center;
         min-height: 44px;
+        /* Krótkie okruszki („START”, „HOME”) mają pod dotykiem min. 44 px również w poziomie. */
+        min-width: 44px;
       }
     }
     & [aria-current='page'] {

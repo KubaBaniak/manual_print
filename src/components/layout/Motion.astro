@@ -4,6 +4,8 @@
 ---
 
 <script>
+  import { prefetchSplitText } from '@/lib/motion/split-text';
+
   function shouldAnimate(): boolean {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
     return document.querySelector('[data-a]') !== null;
@@ -17,6 +19,8 @@
 
   async function loadMotion(): Promise<void> {
     if (!shouldAnimate()) return releaseHide();
+    // SplitText (tylko gdy jest nagłówek `lines`) startuje teraz, równolegle z importem gsap poniżej.
+    prefetchSplitText();
     const { initMotion } = await import('@/lib/motion/init');
     initMotion(Array.from(document.querySelectorAll('[data-a]')));
   }

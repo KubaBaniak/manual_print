@@ -151,6 +151,9 @@
     }
     html:not(.js) .site-head {
       position: static;
+      /* Bez JS nie ma wysuwanego menu, więc można przyciąć dekoracyjne znaczniki CTA,
+         które przy 390 px wystawały 8 px poza ekran (poziome przewijanie). */
+      overflow-x: clip;
     }
     .site-head .wrap {
       min-height: 0;
@@ -174,6 +177,11 @@
     .js .menu-btn {
       display: inline-flex;
       align-items: center;
+    }
+    /* Bez JS przycisk Menu nic nie robi (nawigacja jest widoczna), więc go chowamy:
+       inaczej reguła dotykowa niżej robiłaby go widocznym. */
+    html:not(.js) .menu-btn {
+      display: none;
     }
     .js .site-head.open .nav {
       display: flex;

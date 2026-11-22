@@ -57,33 +57,35 @@ const filePrepPage = (await getEntry('przygotowanie', `${lang}/przygotowanie-pli
 >
   {data && <HomeHero hero={data.hero} lang={lang} />}
   <ColorBar />
-  {data && <FeatureCards features={data.cechy} />}
+  <div class="home-below-fold">
+    {data && <FeatureCards features={data.cechy} />}
 
-  <OfferSection offer={data?.oferta} services={services} lang={lang} />
+    <OfferSection offer={data?.oferta} services={services} lang={lang} />
 
-  {data && <PortfolioShowcase section={data.realizacje} items={portfolio} lang={lang} />}
+    {data && <PortfolioShowcase section={data.realizacje} items={portfolio} lang={lang} />}
 
-  <PaperSwatches head={data?.papiery} lang={lang} />
+    <PaperSwatches head={data?.papiery} lang={lang} />
 
-  <FilePrepSection section={data?.pliki} rejectReasons={filePrepPage?.powodyOdrzucenia ?? []} lang={lang} />
+    <FilePrepSection section={data?.pliki} rejectReasons={filePrepPage?.powodyOdrzucenia ?? []} lang={lang} />
 
-  {data && <ProcessSection process={data.proces} lang={lang} />}
+    {data && <ProcessSection process={data.proces} lang={lang} />}
 
-  <div class="wrap">
-    <ColorBar thin />
+    <div class="wrap">
+      <ColorBar thin />
+    </div>
+
+    {data && <VideoSection video={data.film} lang={lang} />}
+
+    {data && <IsoSection iso={data.iso} certificate={certificate} lang={lang} />}
+    {data && (
+      <HomeHistory section={data.historia} lang={lang}>
+        <OwnerProof owner={data.wlasciciel} fact={data.historia.ciekawostka} lang={lang} />
+      </HomeHistory>
+    )}
+    {data && <CareersSection careers={data.kariera} offers={jobOffers} lang={lang} />}
+    <div class="wrap">
+      <ColorBar thin />
+    </div>
+    {data && <QuoteSection quote={data.wycena} company={company} lang={lang} />}
   </div>
-
-  {data && <VideoSection video={data.film} lang={lang} />}
-
-  {data && <IsoSection iso={data.iso} certificate={certificate} lang={lang} />}
-  {data && (
-    <HomeHistory section={data.historia} lang={lang}>
-      <OwnerProof owner={data.wlasciciel} fact={data.historia.ciekawostka} lang={lang} />
-    </HomeHistory>
-  )}
-  {data && <CareersSection careers={data.kariera} offers={jobOffers} lang={lang} />}
-  <div class="wrap">
-    <ColorBar thin />
-  </div>
-  {data && <QuoteSection quote={data.wycena} company={company} lang={lang} />}
 </BaseLayout>
