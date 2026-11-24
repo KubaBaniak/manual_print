@@ -1,8 +1,8 @@
 hero:
   nadtytul: 'Offset- und Digitaldruckerei · Jarocin · seit 1902'
-  naglowek: Eine Druckerei, die
-  naglowekLinia2: Termine einhält.
-  lead: 'Wir drucken Bedienungsanleitungen, CMR-Frachtbriefe und Verpackungen für Hersteller, Händler und Transportunternehmen. DTP-Studio, Druck und Buchbinderei unter einem Dach: der gesamte Prozess in einer Hand, von der Datei bis zur fertigen Auflage.'
+  naglowek: Druckerei für Bedienungsanleitungen,
+  naglowekLinia2: CMR-Frachtbriefe und Verpackungen.
+  lead: 'Eine professionelle Druckerei mit Tradition, die Termine einhält. Wir drucken Bedienungsanleitungen, CMR-Frachtbriefe und Verpackungen für Hersteller, Händler und Transportunternehmen. DTP-Studio, Druck und Buchbinderei unter einem Dach: der gesamte Prozess in einer Hand, von der Datei bis zur fertigen Auflage.'
   przyciskKontakt: Schnellkontakt
   przyciskWycena: Genaues Angebot
   zdjecie: ../../../assets/images/home/hero-instrukcje.png

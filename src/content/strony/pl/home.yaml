@@ -1,8 +1,8 @@
 hero:
   nadtytul: 'Drukarnia offsetowa i cyfrowa · Jarocin · od 1902'
-  naglowek: Drukarnia, która
-  naglowekLinia2: dotrzymuje terminów.
-  lead: 'Drukujemy instrukcje obsługi, druki CMR i opakowania dla producentów, dystrybutorów i firm transportowych. Studio DTP, druk i introligatornia pod jednym dachem: cały proces w jednych rękach, od pliku po gotowy nakład.'
+  naglowek: Drukarnia instrukcji obsługi,
+  naglowekLinia2: druków CMR i opakowań.
+  lead: 'Profesjonalna drukarnia z tradycją, która dotrzymuje terminów. Drukujemy instrukcje obsługi, druki CMR i opakowania dla producentów, dystrybutorów i firm transportowych. Studio DTP, druk i introligatornia pod jednym dachem: cały proces w jednych rękach, od pliku po gotowy nakład.'
   przyciskKontakt: Szybki kontakt
   przyciskWycena: Dokładna wycena
   zdjecie: ../../../assets/images/home/hero-instrukcje.png
