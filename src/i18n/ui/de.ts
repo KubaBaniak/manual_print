@@ -146,6 +146,7 @@ export const de: Dictionary = {
     legendGrid: 'Grundlinienraster',
   },
   offer: {
+    viewDetails: 'Alle Details ansehen',
     copiesLabel: 'Farben der Durchschriften: weißes Original, rot, blau, gelb, grün',
     original: 'Orig.',
     copy: 'Kopie',

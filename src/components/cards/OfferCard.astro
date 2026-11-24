@@ -4,6 +4,7 @@ import type { CollectionEntry } from 'astro:content';
 import OfferActions from '@/components/cards/OfferActions.astro';
 import OfferBindings from '@/components/cards/OfferBindings.astro';
 import Icon from '@/components/ui/Icon.astro';
+import LinkArrow from '@/components/ui/LinkArrow.astro';
 import { url, type Lang } from '@/i18n/routes';
 import { getUi } from '@/i18n/ui';
 import { slugOf } from '@/lib/content/ids';
@@ -22,6 +23,7 @@ const ui = getUi(lang).offer;
 const isFlag = Boolean(card.znacznik);
 const description = card.opis || data.lead;
 const splitSpecs = card.specyfikacje.length > 1;
+const detailsHref = url(lang, 'offer', slugOf(entry.id));
 ---
 
 <article class:list={['offer-card', isFlag ? 'is-flag' : 'is-side']}>
@@ -34,7 +36,9 @@ const splitSpecs = card.specyfikacje.length > 1;
     <Icon name={data.ikona} size="lg" />
   </div>
   <h3>
-    <a href={url(lang, 'offer', slugOf(entry.id))}>{data.tytul}</a>
+    <a href={detailsHref} class="offer-card-link">
+      {data.tytul}
+    </a>
   </h3>
   {description && <p>{description}</p>}
 
@@ -76,4 +80,8 @@ const splitSpecs = card.specyfikacje.length > 1;
 
   {card.oprawy.length > 0 && <OfferBindings bindings={card.oprawy} />}
   {!isFlag && <OfferActions actions={card.przyciski} quoteHref={quoteHref} />}
+  <LinkArrow href={detailsHref} class="offer-more">
+    {ui.viewDetails}
+    <span class="sr-only">: {data.tytul}</span>
+  </LinkArrow>
 </article>

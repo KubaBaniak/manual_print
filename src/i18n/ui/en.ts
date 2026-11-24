@@ -147,6 +147,7 @@ export const en: Dictionary = {
     legendGrid: 'baseline grid',
   },
   offer: {
+    viewDetails: 'See full details',
     copiesLabel: 'Copy colours: white original, red, blue, yellow, green',
     original: 'orig.',
     copy: 'copy',

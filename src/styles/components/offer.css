@@ -85,6 +85,24 @@
   .offer-actions .link-arrow {
     align-self: flex-start;
   }
+  /* Cała karta jest klikalna: link z tytułu rozciągnięty na kartę. Przyciski i link „pełna oferta” są nad nim. */
+  .offer-card-link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .offer-card:has(.offer-card-link) {
+    cursor: pointer;
+  }
+  .offer-actions,
+  .offer-more {
+    position: relative;
+    z-index: 1;
+  }
+  .offer-more {
+    align-self: flex-start;
+    color: var(--color-cyan-ink);
+  }
   .offer-actions .btn {
     max-width: 100%;
     white-space: normal;

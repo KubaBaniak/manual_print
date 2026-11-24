@@ -151,6 +151,7 @@ export const pl = {
     legendGrid: 'siatka bazowa',
   },
   offer: {
+    viewDetails: 'Zobacz pełną ofertę',
     copiesLabel: 'Kolory kopii: biały oryginał, czerwony, niebieski, żółty, zielony',
     original: 'oryg.',
     copy: 'kopia',
