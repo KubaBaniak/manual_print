@@ -44,12 +44,12 @@ const ui = getUi(lang);
                 <figure class="shot">
                   <Image
                     src={step.zdjecie}
-                    alt=""
+                    alt={step.zdjecieAlt ?? ''}
                     widths={[320, 480, 640]}
                     sizes="(min-width: 1061px) 20vw, (min-width: 641px) 33vw, 100vw"
                     loading="lazy"
                   />
-                  {step.zdjecieAlt && <figcaption>{step.zdjecieAlt}</figcaption>}
+                  {step.zdjecieAlt && <figcaption aria-hidden="true">{step.zdjecieAlt}</figcaption>}
                 </figure>
               ) : (
                 <div class="shot" aria-hidden="true">

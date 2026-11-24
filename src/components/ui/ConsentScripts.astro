@@ -3,7 +3,7 @@
 // 1. inline Consent Mode default (denied), 2. CMP (vanilla-cookieconsent), 3. GTM (dopiero po zgodzie
 // na analitykę lub marketing, w chwili bezczynności przeglądarki; patrz src/lib/consent/gtm-gate.ts).
 // Bez PUBLIC_GTM_ID (i bez demo) komponent nie renderuje niczego.
-import cookieConsentCss from 'vanilla-cookieconsent/dist/cookieconsent.css?raw';
+import 'vanilla-cookieconsent/dist/cookieconsent.css';
 
 import { LANGS, url, type Lang } from '@/i18n/routes';
 import { consentEnabledFromEnv } from '@/lib/consent/enabled';
@@ -48,7 +48,6 @@ const bootstrap = { privacyUrls, gtmId };
       is:inline
       set:html={JSON.stringify(bootstrap)}
     ></script>
-    <style is:inline set:html={cookieConsentCss}></style>
     <script>
       import CookieConsent from 'vanilla-cookieconsent';
 

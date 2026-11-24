@@ -50,7 +50,7 @@ const jsonLd = trailJsonLd({ site, lang, current: [title, Astro.url.pathname] })
   </PageHeader>
 
   <SubSection class="offer-page" id="uslugi">
-    <h2 class="sr-only">{ui.nav.offer}</h2>
+    <h2 class="sr-only">{ui.subOffer.gridHeading}</h2>
     <div class="offer" data-a="stagger">
       {services.map((service) => (
         <OfferCard entry={service} lang={lang} quoteHref={(product) => quoteHref(lang, product)} />

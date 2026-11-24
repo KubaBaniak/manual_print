@@ -11,6 +11,7 @@ import { offerCardSchema } from './offer-card';
 export function serviceSchema({ image }: SchemaContext) {
   return z.object({
     tytul: z.string(),
+    naglowek: optionalText,
     klucz: z.string(),
     ikona: z.enum(SERVICE_ICONS).default('magnifier'),
     lead: optionalText,

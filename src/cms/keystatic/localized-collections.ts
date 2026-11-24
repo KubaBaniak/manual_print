@@ -25,6 +25,7 @@ export const uslugi = perLanguage('uslugi', (lang) =>
     columns: ['kolejnosc'],
     schema: {
       tytul: fields.slug({ name: { label: 'Nazwa usługi', validation: { isRequired: true } } }),
+      naglowek: fields.text({ label: 'Nagłówek H1 (opcjonalnie, dłuższy niż nazwa na karcie)' }),
       klucz: translationKeyField,
       ikona: fields.select({ label: 'Ikona', options: SERVICE_ICON_OPTIONS, defaultValue: 'magnifier' }),
       lead: fields.text({
@@ -59,6 +60,7 @@ export const poradnik = perLanguage('poradnik', (lang) =>
     columns: ['data'],
     schema: {
       tytul: fields.slug({ name: { label: 'Tytuł', validation: { isRequired: true } } }),
+      naglowek: fields.text({ label: 'Nagłówek H1 (opcjonalnie, dłuższy niż nazwa na karcie)' }),
       klucz: translationKeyField,
       data: fields.date({
         label: 'Data publikacji',

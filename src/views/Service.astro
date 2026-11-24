@@ -51,7 +51,7 @@ const jsonLd = [breadcrumbs(site, trail), ...(data.faq.length > 0 ? [faqPage(dat
   jsonLd={jsonLd}
 >
   <PageHeader
-    title={data.tytul}
+    title={data.naglowek || data.tytul}
     lead={data.lead}
     eyebrow={ui.subOffer.serviceEyebrow}
     icon={data.ikona}

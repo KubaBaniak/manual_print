@@ -17,8 +17,9 @@ export default defineConfig({
   site: 'https://www.manualprint.pl',
   // Keystatic wywołuje własne adresy bez końcowego ukośnika, więc w dev 'ignore'.
   // Linki w kodzie zawsze mają ukośnik; build generuje katalogi (/oferta/index.html).
-  // Cały CSS (ok. 76 KB, 16 KB gz) w <style>: usuwa blokujące żądanie przed pierwszym malowaniem.
-  build: { inlineStylesheets: 'always' },
+  // 'auto': duży CSS (ok. 113 KB) idzie do osobnego pliku /_astro/*.css (cache immutable w public/_headers),
+  // zamiast być doklejany do każdej strony HTML. Małe arkusze (<4 KB) nadal są inline.
+  build: { inlineStylesheets: 'auto' },
   trailingSlash: isDev ? 'ignore' : 'always',
   i18n: {
     locales: ['pl', 'en', 'de'],

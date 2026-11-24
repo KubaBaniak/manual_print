@@ -2,6 +2,7 @@
 export const subOfferDe = {
   eyebrow: 'Was wir drucken',
   serviceEyebrow: 'Leistung',
+  gridHeading: 'Unsere Druckleistungen',
   ctaEyebrow: 'Angebot',
   ctaTitle: 'Schreiben Sie, was Sie wissen. Den Rest klären wir.',
   ctaLead:
