@@ -17,6 +17,7 @@ export const pl = {
     offer: 'Oferta',
     filePrep: 'Przygotowanie plików',
     portfolio: 'Realizacje',
+    faq: 'Najczęstsze pytania',
     about: 'O nas',
     careers: 'Kariera',
     guide: 'Poradnik',

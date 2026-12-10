@@ -33,7 +33,7 @@ const offerLinks: FooterLink[] = [
     href: url(lang, 'offer', slugOf(entry.id)),
     label: entry.data.tytul,
   })),
-  ...(['filePrep', 'portfolio'] as PageKey[]).filter((key) => hasPage(lang, key)).map(pageLink),
+  ...(['filePrep', 'portfolio', 'faq'] as PageKey[]).filter((key) => hasPage(lang, key)).map(pageLink),
   ...(hasArticles && hasPage(lang, 'guide') ? [pageLink('guide')] : []),
 ];
 const companyKeys: PageKey[] = ['about', 'careers', 'privacy'];

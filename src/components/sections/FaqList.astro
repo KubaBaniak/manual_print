@@ -5,13 +5,15 @@ import SubSection from '@/components/ui/SubSection.astro';
 interface Props {
   items: { pytanie: string; odpowiedz: string }[];
   title: string;
+  /** Id sekcji; inne niż domyślne, gdy na stronie jest kilka list (strona FAQ). */
+  id?: string;
 }
 
-const { items, title } = Astro.props;
+const { items, title, id = 'faq' } = Astro.props;
 ---
 
 {items.length > 0 && (
-  <SubSection title={title} id="faq" rule class="svc-faq-sec">
+  <SubSection title={title} id={id} rule class="svc-faq-sec">
     <div class="svc-faq" data-a="stagger">
       {items.map((item) => (
         <details>
@@ -20,5 +22,6 @@ const { items, title } = Astro.props;
         </details>
       ))}
     </div>
+    <slot />
   </SubSection>
 )}

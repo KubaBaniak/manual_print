@@ -12,7 +12,7 @@ export const HTML_LANG: Record<Lang, string> = { pl: 'pl', en: 'en', de: 'de' };
 export const OG_LOCALE: Record<Lang, string> = { pl: 'pl_PL', en: 'en_GB', de: 'de_DE' };
 
 export type PageKey =
-  'home' | 'offer' | 'filePrep' | 'portfolio' | 'about' | 'careers' | 'guide' | 'contact' | 'privacy';
+  'home' | 'offer' | 'filePrep' | 'portfolio' | 'faq' | 'about' | 'careers' | 'guide' | 'contact' | 'privacy';
 
 /** Brak klucza języka = strona nie istnieje w tym języku (np. kariera tylko PL). */
 export const ROUTES: Record<PageKey, Partial<Record<Lang, string>>> = {
@@ -20,6 +20,7 @@ export const ROUTES: Record<PageKey, Partial<Record<Lang, string>>> = {
   offer: { pl: 'oferta', en: 'offer', de: 'angebot' },
   filePrep: { pl: 'przygotowanie-plikow', en: 'file-preparation', de: 'druckdaten' },
   portfolio: { pl: 'realizacje', en: 'portfolio', de: 'referenzen' },
+  faq: { pl: 'faq', en: 'faq', de: 'faq' },
   about: { pl: 'o-nas', en: 'about', de: 'ueber-uns' },
   careers: { pl: 'kariera' },
   guide: { pl: 'poradnik', en: 'guide', de: 'ratgeber' },

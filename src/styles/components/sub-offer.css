@@ -86,6 +86,10 @@
   }
 
   /* --- FAQ --- */
+  /* Strona FAQ: link do usługi pod listą pytań. */
+  .faq-service-link {
+    margin-top: 1.25rem;
+  }
   .svc-faq {
     max-width: 52rem;
     border-top: 1px solid var(--color-rule-strong);

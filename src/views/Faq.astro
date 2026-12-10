@@ -1,0 +1,54 @@
+---
+/**
+ * Strona FAQ: zbiera pytania ze wszystkich usług (pole `faq` w treści usługi), pogrupowane według usługi.
+ * Treść edytuje się tylko w usługach, więc obie strony zawsze mówią to samo.
+ * FAQPage JSON-LD zostaje na stronach usług (te same pytania nie powinny być oznaczone dwa razy).
+ */
+import FaqList from '@/components/sections/FaqList.astro';
+import PageCta from '@/components/sections/PageCta.astro';
+import LinkArrow from '@/components/ui/LinkArrow.astro';
+import PageHeader from '@/components/ui/PageHeader.astro';
+import { url, type Lang } from '@/i18n/routes';
+import { getUi } from '@/i18n/ui';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { slugOf } from '@/lib/content/ids';
+import { getServices } from '@/lib/content/queries';
+import type { Alternates } from '@/lib/routing/pages';
+import { trailJsonLd } from '@/lib/seo/json-ld';
+
+interface Props {
+  lang: Lang;
+  alternates: Alternates;
+}
+
+const { lang, alternates } = Astro.props;
+const ui = getUi(lang);
+const title = ui.nav.faq;
+const services = (await getServices(lang)).filter((entry) => entry.data.faq.length > 0);
+const site = Astro.site ?? new URL('https://www.manualprint.pl');
+const jsonLd = trailJsonLd({ site, lang, current: [title, Astro.url.pathname] });
+---
+
+<BaseLayout
+  bleed
+  lang={lang}
+  alternates={alternates}
+  title={title}
+  description={ui.subOffer.faqLead}
+  jsonLd={jsonLd}
+>
+  <PageHeader title={title} eyebrow="FAQ" dot="cyan" lead={ui.subOffer.faqLead} />
+  {services.map((entry) => {
+    const slug = slugOf(entry.id);
+    return (
+      <FaqList items={entry.data.faq} title={entry.data.tytul} id={`faq-${slug}`}>
+        <p class="faq-service-link">
+          <LinkArrow href={url(lang, 'offer', slug)}>
+            {ui.subOffer.faqServiceLink}: {entry.data.tytul}
+          </LinkArrow>
+        </p>
+      </FaqList>
+    );
+  })}
+  <PageCta lang={lang} title={ui.subOffer.faqCtaTitle} lead={ui.subOffer.faqCtaLead} />
+</BaseLayout>

@@ -9,4 +9,9 @@ export const subOfferEn = {
     'Give us the format, quantity and deadline. We will settle any missing details together when we prepare the quote.',
   relatedTitle: 'See also',
   allOffer: 'Full offer',
+  faqLead:
+    'Run lengths, lead times, files, sample copies and delivery. Straight answers for operating manuals, CMR forms and packaging.',
+  faqCtaTitle: 'Didn’t find your question?',
+  faqCtaLead: 'Write or call us. We will answer and prepare a quote.',
+  faqServiceLink: 'See the service',
 };

@@ -13,6 +13,7 @@ export const de: Dictionary = {
     offer: 'Angebot',
     filePrep: 'Druckdaten',
     portfolio: 'Referenzen',
+    faq: 'Häufige Fragen',
     about: 'Über uns',
     careers: 'Karriere',
     guide: 'Ratgeber',
