@@ -22,9 +22,7 @@ export function homeSchema({ image }: SchemaContext) {
       przyciskKontakt: optionalText,
       przyciskWycena: optionalText,
       zdjecie: image().nullish(),
-      zdjecieAlt: optionalText,
       zdjeciePodpis: optionalText,
-      podpowiedzLupa: optionalText,
       plakietkaIso: optionalText,
     }),
     cechy: z

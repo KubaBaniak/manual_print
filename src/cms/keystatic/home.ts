@@ -31,15 +31,13 @@ const hero = section('Hero (góra strony)', {
   przyciskKontakt: text('Przycisk „szybki kontakt” — tekst'),
   przyciskWycena: text('Przycisk „wycena” — tekst'),
   zdjecie: imageField({
-    label: 'Zdjęcie',
+    label: 'Obraz firmy (dane strukturalne)',
     dir: 'home',
     depth: DEPTH,
     description:
-      'Zdjęcie obok nagłówka. Wspólne dla wszystkich języków (EN i DE mogą wskazywać ten sam plik).',
+      'Nie jest widoczny na stronie: trafia do danych dla wyszukiwarek (JSON-LD). Hero pokazuje film z public/media/hero/.',
   }),
-  zdjecieAlt: text('Zdjęcie — opis dla niewidomych (alt)'),
-  zdjeciePodpis: text('Zdjęcie — podpis pod zdjęciem (np. „Realizacja: instrukcje obsługi”)'),
-  podpowiedzLupa: text('Podpowiedź przy zdjęciu (lupa rastra)'),
+  zdjeciePodpis: text('Film w hero — podpis w rogu filmu (np. „Hala produkcyjna w Jarocinie”)'),
   plakietkaIso: text(
     'Plakietka ISO — tekst główny',
     false,

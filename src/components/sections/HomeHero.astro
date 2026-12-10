@@ -1,16 +1,18 @@
 ---
-// Hero strony głównej (makieta wariantu 6, sekcja #hero). Zdjęcie z lupą rastra: HeroPhoto.astro.
-// Zaczep dla kolejnych zadań: [data-plate] w H1.  Plakietka ISO (2.5): IsoBadge między leadem a przyciskami.
-// Rozpasowanie płyt (2.3): HeroRegistrationDemo + skrypt na dole, który ustawia --mis/--mx/--my na H1.
+// Hero strony głównej, projekt „jednolite tło, styk zanik” (docs/plan/hero-zanik-prompt.md): treść na papierze (38,2%)
+// i film z hali (61,8%) do prawej krawędzi ekranu, z płynnym przejściem papieru w film. Style: hero.css.
+// Film nie ma autoplay: start, pauzę poza ekranem i przycisk pauzy obsługuje src/lib/hero/hero-video.ts.
+// H1 zostaje z warstwami C, M, Y (dekoracja, aria-hidden) nałożonymi na czarną płytę z prawdziwym tekstem.
+import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 
-import HeroPhoto from '@/components/sections/HeroPhoto.astro';
-import HeroRegistrationDemo from '@/components/sections/HeroRegistrationDemo.astro';
-import IsoBadge from '@/components/sections/IsoBadge.astro';
+import isoImage from '@/assets/images/home/iso-9001.webp';
 import Button from '@/components/ui/Button.astro';
 import Eyebrow from '@/components/ui/Eyebrow.astro';
 import { url, type Lang } from '@/i18n/routes';
 import { getUi } from '@/i18n/ui';
+import { getIsoCertificate } from '@/lib/content/queries';
+import { HERO_POSTER, HERO_SOURCES } from '@/lib/hero/hero-media';
 
 interface Props {
   hero: CollectionEntry<'home'>['data']['hero'];
@@ -19,51 +21,82 @@ interface Props {
 
 const { hero, lang } = Astro.props;
 const ui = getUi(lang);
+// ISO pod przyciskami: wyróżniony znak i tekst, tylko przy ważnym certyfikacie.
+const isoValidUntil = (await getIsoCertificate())?.data.waznyDo;
 
-// Kolejność jak w makiecie: czerń pierwsza (jedyna z prawdziwym tekstem), potem płyty kolorowe jako dekoracja.
 // Tekst kolorowych płyt rysuje CSS (::before z data-text), więc w DOM nagłówek występuje raz.
 const colorPlates = ['c', 'm', 'y'] as const;
 ---
 
-<section class="hero" id="hero" aria-labelledby="hero-title" data-hero>
-  <div class="wrap">
-    <div class="hero-copy">
-      {hero.nadtytul && (
-        <Eyebrow dot="cyan" data-a="fade">
-          {hero.nadtytul}
-        </Eyebrow>
-      )}
-      <h1 class="sep" id="hero-title" data-hero-title>
-        <span class="plate k" data-plate="k">
-          {hero.naglowek}
-          {hero.naglowekLinia2 && <span class="l2"> {hero.naglowekLinia2}</span>}
+<section class="hero" id="hero" aria-labelledby="hero-title">
+  <div class="hero-copy">
+    {hero.nadtytul && (
+      <Eyebrow dot="cyan" data-a="fade">
+        {hero.nadtytul}
+      </Eyebrow>
+    )}
+    <h1 class="sep" id="hero-title">
+      <span class="plate k">
+        {hero.naglowek}
+        {hero.naglowekLinia2 && <span class="l2"> {hero.naglowekLinia2}</span>}
+      </span>
+      {colorPlates.map((plate) => (
+        <span class={`plate ${plate}`} data-text={hero.naglowek} aria-hidden="true">
+          {hero.naglowekLinia2 && <span class="l2" data-text={hero.naglowekLinia2} />}
         </span>
-        {colorPlates.map((plate) => (
-          <span class={`plate ${plate}`} data-plate={plate} data-text={hero.naglowek} aria-hidden="true">
-            {hero.naglowekLinia2 && <span class="l2" data-text={hero.naglowekLinia2} />}
-          </span>
-        ))}
-      </h1>
-      {hero.lead && <p class="lead">{hero.lead}</p>}
-      {hero.plakietkaIso && <IsoBadge title={hero.plakietkaIso} lang={lang} />}
-      <div class="hero-actions" data-a="fade">
-        <Button href={url(lang, 'contact')} arrow="→" data-quick>
-          {hero.przyciskKontakt || ui.quickContact}
-        </Button>
-        <Button href="#wycena" variant="dark" arrow="→">
-          {hero.przyciskWycena || ui.cta}
-        </Button>
-      </div>
-      <HeroRegistrationDemo lang={lang} />
+      ))}
+    </h1>
+    {hero.lead && <p class="lead">{hero.lead}</p>}
+    <div class="hero-actions" data-a="fade">
+      <Button href="#wycena" variant="dark" arrow="→">
+        {hero.przyciskWycena || ui.cta}
+      </Button>
+      <Button href={url(lang, 'contact')} arrow="→" data-quick>
+        {hero.przyciskKontakt || ui.quickContact}
+      </Button>
     </div>
-
-    {hero.zdjecie && <HeroPhoto hero={{ ...hero, zdjecie: hero.zdjecie }} lang={lang} />}
+    {hero.plakietkaIso && isoValidUntil && (
+      <p class="hero-iso" data-a="fade" data-valid-until={isoValidUntil.toISOString().slice(0, 10)}>
+        {/* Znak ISO dla szybkiego rozpoznania; tekst obok mówi to samo, więc alt jest pusty. */}
+        <Image src={isoImage} alt="" width={40} densities={[1, 2]} loading="eager" />
+        {hero.plakietkaIso}
+      </p>
+    )}
   </div>
+
+  <figure class="hero-media">
+    <video
+      class="hero-video"
+      muted
+      loop
+      playsinline
+      preload="none"
+      poster={HERO_POSTER}
+      aria-hidden="true"
+      data-hero-video
+    >
+      {HERO_SOURCES.map((source) => (
+        <source src={source.src} type="video/mp4" media={source.media} />
+      ))}
+    </video>
+    <figcaption class="hero-caption">
+      {hero.zdjeciePodpis && (
+        <span class="hero-caption-text">
+          {hero.zdjeciePodpis}
+          <small>{ui.heroVideo.frame}</small>
+        </span>
+      )}
+    </figcaption>
+  </figure>
 </section>
 
 <script>
-  import { initMisregistration } from '@/lib/hero/misregistration';
+  import { initHeroVideo } from '@/lib/hero/hero-video';
+  import { initIsoBadge } from '@/lib/hero/iso-badge';
 
-  const hero = document.querySelector<HTMLElement>('[data-hero]');
-  if (hero) initMisregistration(hero);
+  // Certyfikat wygasły od czasu zbudowania strony: ukryj ISO w wierszu meta.
+  initIsoBadge();
+
+  const video = document.querySelector<HTMLVideoElement>('[data-hero-video]');
+  if (video) initHeroVideo(video);
 </script>

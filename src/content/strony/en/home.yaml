@@ -2,13 +2,11 @@ hero:
   nadtytul: 'Offset and digital printing · Jarocin · since 1902'
   naglowek: Printing house for operating manuals,
   naglowekLinia2: CMR forms and packaging.
-  lead: 'A professional printing house with a long tradition that keeps its deadlines. We print operating manuals, CMR forms and packaging for manufacturers, distributors and transport companies. DTP studio, printing and bindery under one roof: the whole process in one pair of hands, from file to finished print run.'
+  lead: 'A professional printing house with a long tradition that keeps its deadlines. For manufacturers, distributors and transport companies: DTP studio, printing and bindery under one roof.'
   przyciskKontakt: Quick contact
   przyciskWycena: Detailed quote
   zdjecie: ../../../assets/images/home/hero-instrukcje.png
-  zdjecieAlt: A stack of folded operating manuals printed at Manual Print
-  zdjeciePodpis: 'Project: operating manuals'
-  podpowiedzLupa: 'Hover over the photo: the loupe will show the CMYK halftone'
+  zdjeciePodpis: Production hall in Jarocin
   plakietkaIso: 'ISO 9001:2015 certified quality system'
 cechy:
   nadtytul: Working with Manual Print
@@ -77,14 +75,20 @@ proces:
       ikona: magnifier
       miejsce: DTP studio
       opis: Typesetting, file checks and prepress. If needed, we design from scratch.
+      zdjecie: ../../../assets/images/home/proces/studio-dtp-indesign.webp
+      zdjecieAlt: 'Typesetting a technical catalogue in InDesign'
     - nazwa: Printing
       ikona: rollers
       miejsce: 'Offset presses · digital'
       opis: Offset in black and CMYK, Pantone and metallic inks. Short runs are printed digitally.
+      zdjecie: ../../../assets/images/home/proces/druk-instrukcje.webp
+      zdjecieAlt: 'Printed instruction manual sheets in the machine'
     - nazwa: Cutting and folding
       ikona: guillotine
       miejsce: Bindery
       opis: The guillotine cuts sheets to size, the folding machine folds manuals to the required format.
+      zdjecie: ../../../assets/images/home/proces/falcerka-mbo.webp
+      zdjecieAlt: 'MBO folding machine in the bindery'
     - nazwa: Binding
       ikona: pantone
       miejsce: 'Heidelberg · Horizon'

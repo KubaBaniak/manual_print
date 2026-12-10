@@ -124,21 +124,9 @@ export const pl = {
   },
   quoteContactPrompt: 'Wolisz napisać lub zadzwonić?',
   footerNote: 'Drukarnia offsetowa w Jarocinie',
-  // Etykieta lupy na zdjęciu w hero; ×4 to ZOOM z src/lib/hero/halftone.ts
-  lensTag: '×4 · raster CMYK',
-  registration: {
-    toggle: 'Rozpasuj płyty',
-    tilt: 'Przechyl telefon',
-    legendOff: 'niespasowane',
-    legendOn: 'spasowane',
-    // {mm} zastępuje liczba sformatowana dla języka (src/lib/hero/misregistration-math.ts)
-    registered:
-      'Pasowanie: {mm} mm. Cztery płyty C, M, Y i K leżą dokładnie na sobie, więc widać tylko czysty kolor.',
-    misregistered:
-      'Pasowanie: ±{mm} mm. Tak wygląda druk, gdy płyty przesuną się względem siebie: kolorowe obwódki przy literach.',
-    followsCursor: 'Pasowanie: ±{mm} mm. Płyty są rozpasowane i przesuwają się za kursorem.',
-    followsFinger: 'Pasowanie: ±{mm} mm. Płyty są rozpasowane i przesuwają się za palcem.',
-    followsTilt: 'Pasowanie: ±{mm} mm. Płyty są rozpasowane i przesuwają się za ruchem telefonu.',
+  // Film w hero (HomeHero.astro): dopisek pod podpisem filmu.
+  heroVideo: {
+    frame: 'kadr z produkcji',
   },
   bleedPreview: {
     title: 'Podgląd · A5 148 × 210 mm',

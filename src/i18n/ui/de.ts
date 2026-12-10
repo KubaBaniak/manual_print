@@ -120,20 +120,8 @@ export const de: Dictionary = {
   },
   quoteContactPrompt: 'Lieber schreiben oder anrufen?',
   footerNote: 'Offsetdruckerei in Jarocin, Polen',
-  // Etykieta lupy na zdjęciu w hero; ×4 to ZOOM z src/lib/hero/halftone.ts
-  lensTag: '×4 · CMYK-Raster',
-  registration: {
-    toggle: 'Passer verstellen',
-    tilt: 'Handy neigen',
-    legendOff: 'Passerfehler',
-    legendOn: 'passgenau',
-    registered:
-      'Passer: {mm} mm. Die vier Platten C, M, Y und K liegen exakt übereinander, daher sieht man nur die reine Farbe.',
-    misregistered:
-      'Passer: ±{mm} mm. So sieht ein Druck aus, wenn sich die Platten gegeneinander verschieben: farbige Säume an den Buchstaben.',
-    followsCursor: 'Passer: ±{mm} mm. Die Platten sind verschoben und folgen dem Mauszeiger.',
-    followsFinger: 'Passer: ±{mm} mm. Die Platten sind verschoben und folgen dem Finger.',
-    followsTilt: 'Passer: ±{mm} mm. Die Platten sind verschoben und folgen der Bewegung des Handys.',
+  heroVideo: {
+    frame: 'Aufnahme aus der Produktion',
   },
   bleedPreview: {
     title: 'Vorschau · A5 148 × 210 mm',

@@ -28,6 +28,8 @@ const { lang, alternates } = seoProps;
 <html lang={HTML_LANG[lang]}>
   <head>
     <SeoHead {...seoProps} />
+    <!-- Elementy <head> konkretnej strony, np. preload obrazu LCP na stronie głównej. -->
+    <slot name="head" />
     <FontPreload />
     <ConsentScripts />
     <!-- Menu mobilne chowa nawigację tylko z JS; klasa ustawiana przed renderem, żeby nie było migotania.

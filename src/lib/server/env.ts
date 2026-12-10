@@ -20,6 +20,8 @@ export interface AppEnv {
   UPLOADS?: unknown;
   /** Binding limitu zgłoszeń (Workers Rate Limiting), opcjonalny. */
   FORM_LIMITER?: unknown;
+  /** Binding plików statycznych Workera (film w hero czytany przez src/pages/video/hero/[name].mp4.ts). */
+  ASSETS?: unknown;
 }
 
 export type EnvSource = Record<string, unknown>;
@@ -97,5 +99,6 @@ export function getEnv(source?: EnvSource, options: EnvOptions = {}): AppEnv {
   };
   if (merged.UPLOADS !== undefined) env.UPLOADS = merged.UPLOADS;
   if (merged.FORM_LIMITER !== undefined) env.FORM_LIMITER = merged.FORM_LIMITER;
+  if (merged.ASSETS !== undefined) env.ASSETS = merged.ASSETS;
   return env;
 }

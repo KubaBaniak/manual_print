@@ -24,6 +24,7 @@ import {
   getPortfolio,
   getServices,
 } from '@/lib/content/queries';
+import { HERO_POSTER } from '@/lib/hero/hero-media';
 import type { Alternates } from '@/lib/routing/pages';
 import { companyJsonLd } from '@/lib/seo/company-json-ld';
 
@@ -55,6 +56,7 @@ const filePrepPage = (await getEntry('przygotowanie', `${lang}/przygotowanie-pli
   noindex={data?.seo.noindex}
   jsonLd={company && (await companyJsonLd(company, Astro.site, data?.hero.zdjecie))}
 >
+  <link slot="head" rel="preload" as="image" href={HERO_POSTER} fetchpriority="high" />
   {data && <HomeHero hero={data.hero} lang={lang} />}
   <ColorBar />
   <div class="home-below-fold">

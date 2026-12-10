@@ -2,13 +2,11 @@ hero:
   nadtytul: 'Drukarnia offsetowa i cyfrowa · Jarocin · od 1902'
   naglowek: Drukarnia instrukcji obsługi,
   naglowekLinia2: druków CMR i opakowań.
-  lead: 'Profesjonalna drukarnia z tradycją, która dotrzymuje terminów. Drukujemy instrukcje obsługi, druki CMR i opakowania dla producentów, dystrybutorów i firm transportowych. Studio DTP, druk i introligatornia pod jednym dachem: cały proces w jednych rękach, od pliku po gotowy nakład.'
+  lead: 'Profesjonalna drukarnia z tradycją, która dotrzymuje terminów. Dla producentów, dystrybutorów i firm transportowych: studio DTP, druk i introligatornia pod jednym dachem.'
   przyciskKontakt: Szybki kontakt
   przyciskWycena: Dokładna wycena
   zdjecie: ../../../assets/images/home/hero-instrukcje.png
-  zdjecieAlt: Stos złożonych instrukcji obsługi wydrukowanych w Manual Print
-  zdjeciePodpis: 'Realizacja: instrukcje obsługi'
-  podpowiedzLupa: 'Najedź na zdjęcie: lupa pokaże raster CMYK'
+  zdjeciePodpis: Hala produkcyjna w Jarocinie
   plakietkaIso: 'Certyfikowany system jakości ISO 9001:2015'
 cechy:
   nadtytul: Współpraca z Manual Print
@@ -77,14 +75,20 @@ proces:
       ikona: magnifier
       miejsce: Studio DTP
       opis: Skład, kontrola pliku, przygotowanie do druku. Jeśli trzeba, projektujemy od zera.
+      zdjecie: ../../../assets/images/home/proces/studio-dtp-indesign.webp
+      zdjecieAlt: 'Skład katalogu technicznego w programie InDesign'
     - nazwa: Druk
       ikona: rollers
       miejsce: 'Maszyny offsetowe · cyfra'
       opis: Offset w czerni i CMYK, Pantone i kolory metalizowane. Niskie nakłady drukujemy cyfrowo.
+      zdjecie: ../../../assets/images/home/proces/druk-instrukcje.webp
+      zdjecieAlt: 'Zadrukowane arkusze instrukcji obsługi w maszynie'
     - nazwa: Cięcie i falcowanie
       ikona: guillotine
       miejsce: Introligatornia
       opis: Krajarka tnie arkusze do formatu, falcerka łamie instrukcje do wymaganego wymiaru.
+      zdjecie: ../../../assets/images/home/proces/falcerka-mbo.webp
+      zdjecieAlt: 'Falcerka MBO w introligatorni'
     - nazwa: Oprawa
       ikona: pantone
       miejsce: 'Heidelberg · Horizon'

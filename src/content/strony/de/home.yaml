@@ -2,13 +2,11 @@ hero:
   nadtytul: 'Offset- und Digitaldruckerei · Jarocin · seit 1902'
   naglowek: Druckerei für Bedienungsanleitungen,
   naglowekLinia2: CMR-Frachtbriefe und Verpackungen.
-  lead: 'Eine professionelle Druckerei mit Tradition, die Termine einhält. Wir drucken Bedienungsanleitungen, CMR-Frachtbriefe und Verpackungen für Hersteller, Händler und Transportunternehmen. DTP-Studio, Druck und Buchbinderei unter einem Dach: der gesamte Prozess in einer Hand, von der Datei bis zur fertigen Auflage.'
+  lead: 'Eine professionelle Druckerei mit Tradition, die Termine einhält. Für Hersteller, Händler und Transportunternehmen: DTP-Studio, Druck und Buchbinderei unter einem Dach.'
   przyciskKontakt: Schnellkontakt
   przyciskWycena: Genaues Angebot
   zdjecie: ../../../assets/images/home/hero-instrukcje.png
-  zdjecieAlt: Ein Stapel gefalteter Bedienungsanleitungen, gedruckt bei Manual Print
-  zdjeciePodpis: 'Referenz: Bedienungsanleitungen'
-  podpowiedzLupa: 'Fahren Sie über das Foto: Die Lupe zeigt den CMYK-Raster'
+  zdjeciePodpis: Produktionshalle in Jarocin
   plakietkaIso: 'Zertifiziertes Qualitätssystem ISO 9001:2015'
 cechy:
   nadtytul: Zusammenarbeit mit Manual Print
@@ -77,14 +75,20 @@ proces:
       ikona: magnifier
       miejsce: DTP-Studio
       opis: Satz, Dateiprüfung, Druckvorbereitung. Falls nötig, gestalten wir von Grund auf neu.
+      zdjecie: ../../../assets/images/home/proces/studio-dtp-indesign.webp
+      zdjecieAlt: 'Satz eines technischen Katalogs in InDesign'
     - nazwa: Druck
       ikona: rollers
       miejsce: 'Offsetmaschinen · Digital'
       opis: Offset in Schwarz und CMYK, Pantone und Metallicfarben. Kleine Auflagen drucken wir digital.
+      zdjecie: ../../../assets/images/home/proces/druk-instrukcje.webp
+      zdjecieAlt: 'Bedruckte Bogen von Bedienungsanleitungen in der Maschine'
     - nazwa: Schneiden und Falzen
       ikona: guillotine
       miejsce: Buchbinderei
       opis: Der Schneider schneidet die Bogen auf Format, die Falzmaschine falzt die Anleitungen auf das geforderte Maß.
+      zdjecie: ../../../assets/images/home/proces/falcerka-mbo.webp
+      zdjecieAlt: 'MBO-Falzmaschine in der Buchbinderei'
     - nazwa: Bindung
       ikona: pantone
       miejsce: 'Heidelberg · Horizon'
