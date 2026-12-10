@@ -1,7 +1,7 @@
 ---
-// Hero strony głównej, projekt „jednolite tło, styk zanik” (docs/plan/hero-zanik-prompt.md): treść na papierze (38,2%)
-// i film z hali (61,8%) do prawej krawędzi ekranu, z płynnym przejściem papieru w film. Style: hero.css.
-// Film nie ma autoplay: start, pauzę poza ekranem i przycisk pauzy obsługuje src/lib/hero/hero-video.ts.
+// Hero strony głównej, wariant „pas z kadrem”: treść na papierze w kontenerze, pod nią pas filmu z hali 3:1
+// od krawędzi do krawędzi ekranu, z płynnym przejściem papieru w film. Style: hero.css.
+// Film nie ma autoplay: start i pauzę poza ekranem obsługuje src/lib/hero/hero-video.ts.
 // H1 zostaje z warstwami C, M, Y (dekoracja, aria-hidden) nałożonymi na czarną płytę z prawdziwym tekstem.
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';

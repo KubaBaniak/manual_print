@@ -1,6 +1,6 @@
 // Film w hero strony głównej (HomeHero.astro): start bez dźwięku tylko, gdy wolno (bez prefers-reduced-motion i Save-Data),
-// pauza poza ekranem (IntersectionObserver) i w ukrytej karcie. Bez przycisku pauzy (decyzja z 10.12.2026,
-// docs/plan/hero-zanik-decyzje.md). Zwraca funkcję sprzątającą, choć strona statyczna jej nie potrzebuje.
+// pauza poza ekranem (IntersectionObserver) i w ukrytej karcie. Bez przycisku pauzy (decyzja Kuby,
+// 10.12.2026). Zwraca funkcję sprzątającą, choć strona statyczna jej nie potrzebuje.
 import { shouldPlay } from '@/lib/hero/hero-video-state';
 
 interface NavigatorWithConnection extends Navigator {

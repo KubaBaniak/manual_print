@@ -1,5 +1,4 @@
-/* Hero strony głównej, wariant C1 „pas z kadrem” (HomeHero.astro; polecenie docs/plan/hero-zanik-prompt.md,
-   decyzje docs/plan/hero-zanik-decyzje.md). Na górze treść na papierze w kontenerze strony (H1 na całą szerokość,
+/* Hero strony głównej, wariant „pas z kadrem” (HomeHero.astro). Na górze treść na papierze w kontenerze strony (H1 na całą szerokość,
    pod nim lead z ISO po lewej i przyciski po prawej), pod spodem pas filmu 3:1 od krawędzi do krawędzi ekranu.
    Styk „zanik”: .hero-media::before przechodzi z koloru papieru w film na górnej krawędzi pasa.
    Bez backdrop-filter i bez filtrów na wideo (duoton jest w pliku). */
