@@ -129,11 +129,11 @@ const consentEnabled = consentEnabledFromEnv();
         {[
           company.nazwaPelna,
           `${ui.seat}: ${company.siedziba.ulica}, ${company.siedziba.kodMiasto}`,
-          company.sad,
+          localize(company.sad, lang),
           `KRS ${company.krs}`,
           `NIP ${company.nip}`,
           `REGON ${company.regon}`,
-          company.kapital && `${ui.legal.capital}: ${company.kapital}`,
+          company.kapital.pl && `${ui.legal.capital}: ${localize(company.kapital, lang)}`,
         ]
           .filter(Boolean)
           .join(' · ')}

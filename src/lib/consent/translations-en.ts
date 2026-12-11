@@ -7,7 +7,7 @@ export function enTranslation(privacyUrl: string): ConsentTranslation {
     consentModal: {
       title: 'Cookies on this site',
       description:
-        `We use essential cookies to make the site work and, with your consent, analytics and ` +
+        `We use necessary cookies to make the site work and, with your consent, analytics and ` +
         `marketing cookies too. See the ` +
         `<a href="${privacyUrl}">privacy policy</a> for details.`,
       acceptAllBtn: 'Accept all',
@@ -23,7 +23,7 @@ export function enTranslation(privacyUrl: string): ConsentTranslation {
       closeIconLabel: 'Close',
       sections: [
         {
-          title: 'Essential',
+          title: 'Necessary',
           description:
             'Remembering your consent choice and keeping the forms secure (Cloudflare Turnstile). ' +
             'These cookies are always active.',

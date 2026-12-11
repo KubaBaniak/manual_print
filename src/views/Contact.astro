@@ -6,7 +6,7 @@ import MapEmbed from '@/components/sections/MapEmbed.astro';
 import QuoteSection from '@/components/sections/QuoteSection.astro';
 import PageHeader from '@/components/ui/PageHeader.astro';
 import SubSection from '@/components/ui/SubSection.astro';
-import { url, type Lang } from '@/i18n/routes';
+import type { Lang } from '@/i18n/routes';
 import { getUi } from '@/i18n/ui';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { getCompany } from '@/lib/content/queries';
@@ -54,10 +54,4 @@ const jsonLd = [
     </SubSection>
   )}
   {quote && <QuoteSection quote={quote} company={company} lang={lang} showContact={false} />}
-  {data?.klauzulaFormularza && (
-    <p class="contact-clause">
-      {data.klauzulaFormularza}
-      <a href={url(lang, 'privacy')}>{ui.nav.privacy}</a>
-    </p>
-  )}
 </BaseLayout>

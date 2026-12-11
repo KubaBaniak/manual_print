@@ -1,7 +1,7 @@
 nazwa: Opakowanie z uszlachetnieniem
 tytul:
   pl: Opakowanie z uszlachetnieniem
-  en: Finished packaging
+  en: Packaging with premium finishing
   de: Veredelte Verpackung
 opis:
   pl: Opakowanie suplementu diety z folią metalizowaną i tłoczeniem.
@@ -16,8 +16,8 @@ specyfikacja: []
 zdjecia:
   - zdjecie: ../../assets/images/realizacje/suplement.png
     alt:
-      pl: Opakowanie suplementu z folią metalizowaną i tłoczeniem
-      en: Supplement box with metallic foil and embossing
-      de: Verpackung eines Nahrungsergänzungsmittels mit Metallicfolie und Prägung
+      pl: Pudełko suplementu z metalicznym tłoczeniem z bliska
+      en: Supplement box with metallic embossing, close-up
+      de: Nahaufnahme einer Nahrungsergänzungsmittel-Verpackung mit Metallicprägung
 wyroznione: true
 kolejnosc: 3

@@ -1,10 +1,10 @@
 hero:
-  nadtytul: 'Offset- und Digitaldruckerei · Jarocin · seit 1902'
+  nadtytul: 'Offset- und Digitaldruckerei · Jarocin · Tradition seit 1902'
   naglowek: Druckerei für Bedienungsanleitungen,
   naglowekLinia2: CMR-Frachtbriefe und Verpackungen.
-  lead: 'Eine professionelle Druckerei mit Tradition, die Termine einhält. Für Hersteller, Händler und Transportunternehmen: DTP-Studio, Druck und Buchbinderei unter einem Dach.'
+  lead: 'Eine termintreue Druckerei mit über hundertjähriger Tradition. Für Hersteller, Händler und Transportunternehmen: DTP-Studio, Druck und Buchbinderei unter einem Dach.'
   przyciskKontakt: Schnellkontakt
-  przyciskWycena: Genaues Angebot
+  przyciskWycena: Angebot anfordern
   zdjecie: ../../../assets/images/home/hero-instrukcje.png
   zdjeciePodpis: Produktionshalle in Jarocin
   plakietkaIso: 'Zertifiziertes Qualitätssystem ISO 9001:2015'
@@ -20,10 +20,10 @@ cechy:
       kolor: cyan
     - tytul: Stabile, planbare Zusammenarbeit
       opis: Ein klares Angebot und ein bestätigter Termin vor dem Start. Bei jedem Auftrag wissen Sie, was Sie erwartet.
-      dowod: Familienunternehmen seit 1902
+      dowod: Familiäre Drucktradition seit 1902
       ikona: kalendarz
       kolor: magenta
-    - tytul: Verantwortung für den anvertrauten Prozess
+    - tytul: Verantwortung für den gesamten Auftragsablauf
       opis: Wir prüfen die Datei, drucken, binden und versenden. Für jede Stufe sind wir verantwortlich.
       dowod: 'DTP · Druck · Buchbinderei vor Ort'
       ikona: proces
@@ -36,7 +36,7 @@ cechy:
 oferta:
   nadtytul: Angebot
   naglowek: Druck von Bedienungsanleitungen, CMR-Frachtbriefen und Verpackungen
-  lead: Wir drucken für Produktions-, Einkaufs- und Logistikabteilungen. Jede Anfrage kalkulieren wir individuell, kleine Auflagen drucken wir digital, schwarz-weiß und in Farbe.
+  lead: Wir drucken für Produktions-, Einkaufs- und Logistikabteilungen. Jede Anfrage kalkulieren wir individuell, Kleinauflagen drucken wir digital, schwarz-weiß und farbig.
   notki:
     - naglowek: 'DTP-Studio:'
       tekst: wir erstellen das Layout von Grund auf.
@@ -47,7 +47,7 @@ oferta:
 realizacje:
   nadtytul: Referenzen
   naglowek: Gedruckt in Jarocin
-  lead: Anleitungen, Verpackungen und Anhänger, die zu Kunden aus der Elektronik, der Nahrungsergänzung und der Tierbranche gingen.
+  lead: Anleitungen, CMR-Frachtbriefe, Verpackungen und Anhänger für Kunden aus den Branchen Elektronik, Nahrungsergänzungsmittel und Heimtierbedarf.
 papiery:
   nadtytul: Materialmuster
   naglowek: Papier zum Anfassen
@@ -55,21 +55,21 @@ papiery:
 pliki:
   nadtytul: Dateivorbereitung
   naglowek: Vier Dinge, die wir in jeder Datei prüfen
-  lead: Bereiten Sie das PDF gleich im Endformat vor, denn wir skalieren keine Arbeiten.
+  lead: Bereiten Sie das PDF gleich im Endformat vor, denn wir skalieren keine Dateien.
   leadDesktop: Schalten Sie die Vorschau ein und sehen Sie, wo die Seite endet und die Beschnittzugabe beginnt.
   wymagania:
     - wartosc: CMYK
-      opis: Keine eingebetteten Profile. Pantone-Farben in der Spezifikation beschreiben.
+      opis: Ohne zusätzlich eingebettete Profile. Pantone-Farben in der Spezifikation angeben.
     - wartosc: 300 dpi
       opis: Fotos im Maßstab 1:1. Vektoren und Strichgrafik mit 2400 dpi.
     - wartosc: 3 mm
-      opis: Beschnittzugabe an jeder Seite und derselbe Abstand von Text zur Schnittlinie.
-    - wartosc: Pfade
-      opis: Schriften in Pfade umgewandelt, Seiten der Reihe nach, keine Druckbogen, als PDF.
+      opis: Beschnittzugabe an allen Seiten und derselbe Abstand von Text zur Schnittlinie.
+    - wartosc: Schriften und Seiten
+      opis: Schriften in Pfade umgewandelt. Seiten der Reihe nach, ohne Ausschießen, in einer PDF-Datei.
 proces:
   nadtytul: Maschinenpark
   naglowek: Von der Datei bis zum Paket, unter einem Dach
-  lead: Wir sind für den gesamten anvertrauten Prozess verantwortlich. Jeder Auftrag durchläuft fünf Stationen in unserer Halle in Jarocin, und an jeder wissen Sie, was geschieht und auf welcher Maschine.
+  lead: Wir übernehmen die Verantwortung für den gesamten Prozess, den Sie uns anvertrauen. Jeder Auftrag durchläuft fünf Stationen in unserer Halle in Jarocin, und an jeder wissen Sie, was geschieht und auf welcher Maschine.
   etapy:
     - nazwa: Datei und Gestaltung
       ikona: magnifier
@@ -86,7 +86,7 @@ proces:
     - nazwa: Schneiden und Falzen
       ikona: guillotine
       miejsce: Buchbinderei
-      opis: Der Schneider schneidet die Bogen auf Format, die Falzmaschine falzt die Anleitungen auf das geforderte Maß.
+      opis: Der Planschneider schneidet die Bogen auf Format, die Falzmaschine falzt die Anleitungen auf das geforderte Maß.
       zdjecie: ../../../assets/images/home/proces/falcerka-mbo.webp
       zdjecieAlt: 'MBO-Falzmaschine in der Buchbinderei'
     - nazwa: Bindung
@@ -118,9 +118,9 @@ iso:
     - Qualitätskontrolle in Druck und Buchbinderei
     - Zertifikat ausgestellt von URS, UKAS-Akkreditierung
 historia:
-  nadtytul: 'Familie Czechak · seit 1902'
+  nadtytul: 'Familie Czechak · Tradition seit 1902'
   naglowek: Vier Generationen an den Druckmaschinen
-  lead: 'Stabilität, auf der sich eine Zusammenarbeit aufbauen lässt: vom Maschinenführer in Berlin über den Schriftsetzer und die Stempelei in Jarocin bis zur zertifizierten Druckerei für Anleitungen. Die Fotos stammen aus dem Familienarchiv.'
+  lead: 'Stabilität, auf der sich eine Zusammenarbeit aufbauen lässt: vom Maschinenführer in Berlin über den Schriftsetzer und die Stempelwerkstatt in Jarocin bis zur zertifizierten Druckerei für Anleitungen. Die Fotos stammen aus dem Familienarchiv.'
   ciekawostka: Die Bleischrift ist spiegelverkehrt. Fahren Sie darüber, um einen Abzug zu machen.
 wlasciciel:
   imie: Maciej Czechak
@@ -138,6 +138,6 @@ wycena:
   lead: 'Drei kurze Schritte: Produkt, Spezifikation, Kontakt. Die Auftragskarte daneben füllt sich laufend.'
   bezSpecyfikacji: Sie haben noch keine Spezifikation?
 seo:
-  title: Manual Print, Druckerei Jarocin | Anleitungen, CMR, Verpackung
-  description: Familiendruckerei in Jarocin, Polen, seit 1902. Bedienungsanleitungen, CMR-Frachtbriefe, Verpackungen. Offset- und Digitaldruck, ISO 9001:2015.
+  title: 'Druckerei in Polen: Anleitungen, CMR, Verpackungen | Manual Print'
+  description: 'Druckerei in Jarocin, Polen, mit Familientradition seit 1902: Bedienungsanleitungen, CMR-Frachtbriefe und Verpackungen. Offset- und Digitaldruck, ISO 9001.'
   noindex: false

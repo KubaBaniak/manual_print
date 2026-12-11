@@ -10,7 +10,7 @@ import {
 
 export const inne: ProductConfig = {
   key: 'inne',
-  name: t('Inny druk', 'Other print', 'Anderer Druck'),
+  name: t('Inny druk', 'Other print', 'Sonstiger Druck'),
   fields: [
     textField({
       id: 'co',

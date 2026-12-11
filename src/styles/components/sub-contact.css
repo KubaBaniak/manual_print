@@ -269,24 +269,4 @@
   .map-embed[data-map-state='embed'] .map-embed-caption-sketch {
     display: none;
   }
-
-  .contact-clause {
-    max-width: 68ch;
-    margin: 0 auto 0 0;
-    padding-bottom: clamp(2rem, 5vw, 3.5rem);
-    font-size: 0.85rem;
-    color: var(--color-ink-soft);
-
-    & a {
-      display: inline-block;
-      margin-left: 0.4rem;
-      color: var(--color-ink);
-      text-underline-offset: 0.2em;
-      padding-block: 0.25rem;
-
-      @media (pointer: coarse) {
-        min-height: 44px;
-      }
-    }
-  }
 }

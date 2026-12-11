@@ -4,7 +4,7 @@ export const subOfferPl = {
   serviceEyebrow: 'Usługa',
   gridHeading: 'Nasze usługi druku',
   ctaEyebrow: 'Wycena',
-  ctaTitle: 'Napisz, co wiesz. Resztę doprecyzujemy.',
+  ctaTitle: 'Nie znasz wszystkich parametrów? Podaj te, które znasz.',
   ctaLead: 'Podaj format, nakład i termin. Brakujące parametry ustalimy razem przy wycenie.',
   relatedTitle: 'Zobacz też',
   allOffer: 'Cała oferta',

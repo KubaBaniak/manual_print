@@ -7,6 +7,9 @@ import keystatic from '@keystatic/astro';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'astro/config';
 
+import { polishNbsp } from './src/integrations/polish-nbsp.ts';
+import { lastModified } from './src/lib/seo/lastmod.ts';
+
 // Panel Keystatic (/keystatic) działa tylko w `npm run dev` (storage: local).
 // Produkcyjna edycja przez klienta: patrz docs/plan/model-tresci.md §6.
 const isDev = process.argv.includes('dev');
@@ -29,7 +32,12 @@ export default defineConfig({
   integrations: [
     react(),
     markdoc(),
-    sitemap({ filter: (page) => !page.includes('/keystatic') && !page.includes('/api/') }),
+    sitemap({
+      filter: (page) => !page.includes('/keystatic') && !page.includes('/api/'),
+      // lastmod z daty ostatniego commita pliku treści strony (src/lib/seo/lastmod.ts).
+      serialize: (item) => ({ ...item, lastmod: lastModified(new URL(item.url).pathname) }),
+    }),
+    polishNbsp(),
     ...(isDev ? [keystatic()] : []),
   ],
   vite: {

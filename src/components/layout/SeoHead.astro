@@ -35,7 +35,7 @@ const OG_RATIO = 1200 / 630;
 // Domyślny obraz OG: osobny dla każdego języka (nagłówek marki), zdjęcie strony ma pierwszeństwo.
 const DEFAULT_OG = {
   pl: { image: ogPl, alt: 'Manual Print: drukarnia, która dotrzymuje terminów' },
-  en: { image: ogEn, alt: 'Manual Print: a printer that keeps its deadlines' },
+  en: { image: ogEn, alt: 'Manual Print: a printer that meets its deadlines' },
   de: { image: ogDe, alt: 'Manual Print: eine Druckerei, die Termine einhält' },
 } as const;
 const ogSource = ogImage ?? DEFAULT_OG[lang].image;

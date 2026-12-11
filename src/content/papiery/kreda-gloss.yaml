@@ -1,8 +1,8 @@
 nazwa: Kreda gloss
 nazwaL10n:
   pl: Kreda gloss
-  en: Gloss coated paper
-  de: Bilderdruckpapier glänzend
+  en: Gloss-coated paper
+  de: Bilderdruck glänzend (gloss)
 rodzaj: kreda-blysk
 gramatury: []
 gramaturyOpis:
@@ -11,8 +11,8 @@ gramaturyOpis:
   de: 90–350 g/m²
 nazwaKrotka:
   pl: Kreda gloss
-  en: Gloss coated
-  de: Glanz gestrichen
+  en: Gloss-coated
+  de: Bilderdruck glänzend (gloss)
 rodzajOpis:
   pl: Powlekany, błyszczący
   en: Coated, glossy

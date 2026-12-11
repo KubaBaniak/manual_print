@@ -1,8 +1,8 @@
 nazwa: Kreda silk
 nazwaL10n:
   pl: Kreda silk
-  en: Silk coated paper
-  de: Bilderdruckpapier seidenmatt
+  en: Silk-coated paper
+  de: Bilderdruck matt (silk)
 rodzaj: kreda-mat
 gramatury: []
 gramaturyOpis:
@@ -11,8 +11,8 @@ gramaturyOpis:
   de: 90–350 g/m²
 nazwaKrotka:
   pl: Kreda silk
-  en: Silk coated
-  de: Silk gestrichen
+  en: Silk-coated
+  de: Bilderdruck matt (silk)
 rodzajOpis:
   pl: Powlekany, matowy
   en: Coated, matt

@@ -33,7 +33,7 @@ export const formsDe: FormsDictionary = {
     method: 'Das Formular konnte nicht gesendet werden. Laden Sie die Seite neu und versuchen Sie es erneut.',
     not_found:
       'Das Formular konnte nicht gesendet werden. Laden Sie die Seite neu und versuchen Sie es erneut.',
-    network: 'Keine Verbindung. Prüfen Sie Ihr Internet und versuchen Sie es erneut.',
+    network: 'Keine Verbindung. Prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut.',
     unknown: 'Etwas ist schiefgelaufen. Versuchen Sie es erneut oder rufen Sie uns an.',
   },
   quick: {
@@ -41,14 +41,14 @@ export const formsDe: FormsDictionary = {
     close: 'Schließen',
     intro: 'Ein paar Worte genügen. Wir antworten zu unseren Geschäftszeiten, {hours} (polnische Zeit).',
     message: 'Nachricht',
-    messagePlaceholder: 'Z. B. wir benötigen 5.000 Anleitungen A5, 24 Seiten, Termin Ende des Monats',
+    messagePlaceholder: 'Z. B. 5.000 Anleitungen A5, 24 Seiten, Termin: Monatsende',
     mail: 'E-Mail (erforderlich)',
     phone: 'Telefon',
     phonePlaceholder: '+48',
-    company: 'Firma (optional)',
+    company: 'Firma',
     privacyNote:
       'Verantwortlicher ist Manual Print Sp. z o.o. Wir verarbeiten Ihre Daten, um Ihre Anfrage zu beantworten (Art. 6 Abs. 1 lit. b und f DSGVO). Einzelheiten in der {link}.',
-    toQuote: 'Genaues Angebot',
+    toQuote: 'Angebot anfordern',
     send: 'Senden',
     sending: 'Wird gesendet…',
     retry: 'Erneut versuchen',
@@ -57,7 +57,7 @@ export const formsDe: FormsDictionary = {
       'wiadomosc.required': 'Bitte schreiben Sie ein paar Worte.',
     },
     sentTitle: 'Vielen Dank, die Nachricht wurde gesendet.',
-    sentText: 'Wir antworten an {mail} oder rufen Sie zurück.',
+    sentText: 'Wir antworten Ihnen per E-Mail an {mail} oder rufen Sie zurück.',
   },
   quote: {
     progress: 'Fortschritt des Formulars',
@@ -80,7 +80,7 @@ export const formsDe: FormsDictionary = {
     mail: 'E-Mail (erforderlich)',
     deadline: 'Termin',
     notes: 'Anmerkungen',
-    notesPlaceholder: 'Z. B. Pantone-Farben, Firmenaufdruck, Art der Lieferung',
+    notesPlaceholder: 'Z. B. Pantone-Farben, Firmeneindruck, Art der Lieferung',
     file: 'Datei oder Spezifikation (optional)',
     fileHint: 'Druck-PDF oder Projektdatei, bis 20 MB',
     privacyNote:
@@ -116,7 +116,7 @@ export const formsDe: FormsDictionary = {
       file: 'Datei',
       fileNone: 'keine',
       warnPages: 'Die Seitenzahl einer Broschüre sollte ein Vielfaches von 4 sein.',
-      warnGlue: 'Klebebindung wird meist ab 100 Seiten verwendet.',
+      warnGlue: 'Klebebindung wird meist bei Publikationen über 100 Seiten verwendet.',
       need: 'Format, Auflage, Druck, Material und Termin genügen für ein Angebot.',
     },
   },

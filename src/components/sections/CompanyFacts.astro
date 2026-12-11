@@ -22,11 +22,11 @@ const rows: [string, string | undefined][] = [
   [ui.seat, seat],
   [ui.address, plant === seat ? undefined : plant],
   [ui.hours, localize(company.godziny, lang)],
-  [ui.aboutPage.court, company.sad],
+  [ui.aboutPage.court, localize(company.sad, lang)],
   ['KRS', company.krs],
   ['NIP', company.nip],
   ['REGON', company.regon],
-  [ui.legal.capital, company.kapital],
+  [ui.legal.capital, localize(company.kapital, lang)],
 ];
 const facts = rows.filter((row): row is [string, string] => Boolean(row[1]));
 ---

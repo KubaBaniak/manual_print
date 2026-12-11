@@ -5,9 +5,9 @@ import type { ConsentTranslation } from './types';
 export function deTranslation(privacyUrl: string): ConsentTranslation {
   return {
     consentModal: {
-      title: 'Cookies auf dieser Seite',
+      title: 'Cookies auf dieser Website',
       description:
-        `Wir verwenden notwendige Cookies, damit die Seite funktioniert, und mit Ihrer Einwilligung ` +
+        `Wir verwenden notwendige Cookies, damit die Website funktioniert, und mit Ihrer Einwilligung ` +
         `auch Analyse- und Marketing-Cookies. Details stehen in der ` +
         `<a href="${privacyUrl}">Datenschutzerklärung</a>.`,
       acceptAllBtn: 'Alle akzeptieren',
@@ -32,12 +32,12 @@ export function deTranslation(privacyUrl: string): ConsentTranslation {
         {
           title: 'Analyse',
           description:
-            'Besuchsstatistiken und Google Analytics. Sie helfen uns zu verstehen, wie Sie die Seite nutzen.',
+            'Besuchsstatistiken und Google Analytics. Sie helfen uns zu verstehen, wie Sie die Website nutzen.',
           linkedCategory: 'analytics',
         },
         {
           title: 'Marketing',
-          description: 'Werbe-Messung und Google Ads. Sie helfen, Werbung auf Zielgruppen abzustimmen.',
+          description: 'Werbemessung und Google Ads. Sie helfen, Werbung auf Zielgruppen abzustimmen.',
           linkedCategory: 'marketing',
         },
         {

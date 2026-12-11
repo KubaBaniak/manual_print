@@ -2,7 +2,7 @@ import { type ProductConfig, numberField, option, selectField, t } from '@/lib/f
 
 export const cmr: ProductConfig = {
   key: 'cmr',
-  name: t('Druki CMR', 'CMR documents', 'CMR-Papiere'),
+  name: t('Druki CMR', 'CMR forms', 'CMR-Frachtbriefe'),
   fields: [
     selectField({
       id: 'wariant',
@@ -20,18 +20,21 @@ export const cmr: ProductConfig = {
     }),
     selectField({
       id: 'nadruk',
-      label: t('Nadruk firmowy', 'Company imprint', 'Firmenaufdruck'),
+      label: t('Nadruk firmowy', 'Company imprint', 'Firmeneindruck'),
       default: 'none',
       options: [
         option('none', t('bez nadruku (standard)', 'no imprint (standard)', 'ohne Aufdruck (Standard)')),
         option('data-logo', t('dane + logo', 'details + logo', 'Angaben + Logo')),
-        option('logo-watermark', t('logo w poddruku', 'logo as watermark', 'Logo als Unterdruck')),
+        option(
+          'logo-watermark',
+          t('logo w poddruku', 'logo as watermark', 'Logo als Wasserzeichen (Unterdruck)'),
+        ),
         option(
           'fields-18',
           t(
-            'pole 18 + opisy w językach',
+            'pole 18 + opisy w wybranych językach',
             'field 18 + descriptions in languages',
-            'Feld 18 + Beschreibungen in Sprachen',
+            'Feld 18 + mehrsprachige Beschriftung',
           ),
         ),
       ],
@@ -41,7 +44,10 @@ export const cmr: ProductConfig = {
       label: t('Papier', 'Paper', 'Papier'),
       default: 'copy-color',
       options: [
-        option('copy-color', t('samokopiujący kolorowy', 'colour self-copy', 'farbiger Selbstdurchschlag')),
+        option(
+          'copy-color',
+          t('samokopiujący kolorowy', 'coloured carbonless paper', 'farbiges Selbstdurchschreibepapier'),
+        ),
         option(
           'white-pantone',
           t('biały, kopie w Pantone', 'white, copies in Pantone', 'weiß, Kopien in Pantone'),
@@ -57,11 +63,14 @@ export const cmr: ProductConfig = {
     }),
     selectField({
       id: 'rewers',
-      label: t('Zadruk rewersu', 'Reverse printing', 'Rückseitendruck'),
+      label: t('Zadruk rewersu', 'Printing on the reverse', 'Rückseitendruck'),
       default: 'no',
       options: [
         option('no', t('nie', 'no', 'nein')),
-        option('yes', t('tak (instrukcja)', 'yes (instruction)', 'ja (Anleitung)')),
+        option(
+          'yes',
+          t('tak (instrukcja)', 'yes (e.g. filling instructions)', 'ja (z. B. Ausfüllanleitung)'),
+        ),
       ],
     }),
   ],

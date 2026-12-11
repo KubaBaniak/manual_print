@@ -50,7 +50,12 @@ const switcher = LANGS.map((target) => ({
           class:list={[item.key === 'careers' && jobsCount > 0 && 'jobs']}
         >
           {item.label}
-          {item.key === 'careers' && jobsCount > 0 && <b>{jobsLabel}</b>}
+          {item.key === 'careers' && jobsCount > 0 && (
+            <b>
+              <span class="sr-only">: </span>
+              {jobsLabel}
+            </b>
+          )}
         </a>
       ))}
       <ul class="lang" aria-label="Język / Language / Sprache">

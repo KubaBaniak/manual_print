@@ -16,6 +16,7 @@ export function serviceSchema({ image }: SchemaContext) {
     ikona: z.enum(SERVICE_ICONS).default('magnifier'),
     lead: optionalText,
     zdjecie: image().nullish(),
+    zdjecieAlt: optionalText,
     specyfikacja: specRows,
     karta: offerCardSchema,
     faq: z.array(z.object({ pytanie: z.string(), odpowiedz: z.string() })).default([]),
@@ -53,6 +54,6 @@ export const filePrepSchema = z.object({
 
 export const careersSchema = z.object({ ...lead, brakOfert: optionalText, seo });
 
-export const contactSchema = z.object({ ...lead, klauzulaFormularza: optionalText, seo });
+export const contactSchema = z.object({ ...lead, seo });
 
 export const privacySchema = z.object({ seo });

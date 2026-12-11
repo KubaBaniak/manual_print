@@ -18,17 +18,17 @@ rodzajOpis:
   en: Carbonless
   de: Selbstdurchschreibend
 etykieta:
-  pl: CMR · 5 kolorów
-  en: CMR · 5 colours
-  de: CMR · 5 Farben
+  pl: CMR · komplety 1+3 i 1+4
+  en: CMR · 1+3 and 1+4 sets
+  de: CMR · Sätze 1+3 und 1+4
 zakresGramatur:
   od: 60
   do: 60
 chlonnosc: srednia
 opis:
-  pl: 'Kopie powstają bez kalki: nacisk długopisu na oryginale przenosi zapis na kolejne kartki w pięciu kolorach.'
-  en: 'Copies are made without carbon paper: the pressure of a pen on the original transfers the writing to the following sheets in five colours.'
-  de: 'Durchschläge entstehen ohne Kohlepapier: Der Druck des Kugelschreibers auf dem Original überträgt die Schrift auf die folgenden Blätter in fünf Farben.'
+  pl: 'Kopie powstają bez kalki: nacisk długopisu na oryginale przenosi zapis na kolejne, kolorowe kartki.'
+  en: 'Copies are made without carbon paper: the pressure of a pen on the original transfers the writing to the following coloured sheets.'
+  de: 'Durchschläge entstehen ohne Kohlepapier: Der Druck des Kugelschreibers auf dem Original überträgt die Schrift auf die folgenden farbigen Blätter.'
 zastosowania:
   pl: międzynarodowy list przewozowy CMR
   en: CMR international consignment notes

@@ -16,6 +16,7 @@ function postalAddress(address: { ulica: string; kodMiasto: string }): JsonLd {
     streetAddress: address.ulica.replace(/^ul\.\s*/, ''),
     postalCode: match?.[1] ?? '',
     addressLocality: match?.[2] ?? address.kodMiasto,
+    addressRegion: 'wielkopolskie',
     addressCountry: 'PL',
   };
 }
@@ -33,6 +34,30 @@ const OPENING_HOURS = {
   closes: '16:00',
 };
 
+const GEO = { '@type': 'GeoCoordinates', latitude: 51.9731578, longitude: 17.5045864 };
+const MAPS_PROFILE = 'https://maps.google.com/?cid=4476293043413349916';
+const AREA_SERVED = [
+  { '@type': 'Country', name: 'PL' },
+  { '@type': 'Country', name: 'DE' },
+  { '@type': 'Place', name: 'European Union' },
+];
+
+/** Telefon biura (opis „Biuro”), a gdy go brak, pierwszy numer. */
+function officePhone(company: Company): string | undefined {
+  const office = company.telefony.find((phone) => phone.opis.pl === 'Biuro') ?? company.telefony[0];
+  return office?.numer;
+}
+
+function contactPoint(company: Company): JsonLd {
+  return {
+    '@type': 'ContactPoint',
+    contactType: 'customer service',
+    telephone: officePhone(company),
+    email: company.email,
+    availableLanguage: ['pl', 'en', 'de'],
+  };
+}
+
 export function localBusiness(company: Company, images: BusinessImages = {}): JsonLd {
   const phones = company.telefony.map((phone) => phone.numer);
   return {
@@ -47,10 +72,13 @@ export function localBusiness(company: Company, images: BusinessImages = {}): Js
     logo: images.logo,
     image: images.image ?? images.logo,
     address: postalAddress(company.drukarnia),
+    geo: GEO,
+    areaServed: AREA_SERVED,
+    contactPoint: contactPoint(company),
     vatID: company.nip ? `PL${company.nip}` : undefined,
     taxID: company.nip || undefined,
     foundingDate: '1902',
-    sameAs: [company.facebook, company.youtube].filter(Boolean),
+    sameAs: [company.facebook, company.youtube, MAPS_PROFILE].filter(Boolean),
     hasMap: company.mapaUrl ?? undefined,
     openingHoursSpecification: OPENING_HOURS,
   };

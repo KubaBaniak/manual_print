@@ -34,6 +34,7 @@ export const uslugi = perLanguage('uslugi', (lang) =>
         validation: { length: { max: 280 } },
       }),
       zdjecie: imageField({ label: 'Zdjęcie główne', dir: 'uslugi', depth: DEPTH }),
+      zdjecieAlt: fields.text({ label: 'Tekst alternatywny zdjęcia głównego' }),
       specyfikacja: specRowsField(),
       karta: offerCardField,
       faq: fields.array(

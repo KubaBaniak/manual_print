@@ -34,6 +34,23 @@ describe('localBusiness', () => {
     });
   });
 
+  it('adds geo, region, area served, contact point and sameAs profiles', () => {
+    const data = localBusiness({ ...company, youtube: 'https://www.youtube.com/@x' });
+    expect(data['geo']).toMatchObject({ latitude: 51.9731578, longitude: 17.5045864 });
+    expect(data['address']).toMatchObject({ addressRegion: 'wielkopolskie' });
+    expect(data['areaServed']).toHaveLength(3);
+    expect(data['contactPoint']).toMatchObject({
+      contactType: 'customer service',
+      telephone: '+48 62 000 00 00',
+      email: 'biuro@example.pl',
+      availableLanguage: ['pl', 'en', 'de'],
+    });
+    expect(data['sameAs']).toEqual([
+      'https://www.youtube.com/@x',
+      'https://maps.google.com/?cid=4476293043413349916',
+    ]);
+  });
+
   it('adds logo and image, image falling back to the logo', () => {
     const data = localBusiness(company, { logo: 'https://x.pl/logo.png' });
     expect(data['logo']).toBe('https://x.pl/logo.png');

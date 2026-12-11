@@ -82,7 +82,6 @@ export const kontakt = page({
   label: 'Kontakt',
   schema: {
     lead,
-    klauzulaFormularza: fields.text({ label: 'Klauzula RODO pod formularzem', multiline: true }),
   },
 });
 

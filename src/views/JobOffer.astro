@@ -9,6 +9,7 @@ import { getUi } from '@/i18n/ui';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { getCompany } from '@/lib/content/queries';
 import type { Alternates } from '@/lib/routing/pages';
+import { jobSeoDescription, jobSeoTitle } from '@/lib/seo/job-seo';
 import { jobPosting, trailJsonLd } from '@/lib/seo/json-ld';
 
 interface Props {
@@ -43,8 +44,8 @@ const jsonLd = [
 <BaseLayout
   lang={LANG}
   alternates={alternates}
-  title={data.stanowisko}
-  description={`${data.stanowisko}, ${data.miejsce}. ${ui.jobWorkTime}: ${ui.jobType[data.wymiar]}. Manual Print.`}
+  title={jobSeoTitle(data.stanowisko)}
+  description={jobSeoDescription(data.stanowisko)}
   jsonLd={jsonLd}
 >
   <PageHeader

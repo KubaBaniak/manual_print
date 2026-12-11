@@ -6,11 +6,17 @@ drukarnia:
 siedziba:
   ulica: ul. Św. Ducha 13
   kodMiasto: 63-200 Jarocin
-sad: Sąd Rejonowy Poznań – Nowe Miasto i Wilda w Poznaniu, IX Wydział Gospodarczy Krajowego Rejestru Sądowego
+sad:
+  pl: Sąd Rejonowy Poznań – Nowe Miasto i Wilda w Poznaniu, IX Wydział Gospodarczy Krajowego Rejestru Sądowego
+  en: District Court Poznań – Nowe Miasto i Wilda in Poznań, 9th Commercial Division of the National Court Register (Sąd Rejonowy Poznań – Nowe Miasto i Wilda w Poznaniu, IX Wydział Gospodarczy KRS)
+  de: Amtsgericht Posen – Nowe Miasto i Wilda, IX. Wirtschaftsabteilung des Landesgerichtsregisters (Sąd Rejonowy Poznań – Nowe Miasto i Wilda w Poznaniu, IX Wydział Gospodarczy KRS)
 krs: '0000739102'
 nip: '6172214026'
 regon: '380371265'
-kapital: 5 000,00 zł
+kapital:
+  pl: 5 000,00 zł
+  en: PLN 5,000.00
+  de: 5.000,00 PLN
 email: biuro@manualprint.pl
 telefony:
   - opis:
@@ -26,8 +32,8 @@ telefony:
 godziny:
   pl: pon.–pt. 8:00–16:00
   en: Mon–Fri 8:00–16:00
-  de: Mo–Fr 8:00–16:00
+  de: Mo–Fr 8:00–16:00 Uhr
 mapaUrl: https://maps.app.goo.gl/MVKyvqK47TQJ27Fj8
 facebook: https://www.facebook.com/jarocinmanualprint/
-youtube: https://www.youtube.com/watch?v=RZDFp_R8w24
+youtube: https://www.youtube.com/@manualprint9455
 kontoBankowe: ''

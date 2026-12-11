@@ -2,7 +2,7 @@ import { type ProductConfig, numberField, option, same, selectField, t } from '@
 
 export const broszura: ProductConfig = {
   key: 'broszura',
-  name: t('Instrukcja, broszura', 'Instruction manual, booklet', 'Bedienungsanleitung, Broschüre'),
+  name: t('Instrukcja, broszura', 'Operating manual, booklet', 'Bedienungsanleitung, Broschüre'),
   fields: [
     selectField({
       id: 'format',
@@ -20,13 +20,13 @@ export const broszura: ProductConfig = {
     numberField({ id: 'naklad', label: t('Nakład', 'Print run', 'Auflage'), default: '2000' }),
     selectField({
       id: 'srodek',
-      label: t('Środek', 'Inside pages', 'Innenteil'),
+      label: t('Środek', 'Inner pages', 'Innenteil'),
       default: 'offset-80',
       options: [
-        option('offset-80', same('offset 80 g')),
-        option('offset-60', same('offset 60 g')),
-        option('kreda-silk', t('kreda silk', 'silk coated', 'Silk gestrichen')),
-        option('kreda-gloss', t('kreda gloss', 'gloss coated', 'Gloss gestrichen')),
+        option('offset-80', same('offset 80 g/m²')),
+        option('offset-60', same('offset 60 g/m²')),
+        option('kreda-silk', t('kreda silk', 'silk-coated', 'Bilderdruck matt (silk)')),
+        option('kreda-gloss', t('kreda gloss', 'gloss-coated', 'Bilderdruck glänzend (gloss)')),
       ],
     }),
     selectField({
@@ -34,10 +34,10 @@ export const broszura: ProductConfig = {
       label: t('Okładka', 'Cover', 'Umschlag'),
       default: '200g',
       options: [
-        option('200g', same('200 g')),
-        option('120g', same('120 g')),
-        option('140g', same('140 g')),
-        option('300g', same('300 g')),
+        option('200g', same('200 g/m²')),
+        option('120g', same('120 g/m²')),
+        option('140g', same('140 g/m²')),
+        option('300g', same('300 g/m²')),
       ],
     }),
     selectField({
@@ -55,7 +55,7 @@ export const broszura: ProductConfig = {
       default: 'saddle',
       wide: true,
       options: [
-        option('saddle', t('zeszytowa (drut)', 'saddle stitch (wire)', 'Klammerheftung (Draht)')),
+        option('saddle', t('zeszytowa (drut)', 'saddle stitch (wire)', 'Rückstichheftung (Draht)')),
         option('perfect', t('klejona', 'perfect bound', 'Klebebindung')),
         option('spiral', t('spiralna', 'spiral', 'Spiralbindung')),
       ],

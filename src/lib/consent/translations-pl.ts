@@ -15,7 +15,7 @@ export function plTranslation(privacyUrl: string): ConsentTranslation {
       closeIconLabel: 'Zamknij',
     },
     preferencesModal: {
-      title: 'Ustawienia cookies',
+      title: 'Ustawienia plików cookie',
       acceptAllBtn: 'Akceptuję wszystkie',
       acceptNecessaryBtn: 'Odrzucam nieobowiązkowe',
       savePreferencesBtn: 'Zapisz wybór',

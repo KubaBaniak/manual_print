@@ -25,6 +25,10 @@ const ui = getUi(lang);
 const { data } = item;
 const [cover, ...more] = data.zdjecia;
 const caption = localize(data.podpis, lang);
+const title = localize(data.tytul, lang);
+const category = ui.portfolioPage.categories[data.kategoria];
+// Etykieta kategorii znika, gdy powtarzałaby tytuł karty.
+const showCategory = category.toLowerCase() !== title.toLowerCase();
 const wide = index % 4 === 0 || index % 4 === 3;
 const sheetNumber = String(index + 1).padStart(2, '0');
 ---
@@ -46,11 +50,13 @@ const sheetNumber = String(index + 1).padStart(2, '0');
       </figure>
     )}
     <div class="pf-meta">
-      <p class="pf-tags">
-        <span>{ui.portfolioPage.categories[data.kategoria]}</span>
-        {data.rok && <span>{data.rok}</span>}
-      </p>
-      <h2>{localize(data.tytul, lang)}</h2>
+      {(showCategory || data.rok) && (
+        <p class="pf-tags">
+          {showCategory && <span>{category}</span>}
+          {data.rok && <span>{data.rok}</span>}
+        </p>
+      )}
+      <h2>{title}</h2>
       <p class="pf-desc">{localize(data.opis, lang)}</p>
       {caption && <p class="pf-caption">{caption}</p>}
       {data.specyfikacja.length > 0 && (

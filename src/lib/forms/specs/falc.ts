@@ -2,7 +2,7 @@ import { type ProductConfig, numberField, option, same, selectField, t } from '@
 
 export const falc: ProductConfig = {
   key: 'falc',
-  name: t('Instrukcja falcowana', 'Folded instruction', 'Gefaltete Anleitung'),
+  name: t('Instrukcja falcowana', 'Folded operating manual', 'Gefalzte Anleitung'),
   fields: [
     selectField({
       id: 'format',
@@ -32,9 +32,9 @@ export const falc: ProductConfig = {
       label: t('Papier', 'Paper', 'Papier'),
       default: 'offset-60',
       options: [
-        option('offset-60', same('offset 60 g')),
-        option('offset-50', same('offset 50 g')),
-        option('offset-80', same('offset 80 g')),
+        option('offset-60', same('offset 60 g/m²')),
+        option('offset-50', same('offset 50 g/m²')),
+        option('offset-80', same('offset 80 g/m²')),
       ],
     }),
     selectField({
@@ -43,7 +43,7 @@ export const falc: ProductConfig = {
       default: 'mono',
       options: [
         option('mono', t('czarny 1+1', 'black 1+1', 'Schwarz 1+1')),
-        option('grayscale', t('skala szarości', 'grayscale', 'Graustufen')),
+        option('grayscale', t('skala szarości', 'greyscale', 'Graustufen')),
         option('cmyk', same('CMYK 4+4')),
       ],
     }),

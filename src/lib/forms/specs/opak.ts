@@ -17,25 +17,25 @@ export const opak: ProductConfig = {
       label: t('Rodzaj', 'Type', 'Art'),
       default: 'box',
       options: [
-        option('box', t('pudełko składane', 'folding box', 'Faltschachtel')),
-        option('hanger', t('zawieszka', 'hanging tag', 'Anhänger')),
+        option('box', t('pudełko składane', 'folding carton', 'Faltschachtel')),
+        option('hanger', t('zawieszka', 'hang tag', 'Anhänger')),
         option('other', t('inne', 'other', 'sonstige')),
       ],
     }),
     textField({
       id: 'wymiar',
-      label: t('Wymiar (mm)', 'Dimension (mm)', 'Abmessung (mm)'),
+      label: t('Wymiar (mm)', 'Dimensions (mm)', 'Abmessung (mm)'),
       default: '120 × 80 × 40',
     }),
     numberField({ id: 'naklad', label: t('Nakład', 'Print run', 'Auflage'), default: '3000' }),
     selectField({
       id: 'karton',
-      label: t('Karton', 'Cardboard', 'Karton'),
+      label: t('Karton', 'Boxboard', 'Karton'),
       default: 'white',
       options: [
-        option('white', t('biały spód', 'white inside', 'weiß innen')),
-        option('cream', t('kremowy spód', 'cream inside', 'creme innen')),
-        option('grey', t('szary spód', 'grey inside', 'grau innen')),
+        option('white', t('biały spód', 'white back', 'weiße Rückseite')),
+        option('cream', t('kremowy spód', 'cream back', 'cremefarbene Rückseite')),
+        option('grey', t('szary spód', 'grey back', 'graue Rückseite')),
       ],
     }),
     selectField({
@@ -55,8 +55,8 @@ export const opak: ProductConfig = {
       options: [
         option('varnish', t('lakier dyspersyjny', 'dispersion varnish', 'Dispersionslack')),
         option('soft-touch', t('folia soft-touch', 'soft-touch film', 'Soft-Touch-Folie')),
-        option('spot-varnish', t('lakier wybiórczy', 'spot varnish', 'Spotlack')),
-        option('hot-stamping', t('hot-stamping', 'hot stamping', 'Heißfolienprägung')),
+        option('spot-varnish', t('lakier wybiórczy', 'spot varnish', 'Partiallack')),
+        option('hot-stamping', t('hot-stamping', 'hot-foil stamping', 'Heißfolienprägung')),
         option('embossing', t('tłoczenie', 'embossing', 'Prägung')),
         option('none', t('bez', 'none', 'keine')),
       ],

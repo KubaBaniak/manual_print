@@ -83,11 +83,11 @@ export const firma = singleton({
       },
       { label: 'Siedziba (z KRS)' },
     ),
-    sad: fields.text({ label: 'Sąd rejestrowy', multiline: true }),
+    sad: localizedText('Sąd rejestrowy', { multiline: true }),
     krs: fields.text({ label: 'KRS' }),
     nip: fields.text({ label: 'NIP' }),
     regon: fields.text({ label: 'REGON' }),
-    kapital: fields.text({ label: 'Kapitał zakładowy', defaultValue: '5 000,00 zł' }),
+    kapital: localizedText('Kapitał zakładowy'),
     email: fields.text({ label: 'E-mail', defaultValue: 'biuro@manualprint.pl' }),
     telefony: fields.array(
       fields.object({ opis: localizedText('Opis (np. „Biuro”)'), numer: fields.text({ label: 'Numer' }) }),

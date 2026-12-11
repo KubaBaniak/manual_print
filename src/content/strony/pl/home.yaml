@@ -1,10 +1,10 @@
 hero:
-  nadtytul: 'Drukarnia offsetowa i cyfrowa · Jarocin · od 1902'
+  nadtytul: 'Drukarnia offsetowa i cyfrowa · Jarocin · tradycja od 1902'
   naglowek: Drukarnia instrukcji obsługi,
   naglowekLinia2: druków CMR i opakowań.
-  lead: 'Profesjonalna drukarnia z tradycją, która dotrzymuje terminów. Dla producentów, dystrybutorów i firm transportowych: studio DTP, druk i introligatornia pod jednym dachem.'
+  lead: 'Drukarnia dotrzymująca terminów, z ponad stuletnią tradycją. Dla producentów, dystrybutorów i firm transportowych: studio DTP, druk i introligatornia pod jednym dachem.'
   przyciskKontakt: Szybki kontakt
-  przyciskWycena: Dokładna wycena
+  przyciskWycena: Zapytaj o wycenę
   zdjecie: ../../../assets/images/home/hero-instrukcje.png
   zdjeciePodpis: Hala produkcyjna w Jarocinie
   plakietkaIso: 'Certyfikowany system jakości ISO 9001:2015'
@@ -20,7 +20,7 @@ cechy:
       kolor: cyan
     - tytul: Stabilna, przewidywalna współpraca
       opis: Jasna wycena i potwierdzony termin przed startem. Przy każdym zamówieniu wiesz, czego się spodziewać.
-      dowod: Rodzinna firma od 1902
+      dowod: Rodzinna tradycja drukarska od 1902
       ikona: kalendarz
       kolor: magenta
     - tytul: Odpowiedzialność za powierzony proces
@@ -47,7 +47,7 @@ oferta:
 realizacje:
   nadtytul: Realizacje
   naglowek: Wydrukowane w Jarocinie
-  lead: Instrukcje, opakowania i zawieszki, które trafiły do klientów z elektroniki, suplementów i branży zoologicznej.
+  lead: Instrukcje, druki CMR, opakowania i zawieszki, które trafiły do klientów z elektroniki, suplementów i branży zoologicznej.
 papiery:
   nadtytul: Wzornik podłoży
   naglowek: Dotknij papieru
@@ -55,17 +55,17 @@ papiery:
 pliki:
   nadtytul: Przygotowanie plików
   naglowek: Cztery rzeczy, które sprawdzamy w każdym pliku
-  lead: Przygotuj PDF od razu w docelowym formacie, bo nie skalujemy prac.
+  lead: Przygotuj PDF od razu w docelowym formacie, bo nie skalujemy plików.
   leadDesktop: Włącz podgląd i zobacz, gdzie kończy się strona, a gdzie zaczyna spad.
   wymagania:
     - wartosc: CMYK
-      opis: Bez osadzonych profili. Kolory Pantone opisz w specyfikacji.
+      opis: Bez osadzonych dodatkowych profili. Kolory Pantone opisz w specyfikacji.
     - wartosc: 300 dpi
       opis: Zdjęcia w skali 1:1. Wektory i grafika kreskowa 2400 dpi.
     - wartosc: 3 mm
       opis: Spad z każdej strony i tyle samo marginesu od tekstu do linii cięcia.
-    - wartosc: Krzywe
-      opis: Fonty zamienione na krzywe, strony po kolei, bez składek, w PDF.
+    - wartosc: Fonty i strony
+      opis: Fonty zamienione na krzywe. Strony po kolei, bez składek, w jednym PDF.
 proces:
   nadtytul: Park maszynowy
   naglowek: Od pliku do paczki, pod jednym dachem
@@ -79,7 +79,7 @@ proces:
       zdjecieAlt: 'Skład katalogu technicznego w programie InDesign'
     - nazwa: Druk
       ikona: rollers
-      miejsce: 'Maszyny offsetowe · cyfra'
+      miejsce: 'Maszyny offsetowe · druk cyfrowy'
       opis: Offset w czerni i CMYK, Pantone i kolory metalizowane. Niskie nakłady drukujemy cyfrowo.
       zdjecie: ../../../assets/images/home/proces/druk-instrukcje.webp
       zdjecieAlt: 'Zadrukowane arkusze instrukcji obsługi w maszynie'
@@ -138,6 +138,6 @@ wycena:
   lead: 'Trzy krótkie kroki: produkt, specyfikacja, kontakt. Karta zlecenia obok uzupełnia się na bieżąco.'
   bezSpecyfikacji: Nie masz jeszcze specyfikacji?
 seo:
-  title: Manual Print, drukarnia w Jarocinie | instrukcje, CMR, opakowania
-  description: Rodzinna drukarnia z tradycją od 1902 roku. Drukujemy instrukcje obsługi, druki CMR i opakowania. Offset i druk cyfrowy, ISO 9001:2015.
+  title: 'Drukarnia w Jarocinie: instrukcje, CMR, opakowania | Manual Print'
+  description: 'Drukarnia w Jarocinie z tradycją od 1902 roku. Drukujemy instrukcje obsługi, druki CMR i opakowania. Offset i druk cyfrowy, ISO 9001:2015.'
   noindex: false

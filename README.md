@@ -22,3 +22,7 @@ src/
   i18n/  lib/  styles/  assets/             tłumaczenia, logika, style, obrazy
 public/                                     statyczne pliki, przekierowania
 ```
+
+## Typografia
+
+Po `npm run build` polskie strony dostają twarde spacje po jednoliterowych słowach (a, i, o, u, w, z). W `npm run dev` ich nie widać. Opis działania: `src/lib/typography/README.md`.
