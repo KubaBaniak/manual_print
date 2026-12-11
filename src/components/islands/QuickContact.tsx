@@ -25,7 +25,14 @@ export interface QuickContactProps {
   onReady?: () => void;
 }
 
-function Head({ copy, close }: { copy: QuickContactCopy; close: () => void }): ReactNode {
+interface HeadProps {
+  copy: QuickContactCopy;
+  sent: boolean;
+  close: () => void;
+}
+
+/** Nagłówek okna; po wysłaniu zamiast zachęty („Napisz, a oddzwonimy”) potwierdzenie wysyłki. */
+function Head({ copy, sent, close }: HeadProps): ReactNode {
   return (
     <div className="qc-head">
       <div>
@@ -34,7 +41,7 @@ function Head({ copy, close }: { copy: QuickContactCopy; close: () => void }): R
           {copy.eyebrow}
         </p>
         <h2 id="qc-t" className="qc-title">
-          {copy.quick.title}
+          {sent ? copy.quick.sentTitle : copy.quick.title}
         </h2>
       </div>
       <button className="qc-x" type="button" aria-label={copy.quick.close} onClick={close}>
@@ -90,7 +97,9 @@ function SentNote({ copy, mail, noteRef }: SentNoteProps): ReactNode {
   return (
     <div ref={noteRef} className="qc-sent" tabIndex={-1} role="status">
       <p>
-        <strong>{copy.quick.sentTitle}</strong> {formatMessage(copy.quick.sentText, { mail })}
+        {/* Tytuł jest już w nagłówku okna; tu tylko dla czytników ekranu, bo fokus trafia na ten komunikat. */}
+        <span className="sr-only">{copy.quick.sentTitle}. </span>
+        {formatMessage(copy.quick.sentText, { mail })}
       </p>
     </div>
   );
@@ -133,7 +142,7 @@ export function QuickContact({
       }}
     >
       <form className="qc-in" id="qc-form" method="dialog" noValidate onSubmit={form.submit}>
-        <Head copy={copy} close={close} />
+        <Head copy={copy} sent={sent} close={close} />
         <div hidden={sent}>
           <p className="qc-intro">{copy.intro}</p>
           <ContactFields copy={copy} form={form} />

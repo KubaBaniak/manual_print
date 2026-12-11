@@ -54,7 +54,7 @@ export const formsPl = {
     errors: {
       'wiadomosc.required': 'Napisz kilka słów wiadomości.',
     },
-    sentTitle: 'Dziękujemy, wiadomość wysłana.',
+    sentTitle: 'Dziękujemy, wiadomość wysłana',
     sentText: 'Odpowiemy na {mail} albo oddzwonimy.',
   },
   quote: {

@@ -52,7 +52,7 @@ export const formsEn: FormsDictionary = {
     errors: {
       'wiadomosc.required': 'Please write a few words.',
     },
-    sentTitle: 'Thank you, your message has been sent.',
+    sentTitle: 'Thank you, your message has been sent',
     sentText: 'We will reply to {mail} or call you back.',
   },
   quote: {

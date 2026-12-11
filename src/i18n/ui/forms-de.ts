@@ -56,7 +56,7 @@ export const formsDe: FormsDictionary = {
     errors: {
       'wiadomosc.required': 'Bitte schreiben Sie ein paar Worte.',
     },
-    sentTitle: 'Vielen Dank, die Nachricht wurde gesendet.',
+    sentTitle: 'Vielen Dank, die Nachricht wurde gesendet',
     sentText: 'Wir antworten Ihnen per E-Mail an {mail} oder rufen Sie zurück.',
   },
   quote: {
