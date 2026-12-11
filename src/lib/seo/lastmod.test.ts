@@ -3,9 +3,17 @@ import { describe, expect, it } from 'vitest';
 import { contentSources, lastModified } from './lastmod';
 
 describe('contentSources', () => {
-  it('maps the home page per language', () => {
-    expect(contentSources('/')).toEqual(['src/content/strony/pl/home.yaml']);
-    expect(contentSources('/de/')).toEqual(['src/content/strony/de/home.yaml']);
+  it('maps the home page per language, with the shared data it shows', () => {
+    expect(contentSources('/')).toContain('src/content/strony/pl/home.yaml');
+    expect(contentSources('/')).toContain('src/content/papiery');
+    expect(contentSources('/')).toContain('src/content/global/firma.yaml');
+    expect(contentSources('/de/')).toContain('src/content/strony/de/home.yaml');
+    expect(contentSources('/de/')).toContain('src/content/uslugi/de');
+  });
+
+  it('counts the UI dictionary for pages whose titles live there', () => {
+    expect(contentSources('/en/faq/')).toContain('src/i18n/ui/en.ts');
+    expect(contentSources('/realizacje/')).toContain('src/i18n/ui/pl.ts');
   });
 
   it('maps a service page to its own file', () => {

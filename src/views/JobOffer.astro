@@ -39,13 +39,14 @@ const jsonLd = [
     current: [data.stanowisko, Astro.url.pathname],
   }),
 ];
+const jobSeo = { position: data.stanowisko, place: data.miejsce, workType: data.wymiar };
 ---
 
 <BaseLayout
   lang={LANG}
   alternates={alternates}
-  title={jobSeoTitle(data.stanowisko)}
-  description={jobSeoDescription(data.stanowisko)}
+  title={jobSeoTitle(jobSeo)}
+  description={jobSeoDescription(jobSeo)}
   jsonLd={jsonLd}
 >
   <PageHeader

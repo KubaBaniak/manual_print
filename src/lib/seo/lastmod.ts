@@ -13,7 +13,17 @@ interface Ctx {
   slug: string | undefined;
 }
 
-const FIRMA = `${CONTENT}/global/firma.yaml`;
+const COMPANY_FILE = `${CONTENT}/global/firma.yaml`;
+
+/** Wspólne dane widoczne na stronie głównej (papiery, realizacje, historia, maszyny, certyfikat). */
+const SHARED = ['papiery', 'realizacje', 'historia', 'maszyny', 'certyfikaty'].map(
+  (dir) => `${CONTENT}/${dir}`,
+);
+
+/** Słownik UI języka (tytuły SEO części stron, nagłówki). */
+function ui(lang: Lang): string {
+  return `src/i18n/ui/${lang}.ts`;
+}
 
 function page(lang: Lang, name: string): string {
   return `${CONTENT}/strony/${lang}/${name}`;
@@ -21,20 +31,20 @@ function page(lang: Lang, name: string): string {
 
 /** Pliki treści strony w danym języku; `slug` to trzeci segment adresu (usługa, artykuł, oferta pracy). */
 const SOURCES: Record<PageKey, (ctx: Ctx) => string[]> = {
-  home: ({ lang }) => [page(lang, 'home.yaml')],
+  home: ({ lang }) => [page(lang, 'home.yaml'), ...SHARED, `${CONTENT}/uslugi/${lang}`, COMPANY_FILE],
   offer: ({ lang, slug }) =>
     slug
       ? [`${CONTENT}/uslugi/${lang}/${slug}.mdoc`]
       : [page(lang, 'oferta.mdoc'), `${CONTENT}/uslugi/${lang}`],
   filePrep: ({ lang }) => [page(lang, 'przygotowanie-plikow.mdoc')],
-  portfolio: () => [`${CONTENT}/realizacje`],
-  faq: ({ lang }) => [`${CONTENT}/uslugi/${lang}`],
-  about: ({ lang }) => [page(lang, 'o-nas.mdoc'), `${CONTENT}/historia`, FIRMA],
+  portfolio: ({ lang }) => [`${CONTENT}/realizacje`, page(lang, 'home.yaml'), ui(lang)],
+  faq: ({ lang }) => [`${CONTENT}/uslugi/${lang}`, ui(lang), `src/i18n/ui/sub-offer-${lang}.ts`],
+  about: ({ lang }) => [page(lang, 'o-nas.mdoc'), page(lang, 'home.yaml'), ...SHARED, COMPANY_FILE, ui(lang)],
   careers: ({ lang, slug }) =>
     slug ? [`${CONTENT}/oferty-pracy/${slug}.mdoc`] : [page(lang, 'kariera.yaml'), `${CONTENT}/oferty-pracy`],
   guide: ({ lang, slug }) =>
     slug ? [`${CONTENT}/poradnik/${lang}/${slug}.mdoc`] : [`${CONTENT}/poradnik/${lang}`],
-  contact: ({ lang }) => [page(lang, 'kontakt.yaml'), FIRMA],
+  contact: ({ lang }) => [page(lang, 'kontakt.yaml'), page(lang, 'home.yaml'), COMPANY_FILE],
   privacy: ({ lang }) => [page(lang, 'polityka-prywatnosci.mdoc')],
 };
 

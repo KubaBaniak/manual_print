@@ -90,7 +90,12 @@ export const firma = singleton({
     kapital: localizedText('Kapitał zakładowy'),
     email: fields.text({ label: 'E-mail', defaultValue: 'biuro@manualprint.pl' }),
     telefony: fields.array(
-      fields.object({ opis: localizedText('Opis (np. „Biuro”)'), numer: fields.text({ label: 'Numer' }) }),
+      fields.object({
+        opis: localizedText(
+          'Opis (np. „Biuro”; numer z opisem PL „Biuro” trafia do danych Google jako główny)',
+        ),
+        numer: fields.text({ label: 'Numer' }),
+      }),
       { label: 'Telefony', itemLabel: (item) => item.fields.numer.value },
     ),
     godziny: localizedText('Godziny pracy', { optional: true }),

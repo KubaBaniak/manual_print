@@ -168,9 +168,12 @@ const iso = section('Sekcja ISO', {
   punkty: stringList('Punkty', 'Punkt'),
 });
 
-const history = section('Sekcja „Historia”', {
-  ciekawostka: text('Ciekawostka o czcionce (pod osią)', true),
-});
+const history = section(
+  'Sekcja „Historia” (nagłówek tylko na stronie głównej; na /o-nas/ stały tytuł „Historia rodziny Czechak”)',
+  {
+    ciekawostka: text('Ciekawostka o czcionce (pod osią)', true),
+  },
+);
 
 const owner = fields.object(
   {

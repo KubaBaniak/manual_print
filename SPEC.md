@@ -35,7 +35,7 @@ Baner zgody na cookies i bezpieczne wdrożenie narzędzi Google: Google Tag Mana
 
 Zdarzenia konwersji: `src/lib/analytics/track.ts` → `dataLayer.push({event:'form_submit', form:'quote'|'quick_contact'})` po sukcesie wysyłki (`quote-submit.ts`, `use-contact-form.ts`); no-op bez `dataLayer`.
 
-UI: przycisk „Ustawienia cookies” w stopce (`data-cc="show-preferencesModal"`, klucz `legal.cookieSettings`), widoczny tylko gdy baner aktywny. Styl: `src/styles/components/consent.css`.
+UI: przycisk „Ustawienia plików cookie” w stopce (`data-cc="show-preferencesModal"`, klucz `legal.cookieSettings`), widoczny tylko gdy baner aktywny. Styl: `src/styles/components/consent.css`.
 
 ## GTM (konfiguruje użytkownik; kontener GTM-WMDSRPQ4, GA4 `G-NXYFRJ8LBS`)
 
@@ -46,7 +46,7 @@ UI: przycisk „Ustawienia cookies” w stopce (`data-cc="show-preferencesModal"
 
 ## Polityka prywatności
 
-`src/content/strony/{pl,en,de}/polityka-prywatnosci.mdoc`: pkt 2.8 (analityka i reklama za zgodą), odbiorcy (Google), transfery poza EOG, okres zgody (6 mies.), wycofanie przez „Ustawienia cookies”, pkt 8 z listą cookies. EN/DE to tłumaczenia AI do przeglądu.
+`src/content/strony/{pl,en,de}/polityka-prywatnosci.mdoc`: pkt 2.8 (analityka i reklama za zgodą), odbiorcy (Google), transfery poza EOG, okres zgody (6 mies.), wycofanie przez „Ustawienia plików cookie”, pkt 8 z listą cookies. EN/DE to tłumaczenia AI do przeglądu.
 
 ## Zadania
 

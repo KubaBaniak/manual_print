@@ -1,4 +1,4 @@
-/* Strona Kontakt: karta danych (ContactDetails.astro), szkic/mapa (MapEmbed.astro, MapSketch.astro), klauzula pod formularzem. */
+/* Strona Kontakt: karta danych (ContactDetails.astro), szkic/mapa (MapEmbed.astro, MapSketch.astro). */
 @layer components {
   .contact-grid {
     display: grid;
