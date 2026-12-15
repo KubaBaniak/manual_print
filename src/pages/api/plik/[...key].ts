@@ -9,7 +9,7 @@ import type { EnvSource } from '@/lib/server/env';
 import { getEnv } from '@/lib/server/env';
 import { jsonError } from '@/lib/server/form-request';
 import { isDevRuntime } from '@/lib/server/runtime';
-import { cleanKey, createFileStore, type FileStore } from '@/lib/server/uploads';
+import { cleanKey, createFileStore, sanitizeFileName, type FileStore } from '@/lib/server/uploads';
 
 export const prerender = false;
 
@@ -23,11 +23,6 @@ interface FileOptions {
 function keyFromRequest(request: Request): string {
   const path = new URL(request.url).pathname;
   return cleanKey(path.replace(/^\/api\/plik\/?/, ''));
-}
-
-function fileNameOf(key: string): string {
-  const name = key.split('/').pop() ?? 'plik';
-  return name.replaceAll(/[^\w.-]/g, '-');
 }
 
 function resolveStore(options: FileOptions, dev: boolean): FileStore {
@@ -54,7 +49,7 @@ export async function handleFileRequest(request: Request, options: FileOptions =
     status: 200,
     headers: {
       'content-type': file.contentType,
-      'content-disposition': `attachment; filename="${fileNameOf(key)}"`,
+      'content-disposition': `attachment; filename="${sanitizeFileName(key)}"`,
       'x-robots-tag': 'noindex',
       'cache-control': 'private, no-store',
     },

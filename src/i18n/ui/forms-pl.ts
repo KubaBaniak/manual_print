@@ -1,6 +1,6 @@
 // Teksty formularzy (szybki kontakt + wycena). Klucze `errors` to komunikaty zod z src/lib/forms/schemas.ts;
 // wpis `pole.klucz` (np. `mail.invalid`) ma pierwszeństwo przed samym kluczem. `{link}`, `{mail}`, `{n}`,
-// `{product}`, `{hours}` to miejsca podstawień (src/lib/forms/client/format.ts).
+// `{product}`, `{hours}` to miejsca podstawień (src/lib/format.ts).
 export const formsPl = {
   privacyLink: 'polityce prywatności',
   required: 'wymagane',

@@ -1,11 +1,4 @@
-// Podstawianie miejsc `{nazwa}` w tekstach interfejsu (np. `{mail}`, `{n}`).
-
-/** Zamienia `{klucz}` na wartość; nieznane miejsca zostają bez zmian. */
-export function formatMessage(template: string, values: Record<string, string | number>): string {
-  return template.replaceAll(/\{(\w+)\}/g, (match, key: string) =>
-    Object.hasOwn(values, key) ? String(values[key]) : match,
-  );
-}
+// Podział tekstów interfejsu wokół `{link}` (podstawianie `{nazwa}`: `@/lib/format`).
 
 export interface LinkParts {
   before: string;

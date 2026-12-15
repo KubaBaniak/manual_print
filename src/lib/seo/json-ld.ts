@@ -4,6 +4,7 @@ import type { CollectionEntry } from 'astro:content';
 import { url, type Lang, type PageKey } from '@/i18n/routes';
 import { getUi } from '@/i18n/ui';
 import type { Company } from '@/lib/content/queries';
+import { streetName } from '@/lib/format';
 
 const SITE = 'https://www.manualprint.pl';
 
@@ -13,7 +14,7 @@ function postalAddress(address: { ulica: string; kodMiasto: string }): JsonLd {
   const match = /^(\d{2}-\d{3})\s+(.+)$/.exec(address.kodMiasto);
   return {
     '@type': 'PostalAddress',
-    streetAddress: address.ulica.replace(/^ul\.\s*/, ''),
+    streetAddress: streetName(address.ulica),
     postalCode: match?.[1] ?? '',
     addressLocality: match?.[2] ?? address.kodMiasto,
     addressRegion: 'wielkopolskie',

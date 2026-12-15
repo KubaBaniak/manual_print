@@ -12,7 +12,7 @@ import { statusText } from '@/components/islands/quick-contact/status-text';
 import { useContactForm, type ContactForm } from '@/components/islands/quick-contact/use-contact-form';
 import { useDialogOpener } from '@/components/islands/quick-contact/use-dialog-opener';
 import type { Lang } from '@/i18n/routes';
-import { formatMessage } from '@/lib/forms/client/format';
+import { formatMessage } from '@/lib/format';
 
 export interface QuickContactProps {
   lang: Lang;

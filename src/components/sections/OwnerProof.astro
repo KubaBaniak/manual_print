@@ -4,6 +4,7 @@ import type { CollectionEntry } from 'astro:content';
 
 import type { Lang } from '@/i18n/routes';
 import { getUi } from '@/i18n/ui';
+import { formatMessage } from '@/lib/format';
 
 interface Props {
   owner: CollectionEntry<'home'>['data']['wlasciciel'];
@@ -42,7 +43,7 @@ const words = WORD.toUpperCase().split(' ');
     class="type-stage"
     type="button"
     aria-pressed="false"
-    aria-label={ui.leadType.label.replace('{word}', WORD)}
+    aria-label={formatMessage(ui.leadType.label, { word: WORD })}
     data-proof
   >
     <span class="type-flip" aria-hidden="true">

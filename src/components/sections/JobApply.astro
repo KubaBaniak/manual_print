@@ -9,6 +9,7 @@ import Button from '@/components/ui/Button.astro';
 import CropMarks from '@/components/ui/CropMarks.astro';
 import type { Lang } from '@/i18n/routes';
 import { getUi } from '@/i18n/ui';
+import { formatMessage } from '@/lib/format';
 
 interface Props {
   email: string;
@@ -18,13 +19,13 @@ interface Props {
 
 const { email, lang, title } = Astro.props;
 const ui = getUi(lang);
-const subject = title ? ui.jobApplySubject.replace('{title}', title) : '';
+const subject = title ? formatMessage(ui.jobApplySubject, { title }) : '';
 const href = `mailto:${email}${subject ? `?subject=${encodeURIComponent(subject)}` : ''}`;
 ---
 
 <aside class="apply-card" aria-label={ui.jobApply}>
   <CropMarks size={14} />
-  <p class="apply-hint">{ui.jobApplyHint.replace('{email}', email)}</p>
+  <p class="apply-hint">{formatMessage(ui.jobApplyHint, { email })}</p>
   <Button href={href} arrow="→">
     {ui.jobApply}
   </Button>

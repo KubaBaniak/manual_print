@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 import { Field, errorId } from '@/components/islands/parts/Field';
 import type { QuoteFormCopy } from '@/components/islands/quote/copy';
 import type { Lang } from '@/i18n/routes';
-import { formatMessage } from '@/lib/forms/client/format';
+import { formatMessage } from '@/lib/format';
 import { fieldError } from '@/lib/forms/client/messages';
 import { getProduct, type SpecField } from '@/lib/forms/products';
 

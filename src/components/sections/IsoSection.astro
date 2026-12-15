@@ -8,6 +8,7 @@ import SectionHead from '@/components/ui/SectionHead.astro';
 import type { Lang } from '@/i18n/routes';
 import { getUi } from '@/i18n/ui';
 import { getCompany } from '@/lib/content/queries';
+import { streetName } from '@/lib/format';
 import { formatCertDate } from '@/lib/hero/iso-badge';
 import { fillMonths, monthsLeft, validityFraction } from '@/lib/iso-validity';
 
@@ -24,7 +25,7 @@ const from = cert?.waznyOd;
 const to = cert?.waznyDo;
 const showCard = Boolean(cert && from && to);
 const company = await getCompany();
-const street = company?.siedziba?.ulica?.replace(/^ul\.\s*/, '');
+const street = company?.siedziba?.ulica && streetName(company.siedziba.ulica);
 const address = [company?.nazwaPelna, street, company?.siedziba?.kodMiasto].filter(Boolean).join(', ');
 const fraction = from && to ? validityFraction(from.getTime(), to.getTime()) : 0;
 const sealText = ['QUALITY MANAGEMENT', 'ISO 9001', cert?.jednostkaSkrot, cert?.akredytacja]

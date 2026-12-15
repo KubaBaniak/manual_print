@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 
 import type { QuoteFormCopy } from '@/components/islands/quote/copy';
 import type { QuoteStep } from '@/components/islands/quote/quote-state';
-import { formatMessage } from '@/lib/forms/client/format';
+import { formatMessage } from '@/lib/format';
 
 interface StepsBarProps {
   step: QuoteStep;

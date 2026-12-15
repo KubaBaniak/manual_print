@@ -13,6 +13,7 @@ import { getUi } from '@/i18n/ui';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { formatDate } from '@/lib/content/format-date';
 import { readingMinutes } from '@/lib/content/reading-time';
+import { formatMessage } from '@/lib/format';
 import type { Alternates } from '@/lib/routing/pages';
 import { article, trailJsonLd } from '@/lib/seo/json-ld';
 
@@ -60,7 +61,7 @@ const jsonLd = [
     <p class="mono article-meta">
       <time datetime={data.data.toISOString().slice(0, 10)}>{formatDate(data.data, lang)}</time>
       <span aria-hidden="true">/</span>
-      <span>{ui.guide.minRead.replace('{n}', String(minutes))}</span>
+      <span>{formatMessage(ui.guide.minRead, { n: minutes })}</span>
     </p>
   </PageHeader>
   <SubSection class="article-sec">
