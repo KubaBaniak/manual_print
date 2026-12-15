@@ -1,7 +1,7 @@
 ---
 /**
  * Sekcja podstrony: `<section>` z własnym `.wrap`, rytmem pionowym i opcjonalnym nagłówkiem `sec-head` (SectionHead).
- * Styl: src/styles/components/subsection.css. Działa w układzie `bleed` i w zwykłym (zagnieżdżony `.wrap` się zeruje).
+ * Styl: src/styles/ui/subsection.css. Działa w układzie `bleed` i w zwykłym (zagnieżdżony `.wrap` się zeruje).
  *
  * API (wszystko opcjonalne):
  * - `title`, `eyebrow`, `dot`, `icon`, `lead`, `level` (2|3, domyślnie 2), `animate` (domyślnie true, data-a="lines"):
@@ -11,7 +11,7 @@
  * - `tone`: 'paper' (domyślnie) | 'white' (jasne pasmo z liniami na pełną szerokość).
  * - `rule` (domyślnie false): cienka linia nad sekcją.
  * - `tight` (domyślnie false): mniejszy odstęp pionowy (np. kilka sekcji pod rząd).
- * - `class`: klasa sekcji (style konkretnej strony w sub-*.css).
+ * - `class`: klasa sekcji (style konkretnej strony w src/styles/pages/*.css).
  * - slot domyślny: treść sekcji (np. <div class="tresc"> z Markdoc).
  */
 import type { ComponentProps } from 'astro/types';
