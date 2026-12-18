@@ -151,6 +151,9 @@
   .hero-media {
     grid-column: 1 / -1;
     position: relative;
+    /* Jawna szerokość: przy samym aspect-ratio max-height przenosi się na max-width (640 × 3 = 1920 px)
+       i na szerszych ekranach pas kończył się w 1920 px przy lewej krawędzi. */
+    width: 100%;
     margin: 0;
     overflow: hidden;
     aspect-ratio: 3 / 1;
@@ -202,6 +205,22 @@
     height: 170px;
     pointer-events: none;
     background: linear-gradient(0deg, rgb(30 26 32 / 0.6), rgb(30 26 32 / 0));
+  }
+
+  /* Ekrany szersze niż pas 3:1 w max-height (640 × 3): film na środku w 1920 px, boki zanikają w papier
+     (maska, bez blura; drugi film pod spodem to podwójne dekodowanie). Cień pod podpisem idzie za filmem. */
+  @media (min-width: 1921px) {
+    .hero-media {
+      background: var(--color-paper);
+    }
+    .hero-video,
+    .hero-media::after {
+      left: 50%;
+      right: auto;
+      width: 1920px;
+      translate: -50% 0;
+      mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+    }
   }
 
   .hero-caption {
